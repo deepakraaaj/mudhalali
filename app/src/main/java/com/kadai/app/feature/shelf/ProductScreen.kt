@@ -64,6 +64,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -111,7 +112,6 @@ import com.kadai.app.feature.setup.BrandCard
 import com.kadai.app.feature.setup.Option
 import com.kadai.app.feature.setup.ReadyList
 import com.kadai.app.feature.setup.StarterItem
-import com.kadai.app.feature.setup.familyOf
 import com.kadai.app.feature.setup.inOrder
 import com.kadai.app.feature.setup.itemOf
 import com.kadai.app.feature.setup.options
@@ -200,7 +200,7 @@ class ProductViewModel(private val shop: Shop, ready: () -> ReadyList, id: Long,
     private val list = flow { emit(ready()) }.flowOn(Dispatchers.IO)
     /** The same item in every brand and size, also those the shop does not have yet. */
     val packets = combine(shop.product(id).distinctUntilChangedBy { listOf(it?.nameEn, it?.brand, it?.sizeLabel, it?.unit) }, list, ::Pair).flatMapLatest { (product, list) ->
-        if (product == null || (product.sizeLabel.isEmpty() && product.unit == SellUnit.PIECE && list.familyOf(product) == null)) flowOf(emptyList())
+        if (product == null || !product.mayHaveBrands) flowOf(emptyList())
         else list.itemOf(product).let { (item, names) -> shop.db.shelf().packets(item, names).map { list.options(it, names) } }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val customers = shop.people(PartyKind.CUSTOMER).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -241,6 +241,7 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
     var note by remember { mutableStateOf<SaleNote?>(null) }
     var adding by remember { mutableStateOf<StarterItem?>(null) }
     var added by remember { mutableStateOf<Long?>(null) }
+    var otherBrand by rememberSaveable { mutableStateOf(false) }
     fun open(id: Long) = nav.navigate(Go.product(id)) { popUpTo(Go.PRODUCT) { inclusive = true } }
     val words = LocalResources.current
     val toasts = LocalToasts.current
@@ -306,7 +307,7 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
                 } }
             },
             expiry = { nav.navigate(Go.expiry(it)) }, undo = { note?.undo?.invoke(); note = null },
-            size = ::open, add = { adding = it }, other = { nav.navigate(Go.edit(name = product.nameEn.removePrefix("${product.brand} "))) },
+            size = ::open, add = { adding = it }, other = { otherBrand = true },
         ),
         packets,
     )
@@ -316,6 +317,7 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
             DailySheet(Daily(new.product(), new), language) { paise -> adding = null; app.write(toasts, failed) { added = shop.setDaily(Daily(new.product(), new), paise) } }
         }
     }
+    if (otherBrand) OtherBrand(product, { otherBrand = false }) { added = it }
     LaunchedEffect(added) { added?.let(::open) }
 
     val asking = ask ?: return
@@ -416,6 +418,8 @@ fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: S
                     QuietButton(stringResource(R.string.shelf_add_stock), act.stock, Modifier.weight(1f).background(Ink.wall, RoundedCornerShape(12.dp)), Icons.Rounded.Add)
                     QuietButton(stringResource(R.string.shelf_count), { act.ask(Ask.Count) }, Modifier.weight(1f).background(Ink.wall, RoundedCornerShape(12.dp)), Icons.Rounded.Checklist)
                 }
+                // With more than one brand the cards on top end with the same button.
+                if (!brandCards && info.product.mayHaveBrands) QuietButton(stringResource(R.string.shelf_another), act.other, Modifier.fillMaxWidth().padding(horizontal = PAGE_SIDE).padding(bottom = 6.dp).background(Ink.wall, RoundedCornerShape(12.dp)), Icons.Rounded.Add)
                 if (!info.product.hasPhoto) PhotoLine(act)
                 if (info.past.isNotEmpty()) Lately(info, showCost) { act.ask(Ask.TakeBack(it)) }
             }
@@ -448,7 +452,7 @@ private fun Packets(product: Product, packets: List<Option>, size: String, onSiz
         for ((key, same) in sizes) {
             // What the shop has in that size, this brand if it can: its own price, for 200 g is not always twice 100 g.
             val p = if (key == mine) product else same.filter { it.product != null }.let { have -> have.firstOrNull { it.brand.equals(product.brand, ignoreCase = true) } ?: have.firstOrNull() }?.product
-            WayTile(same.first().size.ifEmpty { stringResource(R.string.shelf_loose) }, p?.pricePaise?.takeIf { it > 0 }?.rupees() ?: "–", key == size, Modifier.widthIn(min = 72.dp)) {
+            WayTile(same.first().let { o -> o.size.ifEmpty { stringResource(if (o.art.unit == SellUnit.PIECE) R.string.shelf_price_one else R.string.shelf_loose) } }, p?.pricePaise?.takeIf { it > 0 }?.rupees() ?: "–", key == size, Modifier.widthIn(min = 72.dp)) {
                 if (p == null || key == mine) onSize(key) else act.size(p.id)
             }
         }

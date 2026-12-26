@@ -139,8 +139,10 @@ private fun Found(search: String, found: List<Product>?, ready: List<StarterItem
         items(ready, { "ready ${it.nameEn}" }) { i ->
             FoundRow(i.product(), if (language == "ta") i.nameTa else i.nameEn, stringResource(i.aisle.label), stringResource(R.string.shelf_add_it)) { open(Go.pick(i.aisle.name, i.nameEn)) }
         }
-        item { LineButton(stringResource(R.string.shelf_one_item), { open(Go.edit(name = search)) }, Modifier.fillMaxWidth(), Icons.Rounded.Edit) }
-    } else if (found?.isEmpty() == true) item {
+    }
+    // Something like it is there, but it may not be the one.
+    if (found != null && (found.isNotEmpty() || ready.isNotEmpty())) item { LineButton(stringResource(R.string.shelf_one_item), { open(Go.edit(name = search)) }, Modifier.fillMaxWidth(), Icons.Rounded.Edit) }
+    else if (found != null) item {
         Column(Modifier.padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
             Mudhalali(Pose.ILLA)
             Text(stringResource(R.string.shelf_not_found, search), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)

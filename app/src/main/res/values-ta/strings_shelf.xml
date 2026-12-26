@@ -90,6 +90,7 @@
     <string name="shelf_change_price">விலையை மாற்று</string>
     <string name="shelf_add_brand">சேர்</string>
     <string name="shelf_other_brand">வேறு பிராண்ட்</string>
+    <string name="shelf_another">வேறு பிராண்ட் அல்லது அளவு</string>
     <string name="shelf_other_group">மற்றவை</string>
     <string name="shelf_have">%1$s இருக்கு</string>
     <string name="shelf_expired">காலாவதி</string>

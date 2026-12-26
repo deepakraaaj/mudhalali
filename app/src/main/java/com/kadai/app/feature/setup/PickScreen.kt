@@ -82,7 +82,9 @@ import com.kadai.app.feature.shelf.GoodsArt
 import com.kadai.app.feature.shelf.holder
 import com.kadai.app.KadaiApp
 import com.kadai.app.R
+import com.kadai.app.data.Product
 import com.kadai.app.data.SellUnit
+import com.kadai.app.feature.shelf.OtherBrand
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
@@ -195,6 +197,7 @@ fun PickRoute(nav: NavController) {
     val toasts = LocalToasts.current
     val failed = stringResource(R.string.setup_not_saved)
     val listen = rememberListen { heard -> vm.search(heard.firstOrNull { h -> state.all.any { it.matches(h) } } ?: heard.first()) }
+    var other by remember { mutableStateOf<Product?>(null) }
     val added = state.added
     if (added != null) {
         PickedScreen(
@@ -210,8 +213,9 @@ fun PickRoute(nav: NavController) {
     } else {
         PickScreen(
             state, app.prefs.language, onBack = { nav.popBackStack() }, onAisle = vm::open, onSearch = vm::search, onListen = listen,
-            onToggle = vm::toggle, onToggleAll = vm::toggleAll, onPrices = { nav.navigate(PRICES) }, onAdd = { vm.add { toasts.failed(failed) } }, onOwned = { i -> state.owned[i]?.let { nav.navigate(Go.product(it)) } },
+            onToggle = vm::toggle, onToggleAll = vm::toggleAll, onPrices = { nav.navigate(PRICES) }, onAdd = { vm.add { toasts.failed(failed) } }, onOwned = { i -> state.owned[i]?.let { nav.navigate(Go.product(it)) } }, onOther = { other = it },
         )
+        other?.let { item -> OtherBrand(item, { other = null }) { nav.navigate(Go.product(it)) } }
     }
 }
 
@@ -219,7 +223,7 @@ fun PickRoute(nav: NavController) {
 @Composable
 fun PickScreen(
     state: PickState, language: String, onBack: () -> Unit, onAisle: (Aisle) -> Unit, onSearch: (String) -> Unit, onListen: () -> Unit,
-    onToggle: (Int) -> Unit, onToggleAll: () -> Unit, onPrices: () -> Unit, onAdd: () -> Unit, onOwned: (Int) -> Unit = {},
+    onToggle: (Int) -> Unit, onToggleAll: () -> Unit, onPrices: () -> Unit, onAdd: () -> Unit, onOwned: (Int) -> Unit = {}, onOther: (Product) -> Unit = {},
 ) = Page(stringResource(R.string.setup_pick_title), onBack, Modifier.fillMaxSize()) {
     var open by rememberSaveable { mutableStateOf<Int?>(null) }
     SearchField(state.search, onSearch, onListen)
@@ -251,7 +255,7 @@ fun PickScreen(
     }
     val family = open?.let { state.families[it] }
     if (family != null) ModalBottomSheet({ open = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Ink.paper) {
-        FamilySheet(state, family, language, onToggle, { open = null; onOwned(it) }) { open = null }
+        FamilySheet(state, family, language, onToggle, { open = null; onOwned(it) }, { open = null }) { open = null; onOther(it) }
     }
 }
 

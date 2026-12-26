@@ -9,6 +9,10 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
@@ -142,6 +146,62 @@ class BrandsTest {
         // Back to the loose one: the whole page changes with the size.
         phone.onNode(card("Loose", "₹105")).performClick(); seen("Sold ₹105")
     }
+
+    private fun type(label: String, text: String) = phone.onNode(hasSetTextAction() and hasText(label, substring = true)).performTextReplacement(text)
+    private fun seen(text: String) = phone.waitUntil(5_000) { phone.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    private fun tap(text: String) = phone.onAllNodesWithText(text).onFirst().performScrollTo().performClick()
+    private fun page(id: Long) = phone.show { val nav = rememberNavController(); NavHost(nav, Go.product(id)) { shelfScreens(nav) } }
+
+    @Test fun `bajji flour comes in the usual brands, side by side`() {
+        page(runBlocking { app.shop.addStarters(listOf(ready.all[place("Bajji bonda flour")])).single() })
+        seen("Aachi"); seen("Sakthi"); seen("Other brand"); phone.photos(); phone.shot("brands-bajji")
+    }
+
+    @Test fun `any item can get another brand, and the two stand side by side`() {
+        val id = runBlocking { app.shop.addStarters(listOf(ready.all[place("Murukku flour")])).single() }
+        page(id)
+        seen("Another brand or size"); phone.photos(); phone.shot("brands-one"); tap("Another brand or size")
+        seen("Which brand?")
+        phone.onNodeWithText("Next").assertIsNotEnabled()
+        type("Brand name", "Amma"); phone.onNodeWithText("Next").performClick()
+        seen("Save"); for (n in listOf("5", "5")) phone.onAllNodesWithText(n).onFirst().performClick()
+        phone.onNodeWithText("Save").performClick()
+        seen("Sold ₹55"); seen("Amma"); seen("Loose, others"); phone.photos(); phone.shot("brands-two")
+        val new = runBlocking { shop().single { it.brand == "Amma" } }
+        assertEquals(listOf("Amma murukku flour", "Amma முறுக்கு மாவு", "500 g", "FLOUR"), listOf(new.nameEn, new.nameTa, new.sizeLabel, new.category))
+        // The same again opens the one that is there.
+        tap("Other brand"); seen("Which brand?"); type("Brand name", " amma "); phone.onNodeWithText("Next").performClick()
+        phone.waitUntil(5_000) { phone.onAllNodesWithText("Which brand?").fetchSemanticsNodes().isEmpty() }
+        assertEquals(2, runBlocking { shop().size })
+    }
+
+    @Test fun `another brand keeps its item, in Tamil, without a size, and from a brand's own page`() = runBlocking {
+        val shop = app.shop
+        val brands = shop.otherBrands(app, "FLOUR")
+        suspend fun add(from: Long, brand: String, size: String): Long {
+            val made = ready.fromBrand(app.db.products().get(from)!!, brands.named(brand), size)
+            assertNull(shop.sameAs(made, ready)?.product)
+            return shop.saveProduct(made)
+        }
+        suspend fun beside(id: Long) = ready.itemOf(app.db.products().get(id)!!).let { (item, names) -> app.db.shelf().packets(item, names).first().map { it.id }.toSet() }
+        val tamil = shop.saveProduct(Product(nameEn = "பஜ்ஜி மாவு", nameTa = "பஜ்ஜி மாவு", category = "FLOUR"))
+        val second = add(tamil, "ஆச்சி", ""); val third = add(second, "Velan", "")
+        for (id in listOf(tamil, second, third)) assertEquals(setOf(tamil, second, third), beside(id))
+        assertEquals("Velan பஜ்ஜி மாவு" to "Aachi", app.db.products().get(third)!!.nameEn to app.db.products().get(second)!!.brand)
+        val sambar = shop.addStarters(listOf(ready.all[place("Sakthi sambar powder")])).single()
+        assertEquals("MTR sambar powder", ready.fromBrand(app.db.products().get(sambar)!!, BrandName("MTR", "எம்.டி.ஆர்"), "100 g").nameEn)
+        assertEquals("a brand the ready list knows", "mtr", shop.sameAs(ready.fromBrand(app.db.products().get(sambar)!!, BrandName("MTR", "எம்.டி.ஆர்"), "100g"), ready)!!.starter!!.brand.lowercase())
+        assertEquals(10_00L, ready.fromBrand(app.db.products().get(sambar)!!, BrandName("Amma", "Amma"), "10 rs").pricePaise)
+    }
+
+    @Test fun `the brand question`() {
+        for (lang in listOf("en", "ta")) {
+            app.prefs.language = lang
+            val names = runBlocking { app.shop.otherBrands(app, "FLOUR") }.names
+            phone.show { BrandQuestion(ready.all[place("Murukku flour")].product(), names, lang) { _, _ -> } }; phone.photos(); phone.shot("brands-ask-$lang")
+        }
+    }
+    private suspend fun shop() = app.shop.find("", 100)
 
     @Test fun `an item typed in Tamil has the same brands, and adding one it has uses it`() {
         val shop = app.shop

@@ -50,6 +50,7 @@ import com.kadai.app.data.SellUnit
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Ink
+import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.PriceTag
 
 /** One item in every brand and size it is sold in. [rows] hold places in [ReadyList.all]; the first row is the one without a brand. */
@@ -165,7 +166,7 @@ fun BrandCard(name: String, art: Product?, marked: Boolean, modifier: Modifier, 
 
 /** The sizes on top, and under them every brand that comes in the open size, with its price once the shop has it. */
 @Composable
-fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (Int) -> Unit, onOwned: (Int) -> Unit, onDone: () -> Unit) = Column(Modifier.fillMaxWidth()) {
+fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (Int) -> Unit, onOwned: (Int) -> Unit, onDone: () -> Unit, onOther: (Product) -> Unit = {}) = Column(Modifier.fillMaxWidth()) {
     // The item as the ready list has it, in its usual size.
     val plain = state.all[family.rows.first().places.min()]
     val sizes = family.rows.first().places.map { state.all[it].size }
@@ -202,6 +203,7 @@ fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (I
             }
             repeat(3 - three.size) { Spacer(Modifier.weight(1f)) }
         }
+        LineButton(stringResource(R.string.shelf_other_brand), { onOther(plain.copy(size = size).product()) }, Modifier.fillMaxWidth(), Icons.Rounded.Add)
     }
     BigButton(stringResource(R.string.done), onDone, Modifier.padding(16.dp))
 }

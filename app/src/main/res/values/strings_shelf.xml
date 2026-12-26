@@ -90,6 +90,7 @@
     <string name="shelf_change_price">Change the price</string>
     <string name="shelf_add_brand">Add</string>
     <string name="shelf_other_brand">Other brand</string>
+    <string name="shelf_another">Another brand or size</string>
     <string name="shelf_other_group">Other</string>
     <string name="shelf_have">%1$s left</string>
     <string name="shelf_expired">Expired</string>

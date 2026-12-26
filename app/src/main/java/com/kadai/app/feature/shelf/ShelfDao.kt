@@ -25,7 +25,7 @@ interface ShelfDao {
     fun countLow(): Flow<Int>
 
     /** One item in every brand and size the shop has, loose too: anything in [names], and "Brand item" for a brand of the shop's own. */
-    @Query("SELECT * FROM product WHERE archived = 0 AND (sizeLabel != '' OR unit != 'PIECE') AND (nameEn IN (:names) OR nameTa IN (:names) OR nameEn = brand || ' ' || :item) ORDER BY brand = '', brand COLLATE NOCASE, id")
+    @Query("SELECT * FROM product WHERE archived = 0 AND (nameEn IN (:names) OR nameTa IN (:names) OR nameEn = brand || ' ' || :item) ORDER BY brand = '', brand COLLATE NOCASE, id")
     fun packets(item: String, names: List<String>): Flow<List<Product>>
 
     /** What changes price every day: vegetables, fruit and eggs, and anything named in [always] wherever it stands. */
