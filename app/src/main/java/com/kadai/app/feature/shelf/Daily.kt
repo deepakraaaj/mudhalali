@@ -81,9 +81,11 @@ fun List<Daily>.after(done: Daily, today: Long): Daily? {
     return (drop(at + 1) + take(at.coerceAtLeast(0))).firstOrNull { it.starter == null && !it.isSet(today) }
 }
 
-/** Saves today's price, putting the item on the shelf first when it is new. */
-suspend fun Shop.setDaily(item: Daily, paise: Long) = db.withTransaction {
-    setPrice(if (item.starter == null) item.product.id else addStarters(listOf(item.starter)).single(), paise)
+/** Saves today's price, putting the item on the shelf first when it is new. Returns its id. */
+suspend fun Shop.setDaily(item: Daily, paise: Long): Long = db.withTransaction {
+    val id = if (item.starter == null) item.product.id else addStarters(listOf(item.starter)).single()
+    setPrice(id, paise)
+    id
 }
 
 @Composable
@@ -140,7 +142,7 @@ fun DailySheet(item: Daily, language: String, onDone: (Long) -> Unit) = SheetCol
         PackArt(item.product, Modifier.size(72.dp))
         Column(Modifier.weight(1f)) {
             Text(item.product.names(language).first, style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(if (unit == SellUnit.PIECE) stringResource(R.string.shelf_price_one) else "1 " + stringResource(unit.label()), style = MaterialTheme.typography.bodyMedium, color = Ink.soft)
+            Text(item.product.sizeLabel.ifEmpty { null } ?: if (unit == SellUnit.PIECE) stringResource(R.string.shelf_price_one) else "1 " + stringResource(unit.label()), style = MaterialTheme.typography.bodyMedium, color = Ink.soft)
         }
         Text("₹" + text.ifEmpty { " –" }, style = priceStyle(44.sp, if (text.isEmpty()) Ink.soft else Ink.brand), maxLines = 1)
     }

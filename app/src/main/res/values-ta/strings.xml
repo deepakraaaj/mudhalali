@@ -30,6 +30,7 @@
     <string name="pack_box">பெட்டி</string>
     <string name="pack_sack">மூட்டை</string>
     <string name="pack_tin">டின்</string>
+    <string name="pack_jar">டப்பா</string>
     <plurals name="days"><item quantity="one">%d நாள்</item><item quantity="other">%d நாட்கள்</item></plurals>
     <plurals name="months"><item quantity="one">%d மாதம்</item><item quantity="other">%d மாதங்கள்</item></plurals>
     <string name="no_voice">இந்த போனில் குரல் தட்டச்சு இல்லை</string>

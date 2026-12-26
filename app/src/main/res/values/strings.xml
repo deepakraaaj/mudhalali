@@ -31,6 +31,7 @@
     <string name="pack_box">box</string>
     <string name="pack_sack">sack</string>
     <string name="pack_tin">tin</string>
+    <string name="pack_jar">jar</string>
     <plurals name="days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
     <plurals name="months"><item quantity="one">%d month</item><item quantity="other">%d months</item></plurals>
     <string name="no_voice">Your phone has no voice typing</string>

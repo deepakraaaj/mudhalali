@@ -87,6 +87,9 @@
     <string name="shelf_back_bill">சப்ளையர் பில் அப்படியே இருக்கும்</string>
     <string name="shelf_add_more">இன்னும் சேர்</string>
     <string name="shelf_no_brand">சில்லறை, மற்றவை</string>
+    <string name="shelf_change_price">விலையை மாற்று</string>
+    <string name="shelf_add_brand">சேர்</string>
+    <string name="shelf_other_brand">வேறு பிராண்ட்</string>
     <string name="shelf_other_group">மற்றவை</string>
     <string name="shelf_have">%1$s இருக்கு</string>
     <string name="shelf_expired">காலாவதி</string>
@@ -95,4 +98,25 @@
     <string name="shelf_no_price_yet">விலை?</string>
     <string name="shelf_same_price">அதே %s</string>
     <string name="shelf_daily_done">இன்றைய விலை எல்லாம் போட்டாச்சு</string>
+    <string name="counter_title">டப்பா, தொங்கும் பாக்கெட்</string>
+    <string name="counter_none">மிட்டாய் டப்பா, சாக்லேட் பெட்டி, தொங்கும் பாக்கெட் இங்கே வரும்</string>
+    <string name="counter_buy">வாங்கணும்</string>
+    <string name="counter_fill">நிரப்புங்க</string>
+    <string name="counter_ask">எவ்வளவு இருக்கு?</string>
+    <string name="counter_left">%s இருக்கு</string>
+    <string name="counter_inside">உள்ளே %d</string>
+    <string name="counter_to_fill">%d நிரப்பணும்</string>
+    <string name="counter_to_buy">%d வாங்கணும்</string>
+    <string name="counter_how_full">இப்போ எவ்வளவு இருக்கு?</string>
+    <string name="counter_full">முழுசு</string>
+    <string name="counter_half">பாதி</string>
+    <string name="counter_little">கொஞ்சம்</string>
+    <string name="counter_empty">காலி</string>
+    <string name="counter_spare">உள்ளே இருக்கும் முழு %s</string>
+    <string name="counter_holds">1 %1$s = %2$s</string>
+    <string name="counter_holds_ask">ஒரு முழு %sல் எத்தனை இருக்கும்?</string>
+    <string name="counter_change">மாற்று</string>
+    <string name="counter_save">சேமி: சுமார் %s</string>
+    <string name="counter_i_filled">நிரப்பிட்டேன்</string>
+    <string name="counter_filled">நிரப்பியாச்சு</string>
 </resources>

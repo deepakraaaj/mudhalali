@@ -20,6 +20,8 @@ object Go {
     /** Where stock and new items come in. */
     const val ADD = "add"
     const val ASKS = "asks"
+    /** Jars and boxes on the counter and strips on hooks: what to fill, what to buy. */
+    const val COUNTER = "counter"
 
     // Camera
     const val SCAN = "scan"

@@ -26,6 +26,7 @@ fun PackKind.label(): Int = when (this) {
     PackKind.BOX -> R.string.pack_box
     PackKind.SACK -> R.string.pack_sack
     PackKind.TIN -> R.string.pack_tin
+    PackKind.JAR -> R.string.pack_jar
 }
 
 fun SellUnit.label(): Int = when (this) {

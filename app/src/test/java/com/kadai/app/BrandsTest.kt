@@ -3,8 +3,10 @@ package com.kadai.app
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation.compose.NavHost
@@ -105,11 +107,40 @@ class BrandsTest {
         }
         phone.show { val nav = rememberNavController(); NavHost(nav, Go.product(ids[0])) { shelfScreens(nav) } }
         fun seen(text: String) = phone.waitUntil(5_000) { phone.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
-        seen("₹10"); seen("Aachi  ₹32"); seen("Sakthi  ₹30"); seen("Sold ₹32")
-        phone.onAllNodesWithText("Amma  ₹45").assertCountEquals(0)
-        phone.onNodeWithText("100 g").performClick(); seen("Sold ₹60"); seen("Aachi  ₹60"); seen("Sakthi  ₹58"); seen("Amma  ₹45")
+        fun card(brand: String, under: String) = hasText(brand) and hasText(under)
+        fun shown(brand: String, under: String) = phone.waitUntil(5_000) { phone.onAllNodes(card(brand, under)).fetchSemanticsNodes().isNotEmpty() }
+        seen("₹10"); shown("Aachi", "₹32"); shown("Sakthi", "₹30"); shown("Annapoorna", "+ Add"); seen("Sold ₹32")
+        phone.onAllNodes(card("Amma", "₹45")).assertCountEquals(0)
+        phone.onNodeWithText("100 g").performClick(); seen("Sold ₹60"); shown("Aachi", "₹60"); shown("Sakthi", "₹58"); shown("Amma", "₹45")
         phone.photos(); phone.shot("brands-sizes")
-        phone.onNodeWithText("Sakthi  ₹58").performClick(); seen("Sold ₹58")
+        // Every size carries this brand's own price, and a new price is one tap on the old one.
+        shown("50 g", "₹32"); shown("200 g", "₹115")
+        phone.onNodeWithContentDescription("Change the price").performClick(); seen("What is the price of 100 g?")
+        phone.onNodeWithText("6").performClick(); phone.onNodeWithText("4").performClick(); phone.onNodeWithText("Save").performClick()
+        seen("Sold ₹64"); shown("100 g", "₹64"); shown("Aachi", "₹64"); shown("200 g", "₹115")
+        phone.onNode(card("Sakthi", "₹58")).performClick(); seen("Sold ₹58"); shown("50 g", "₹30"); shown("200 g", "–")
+    }
+
+    @Test fun `loose oil the shop already has still leads to every size and brand, and one tap adds a packet`() {
+        val loose = runBlocking { app.shop.saveProduct(Product(nameEn = "Sunflower oil", nameTa = "சூரியகாந்தி எண்ணெய்", unit = SellUnit.LITRE, shape = PackShape.TIN, pricePaise = 105_00, category = "OIL", picture = "gold_winner")) }
+        phone.show { val nav = rememberNavController(); NavHost(nav, Go.product(loose)) { shelfScreens(nav) } }
+        fun seen(text: String) = phone.waitUntil(5_000) { phone.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        seen("Loose"); seen("500 ml"); seen("5 litre")
+        phone.photos(); phone.shot("brands-loose")
+        phone.onAllNodesWithText("1 litre").onFirst().performClick(); seen("Gold Winner"); seen("Sundrop"); seen("Fortune")
+        phone.photos(); phone.shot("brands-oil")
+        phone.onNodeWithText("Gold Winner").performClick(); seen("Save")
+        for (n in listOf("9", "8")) phone.onNodeWithText(n).performClick()
+        phone.onNodeWithText("Save").performClick()
+        seen("Sold ₹98")
+        phone.photos(); phone.shot("brands-oil-added")
+    }
+
+    @Test fun `oil is sold in packets only, and chips by brand and price`() {
+        assertTrue(plain.filter { it.aisle == Aisle.OIL }.all { it.unit == SellUnit.PIECE && it.size.isNotEmpty() })
+        val chips = ready.families.values.single { ready.all[it.members[0]].nameEn == "Potato chips" }
+        assertEquals(listOf("", "Lays", "Bingo", "Too Yumm"), chips.rows.map { it.nameEn })
+        assertTrue(chips.members.all { ready.all[it].run { shape == PackShape.SARAM && packs == listOf(PackKind.SARAM to 12_000L) && rupees > 0 } })
     }
 
     @Test fun `a ten rupee packet comes with its price, in a strip, and is found by asking for it`() {

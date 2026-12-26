@@ -14,7 +14,7 @@ enum class SellUnit { PIECE, KG, LITRE }
 enum class PackShape { BAG, BOX, JAR, BOTTLE, SARAM, SACK, TIN, TRAY }
 
 /** Bigger packs an item comes in. */
-enum class PackKind { PACKET, SARAM, BUNDLE, DOZEN, TRAY, BOX, SACK, TIN }
+enum class PackKind { PACKET, SARAM, BUNDLE, DOZEN, TRAY, BOX, SACK, TIN, JAR }
 
 enum class PayMode { CASH, UPI, CREDIT }
 

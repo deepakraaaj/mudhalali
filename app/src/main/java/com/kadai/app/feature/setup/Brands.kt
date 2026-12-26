@@ -2,6 +2,16 @@ package com.kadai.app.feature.setup
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
@@ -23,7 +33,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -85,7 +94,7 @@ fun withBrands(items: List<StarterItem>, charts: Map<String, BrandChart>): Ready
                 at[key(name, size)] ?: at.getOrPut(key(nameTa, size)) {
                     all += plain.copy(nameEn = known?.nameEn ?: name, nameTa = nameTa, brand = brandEn, size = size, picture = known?.picture.orEmpty())
                         // Small packets hang in strips.
-                        .let { if (it.rupees > 0) it.copy(shape = PackShape.SARAM, packs = listOf(PackKind.SARAM to 10_000L), lowMilli = 10_000) else it }
+                        .let { if (it.rupees > 0 && it.shape != PackShape.SARAM) it.copy(shape = PackShape.SARAM, packs = listOf(PackKind.SARAM to 10_000L), lowMilli = 10_000) else it }
                     all.lastIndex
                 }
             })
@@ -105,6 +114,33 @@ fun ReadyList.itemOf(product: Product): Pair<String, List<String>> {
     return item to at?.value.orEmpty() + item + product.nameEn
 }
 
+/** One brand in one size: [product] when the shop has it, otherwise [starter], ready to add. */
+class Option(val size: String, val brand: String, val product: Product?, val starter: StarterItem?) {
+    val key = sizeKey(size)
+    val art get() = product ?: starter!!.product()
+}
+
+fun sizeKey(size: String) = size.filterNot { it == ' ' }.lowercase()
+
+/** The item in every brand and size: what the shop [have], then the rest of the ready list, brands before the one without. */
+fun ReadyList.options(have: List<Product>, names: List<String>): List<Option> {
+    val shelf = have.map { ShelfName(it.nameEn, it.nameTa, it.sizeLabel, it.pricePaise) }.shelfPrices()
+    val more = all.filter { it.nameEn in names && (it.size.isNotEmpty() || it.unit != SellUnit.PIECE) && it.priceIn(shelf) == null }
+    return have.map { Option(it.sizeLabel, it.brand, it, null) } + more.sortedBy { it.brand.isEmpty() }.map { Option(it.size, it.brand, null, it) }
+}
+
+/** A brand as a card with its picture, so brands stand side by side. [under] is its price, or how to add it. */
+@Composable
+fun BrandCard(name: String, art: Product?, marked: Boolean, modifier: Modifier, under: @Composable () -> Unit) = Column(
+    modifier.clip(RoundedCornerShape(14.dp)).background(if (marked) Ink.brandSoft else Ink.paper)
+        .border(if (marked) 2.dp else 1.dp, if (marked) Ink.brand else Ink.line, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp, vertical = 8.dp),
+    Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
+) {
+    if (art == null) Icon(Icons.Rounded.Add, null, Modifier.size(56.dp).padding(12.dp), Ink.brand) else PackArt(art, Modifier.size(56.dp))
+    Text(name, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    under()
+}
+
 /** The sizes on top, and under them every brand that comes in the open size, with its price once the shop has it. */
 @Composable
 fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (Int) -> Unit, onDone: () -> Unit) = Column(Modifier.fillMaxWidth()) {
@@ -122,24 +158,27 @@ fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (I
             Choice(if (chosen > 0) "$s  ($chosen)" else s, s == size, { size = s }, Modifier.heightIn(min = 48.dp))
         }
     }
-    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
         // Known brands first: that is what most packets are.
-        for (row in family.rows.drop(1) + family.rows.first()) {
-            val i = row.places.firstOrNull { state.all[it].size == size } ?: continue
-            val have = i in state.onShelf
-            val chosen = i in state.chosen
-            HorizontalDivider(color = Ink.line)
-            Row(
-                Modifier.fillMaxWidth().background(if (chosen) Ink.brandSoft else Ink.paper).toggleable(chosen || have, enabled = !have, role = Role.Checkbox, onValueChange = { onToggle(i) })
-                    .heightIn(min = 58.dp).padding(horizontal = 16.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-            ) {
-                Text(if (row.nameEn.isEmpty()) stringResource(R.string.shelf_no_brand) else if (language == "ta") row.nameTa else row.nameEn, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                if (have) PriceTag(state.prices[i] ?: 0)
-                Icon(
-                    if (have) Icons.Rounded.Check else if (chosen) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, null, Modifier.size(26.dp),
-                    if (have) Ink.greenText else if (chosen) Ink.brand else Ink.soft,
-                )
+        val here = (family.rows.drop(1) + family.rows.first()).mapNotNull { row -> row.places.firstOrNull { state.all[it].size == size }?.let { row to it } }
+        for (three in here.chunked(3)) Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
+            for ((row, i) in three) {
+                val have = i in state.onShelf
+                val chosen = i in state.chosen
+                BrandCard(
+                    if (row.nameEn.isEmpty()) stringResource(R.string.shelf_no_brand) else if (language == "ta") row.nameTa else row.nameEn, state.all[i].product(), chosen,
+                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).toggleable(chosen || have, enabled = !have, role = Role.Checkbox, onValueChange = { onToggle(i) }),
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (have) PriceTag(state.prices[i] ?: 0)
+                        Icon(
+                            if (have) Icons.Rounded.Check else if (chosen) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, null, Modifier.size(26.dp),
+                            if (have) Ink.greenText else if (chosen) Ink.brand else Ink.soft,
+                        )
+                    }
+                }
             }
+            repeat(3 - three.size) { Spacer(Modifier.weight(1f)) }
         }
     }
     BigButton(stringResource(R.string.done), onDone, Modifier.padding(16.dp))

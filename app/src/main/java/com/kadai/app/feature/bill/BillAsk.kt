@@ -249,6 +249,7 @@ private fun PackKind?.shape(): PackShape? = when (this) {
     PackKind.TRAY -> PackShape.TRAY
     PackKind.SACK -> PackShape.SACK
     PackKind.TIN -> PackShape.TIN
+    PackKind.JAR -> PackShape.JAR
     PackKind.PACKET -> PackShape.BAG
 }
 

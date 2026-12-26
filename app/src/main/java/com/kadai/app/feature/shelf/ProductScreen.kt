@@ -29,9 +29,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -102,11 +103,16 @@ import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Dot
 import com.kadai.app.ui.Go
+import com.kadai.app.feature.setup.BrandCard
+import com.kadai.app.feature.setup.Option
 import com.kadai.app.feature.setup.ReadyList
+import com.kadai.app.feature.setup.StarterItem
 import com.kadai.app.feature.setup.inOrder
 import com.kadai.app.feature.setup.itemOf
+import com.kadai.app.feature.setup.options
 import com.kadai.app.feature.setup.readBrands
 import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.sizeKey
 import com.kadai.app.feature.setup.withBrands
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
@@ -184,9 +190,10 @@ class ProductViewModel(private val shop: Shop, ready: () -> ReadyList, id: Long,
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     private val list = flow { emit(ready()) }.flowOn(Dispatchers.IO)
-    /** The same item in every brand and size. */
-    val packets = combine(shop.product(id).distinctUntilChangedBy { listOf(it?.nameEn, it?.brand, it?.sizeLabel) }, list, ::Pair).flatMapLatest { (product, list) ->
-        if (product == null || product.sizeLabel.isEmpty()) flowOf(emptyList()) else list.itemOf(product).let { (item, names) -> shop.db.shelf().packets(item, names) }
+    /** The same item in every brand and size, also those the shop does not have yet. */
+    val packets = combine(shop.product(id).distinctUntilChangedBy { listOf(it?.nameEn, it?.brand, it?.sizeLabel, it?.unit) }, list, ::Pair).flatMapLatest { (product, list) ->
+        if (product == null || (product.sizeLabel.isEmpty() && product.unit == SellUnit.PIECE)) flowOf(emptyList())
+        else list.itemOf(product).let { (item, names) -> shop.db.shelf().packets(item, names).map { list.options(it, names) } }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val customers = shop.people(PartyKind.CUSTOMER).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
     val cart = MutableStateFlow(Cart(if (packId > 0) Pick.Whole(packId) else Pick.Amount(ONE)))
@@ -224,6 +231,9 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
     val sale = info.sale(cart.pick, cart.times)!!
     var ask by remember { mutableStateOf<Ask?>(null) }
     var note by remember { mutableStateOf<SaleNote?>(null) }
+    var adding by remember { mutableStateOf<StarterItem?>(null) }
+    var added by remember { mutableStateOf<Long?>(null) }
+    fun open(id: Long) = nav.navigate(Go.product(id)) { popUpTo(Go.PRODUCT) { inclusive = true } }
     val words = LocalResources.current
     val toasts = LocalToasts.current
     val failed = stringResource(R.string.shelf_failed)
@@ -282,16 +292,23 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
             find = { nav.navigate(Go.findPhoto(product.id)) }, camera = camera, gallery = gallery,
             ask = { ask = if (it == Ask.Money && info.unitPaise <= 0) Ask.Price else it },
             expiry = { nav.navigate(Go.expiry(it)) }, undo = { note?.undo?.invoke(); note = null },
-            size = { nav.navigate(Go.product(it)) { popUpTo(Go.PRODUCT) { inclusive = true } } },
+            size = ::open, add = { adding = it }, other = { nav.navigate(Go.edit(name = product.nameEn.removePrefix("${product.brand} "))) },
         ),
         packets,
     )
+
+    adding?.let { new ->
+        ModalBottomSheet({ adding = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Ink.paper) {
+            DailySheet(Daily(new.product(), new), language) { paise -> adding = null; app.write(toasts, failed) { added = shop.setDaily(Daily(new.product(), new), paise) } }
+        }
+    }
+    LaunchedEffect(added) { added?.let(::open) }
 
     val asking = ask ?: return
     ModalBottomSheet({ ask = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         when (asking) {
             Ask.Price -> RupeeSheet(
-                stringResource(R.string.shelf_price_of, unitName(product.unit)), stringResource(R.string.save),
+                stringResource(R.string.shelf_price_of, product.sizeLabel.ifEmpty { unitName(product.unit) }), stringResource(R.string.save),
             ) { ask = null; app.write(toasts, failed) { shop.setPrice(id, it) } }
             Ask.Money -> RupeeSheet(
                 stringResource(R.string.shelf_money_for), stringResource(R.string.shelf_ok), listOf(5_00, 10_00, 20_00, 50_00),
@@ -345,23 +362,25 @@ class ProductActions(
     val back: () -> Unit = {}, val say: () -> Unit = {}, val edit: () -> Unit = {}, val pick: (Pick) -> Unit = {}, val times: (Int) -> Unit = {},
     val upi: (Boolean) -> Unit = {}, val sell: () -> Unit = {}, val credit: () -> Unit = {}, val ask: (Ask) -> Unit = {},
     val expiry: (Long) -> Unit = {}, val undo: () -> Unit = {}, val find: () -> Unit = {}, val camera: () -> Unit = {}, val gallery: () -> Unit = {},
-    val size: (Long) -> Unit = {}, val stock: () -> Unit = {},
+    val size: (Long) -> Unit = {}, val stock: () -> Unit = {}, val add: (StarterItem) -> Unit = {}, val other: () -> Unit = {},
 )
 
 @Composable
-fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: String, note: SaleNote?, act: ProductActions, packets: List<Product> = emptyList()) = BoxWithConstraints(Modifier.fillMaxSize()) {
+fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: String, note: SaleNote?, act: ProductActions, packets: List<Option> = emptyList()) = BoxWithConstraints(Modifier.fillMaxSize()) {
     // Loose goods need two rows of choices, so their shelf gives up some height.
-    val rackHeight = (maxHeight * if (info.product.unit == SellUnit.PIECE) .31f else .24f).coerceIn(140.dp, 270.dp)
+    val brandCards = packets.count { it.key == sizeKey(info.product.sizeLabel) } > 1
+    // The brand cards already show the photo, so the shelf gives way to them.
+    val rackHeight = if (brandCards) 110.dp else (maxHeight * if (info.product.unit == SellUnit.PIECE) .31f else .24f).coerceIn(140.dp, 270.dp)
     Column {
         TopBar(info.product, language, act)
-        if (packets.size > 1) Packets(info.product, packets, act.size)
+        if (packets.size > 1) Packets(info.product, packets, act)
         Box(Modifier.weight(1f)) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 12.dp), Arrangement.spacedBy(10.dp)) {
                 if (info.expired > 0) ExpiredBand(LocalResources.current.stock(info.expired, info.product.unit, info.packs))
                 Column(Modifier.clip(card).background(Ink.paper)) {
                     val hasPhoto = info.product.photoPath != null || info.product.picture.isNotEmpty()
                     if (hasPhoto) Rack(info.product, rackHeight)
-                    PriceAndStock(info, cart, showCost, if (hasPhoto) 0.dp else 18.dp)
+                    PriceAndStock(info, cart, showCost, if (hasPhoto) 0.dp else 18.dp) { act.ask(Ask.Price) }
                     // Small on purpose: the price is what the owner came for.
                     if (!hasPhoto) PhotoWays(act.find, act.camera, act.gallery, Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp))
                     if (info.batches.isNotEmpty()) HorizontalDivider(Modifier.padding(top = 12.dp), color = Ink.line)
@@ -381,23 +400,31 @@ fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: S
     }
 }
 
-private fun Product.sizeKey() = sizeLabel.filterNot { it == ' ' }.lowercase()
-
-/** The sizes the shop has, and under them every brand in this size with its price. */
+/** Every size, and under them the brands in the open size side by side, with the price or a way to add them. */
 @Composable
-private fun Packets(product: Product, packets: List<Product>, open: (Long) -> Unit) = Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(8.dp)) {
-    val sizes = packets.groupBy { it.sizeKey() }.toSortedMap(compareBy({ inOrder(it) }, { it }))
-    val oneBrand = packets.distinctBy { it.brand.lowercase() }.size == 1
-    fun text(name: String, p: Product) = if (p.pricePaise > 0) "$name  ${p.pricePaise.rupees()}" else name
+private fun Packets(product: Product, packets: List<Option>, act: ProductActions) = Column(Modifier.padding(bottom = 10.dp), Arrangement.spacedBy(8.dp)) {
+    val mine = sizeKey(product.sizeLabel)
+    var size by remember(product.id) { mutableStateOf(mine) }
+    val sizes = packets.groupBy { it.key }.toSortedMap(compareBy({ inOrder(it) }, { it }))
     if (sizes.size > 1) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
         for ((key, same) in sizes) {
-            // The same brand in the other size when there is one.
-            val p = same.firstOrNull { it.id == product.id } ?: same.firstOrNull { it.brand.equals(product.brand, ignoreCase = true) } ?: same.first()
-            Choice(if (oneBrand) text(p.sizeLabel, p) else p.sizeLabel, key == product.sizeKey(), { if (key != product.sizeKey()) open(p.id) }, Modifier.heightIn(min = 48.dp))
+            // This brand in that size, when the shop has it: its own price, for 200 g is not always twice 100 g.
+            val p = if (key == mine) product else same.firstOrNull { it.product != null && it.brand.equals(product.brand, ignoreCase = true) }?.product
+            WayTile(same.first().size.ifEmpty { stringResource(R.string.shelf_loose) }, p?.pricePaise?.takeIf { it > 0 }?.rupees() ?: "–", key == size, Modifier.widthIn(min = 72.dp)) {
+                if (p == null || key == mine) size = key else act.size(p.id)
+            }
         }
     }
-    if (!oneBrand) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
-        for (p in sizes[product.sizeKey()].orEmpty()) Choice(text(p.brand.ifEmpty { stringResource(R.string.shelf_no_brand) }, p), p.id == product.id, { if (p.id != product.id) open(p.id) }, Modifier.heightIn(min = 48.dp))
+    val here = sizes[size].orEmpty()
+    if (here.size > 1 || size != mine) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).height(IntrinsicSize.Max).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
+        val card = Modifier.width(104.dp).fillMaxHeight().clip(RoundedCornerShape(14.dp))
+        for (o in here) {
+            val p = o.product
+            BrandCard(o.brand.ifEmpty { stringResource(R.string.shelf_no_brand) }, o.art, p?.id == product.id, card.clickable(role = Role.Button) { if (p == null) act.add(o.starter!!) else if (p.id != product.id) act.size(p.id) }) {
+                if (p != null) PriceTag(p.pricePaise) else Text("+ " + stringResource(R.string.shelf_add_brand), style = MaterialTheme.typography.titleSmall, color = Ink.brand)
+            }
+        }
+        BrandCard(stringResource(R.string.shelf_other_brand), null, false, card.clickable(role = Role.Button, onClick = act.other)) {}
     }
 }
 
@@ -431,7 +458,7 @@ private fun ExpiredBand(amount: String) = Row(
 }
 
 @Composable
-private fun PriceAndStock(info: ProductInfo, cart: Cart, showCost: Boolean, top: Dp) {
+private fun PriceAndStock(info: ProductInfo, cart: Cart, showCost: Boolean, top: Dp, onPrice: () -> Unit) {
     val product = info.product
     // The tag names the price of one, or of the whole pack being sold.
     val shown = cart.pick as? Pick.Whole ?: Pick.Amount(ONE)
@@ -440,7 +467,11 @@ private fun PriceAndStock(info: ProductInfo, cart: Cart, showCost: Boolean, top:
     Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 16.dp, top = top), Arrangement.spacedBy(12.dp)) {
         Column(Modifier.widthIn(max = 220.dp)) {
             val length = one.totalPaise.rupees().length
-            PriceTag(one.totalPaise, size = (if (length <= 4) 56 else if (length <= 6) 46 else 36).sp)
+            // A pack sold whole has its own price, set where packs are.
+            Row(if (shown is Pick.Whole) Modifier else Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onPrice), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+                PriceTag(one.totalPaise, size = (if (length <= 4) 56 else if (length <= 6) 46 else 36).sp)
+                if (shown !is Pick.Whole) Icon(Icons.Rounded.Edit, stringResource(R.string.shelf_change_price), Modifier.size(22.dp), Ink.brand)
+            }
             val per = if (shown is Pick.Whole) "1 " + stringResource(info.packs.first { it.id == shown.packId }.kind.label())
             else if (product.unit != SellUnit.PIECE) unitName(product.unit) else null
             Row(Modifier.padding(top = 5.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {

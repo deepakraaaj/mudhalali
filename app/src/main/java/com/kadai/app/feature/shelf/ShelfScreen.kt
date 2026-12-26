@@ -165,7 +165,7 @@ data class ShelfItem(val key: String, val product: Product)
 
 data class ShelfInfo(
     val today: Long, val counts: Map<ShelfFilter, Int> = emptyMap(), val offers: Map<Long, Long> = emptyMap(), val groups: List<GroupCount> = emptyList(),
-    val daily: List<Daily> = emptyList(),
+    val daily: List<Daily> = emptyList(), val counter: List<Counter> = emptyList(),
 )
 
 /** Where the owner is standing: one group (one brand of it), or everything a filter lets through. Null is the front, with all groups. */
@@ -197,8 +197,8 @@ class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>) 
         val counts = combine(products.count(), products.countSellFirst(day + SOON_DAYS), shop.db.shelf().countLow(), products.countFinished()) { all, soon, low, finished ->
             mapOf(ShelfFilter.ALL to all, ShelfFilter.SELL_FIRST to soon, ShelfFilter.LOW to low, ShelfFilter.FINISHED to finished)
         }
-        combine(counts, shop.db.shelf().watchOffers(day), shop.db.shelf().groups(), daily) { n, offers, groups, daily ->
-            ShelfInfo(day, n, offers.associate { it.productId to it.offerPaise }, groups, daily)
+        combine(counts, shop.db.shelf().watchOffers(day), shop.db.shelf().groups(), daily, shop.counter()) { n, offers, groups, daily, counter ->
+            ShelfInfo(day, n, offers.associate { it.productId to it.offerPaise }, groups, daily, counter)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ShelfInfo(shop.today()))
 
@@ -355,6 +355,7 @@ private fun Groups(info: ShelfInfo, language: String, onPlace: (Place) -> Unit, 
             for (f in ShelfFilter.entries) FilterTile(f, info.counts[f], Modifier.weight(if (f == ShelfFilter.SELL_FIRST) 1.5f else 1f)) { onPlace(Place(filter = f)) }
         }
     }
+    if (info.counter.isNotEmpty()) item(span = { GridItemSpan(3) }) { CounterLine(info.counter) { open(Go.COUNTER) } }
     val have = info.groups.associate { it.name to it.items }
     items(Aisle.entries.filter { it.name in have }, { it.name }, contentType = { 1 }) { aisle -> GroupTile(aisle, stringResource(aisle.label), have[aisle.name]) { onPlace(Place(aisle.name)) } }
     val other = info.groups.filter { g -> Aisle.entries.none { it.name == g.name } }

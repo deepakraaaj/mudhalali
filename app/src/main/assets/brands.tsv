@@ -13,9 +13,12 @@ FLOUR	Rava	Naga=நாகா:1 kg,Aashirvaad=ஆசீர்வாத்:1 kg
 FLOUR	Wheat rava	Naga=நாகா:500 g
 FLOUR	Idiyappam flour	Anil=அனில்:500 g,Naga=நாகா:500 g
 FLOUR	Ragi flour	Anil=அனில்:500 g
-OIL	Sunflower oil	Gold Winner=கோல்டு வின்னர்:500 ml/1 litre/5 litre,Sunland=சன்லேண்ட்:500 ml/1 litre,Fortune=ஃபார்ச்சூன்:500 ml/1 litre/2 litre/5 litre
+OIL	Sunflower oil	Gold Winner=கோல்டு வின்னர்:500 ml/1 litre/5 litre,Sunland=சன்லேண்ட்:500 ml/1 litre,Fortune=ஃபார்ச்சூன்:500 ml/1 litre/2 litre/5 litre,Sundrop=சன்டிராப்:1 litre
 OIL	Sesame oil	Idhayam=இதயம்:200 ml/500 ml/1 litre/2 litre/5 litre
-OIL	Groundnut oil	Mr. Gold=மிஸ்டர் கோல்டு:1 litre
+OIL	Groundnut oil	Mr. Gold=மிஸ்டர் கோல்டு:1 litre,Gold Winner=கோல்டு வின்னர்:1 litre
+OIL	Coconut oil	Porna=பூர்ணா:500 ml/1 litre
+SNACK	Potato chips	Lays=லேஸ்:₹5/₹10/₹20,Bingo=பிங்கோ:₹5/₹10/₹20,Too Yumm=டூ யம்:₹10/₹20
+SNACK	Masala puffs	Kurkure=குர்குரே:₹5/₹10/₹20,Bingo Mad Angles=பிங்கோ மேட் ஆங்கிள்ஸ்:₹5/₹10/₹20,Bingo Tedhe Medhe=பிங்கோ டேடே மேடே:₹5/₹10/₹20,Too Yumm Karare=டூ யம் கராரே:₹10/₹20
 NOODLE	Semiya	Anil=அனில்:180 g/450 g,Bambino=பாம்பினோ:200 g/400 g/850 g,Savorit=சேவரிட்:200 g/500 g/800 g
 PICKLE	Mango pickle	Aachi=ஆச்சி:200 g,Ruchi=ருசி:₹5/300 g,Priya=ப்ரியா:300 g/500 g
 PICKLE	Lime pickle,Garlic pickle,Citron pickle	Ruchi=ருசி:₹5
