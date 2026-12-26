@@ -60,7 +60,6 @@ import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.Mudhalali
-import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.Pose
 import com.kadai.app.ui.names
@@ -155,7 +154,7 @@ private fun FoundRow(art: Product, name: String, under: String, does: String, on
     Modifier.clip(RoundedCornerShape(16.dp)).background(Ink.paper).clickable(onClickLabel = does, role = Role.Button, onClick = onClick).fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 8.dp),
     Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
 ) {
-    PackArt(art, Modifier.size(52.dp))
+    GoodsArt(art, Modifier.size(52.dp))
     Column(Modifier.weight(1f)) {
         Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(under, style = MaterialTheme.typography.bodySmall, color = Ink.soft)

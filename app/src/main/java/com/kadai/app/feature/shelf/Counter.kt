@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -46,7 +46,6 @@ import com.kadai.app.domain.ONE
 import com.kadai.app.domain.qty
 import com.kadai.app.feature.setup.Aisle
 import com.kadai.app.ui.BigButton
-import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.KeyPad
 import com.kadai.app.ui.LineButton
@@ -119,16 +118,16 @@ suspend fun Shop.setHolds(id: Long, holder: PackKind, fullMilli: Long): suspend 
 @Composable
 fun HoldsAsk(holder: PackKind, onSkip: () -> Unit, onDone: (Long) -> Unit) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally) {
     var text by remember { mutableStateOf("") }
-    Text(stringResource(R.string.counter_holds_ask, stringResource(holder.label())), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    Text(stringResource(R.string.counter_holds_ask, stringResource(holder.label())), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium)
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
         for (n in if (holder == PackKind.JAR) listOf(50, 100, 150, 200) else listOf(10, 12, 20, 24)) {
-            Choice("$n", false, { onDone(n * ONE) }, Modifier.weight(1f).heightIn(min = 48.dp))
+            LineButton("$n", { onDone(n * ONE) }, Modifier.weight(1f))
         }
     }
     Text(text.ifEmpty { "–" }, style = priceStyle(40.sp))
     KeyPad(text, { text = it }, decimals = 0, maxDigits = 4)
     BigButton(stringResource(R.string.shelf_ok), { onDone(text.toLong() * ONE) }, enabled = (text.toIntOrNull() ?: 0) > 0)
-    LineButton(stringResource(R.string.counter_pieces), onSkip, Modifier.fillMaxWidth())
+    QuietButton(stringResource(R.string.counter_pieces), onSkip, Modifier.fillMaxWidth())
 }
 
 /** A look is enough: how full the one in use is, and how many full ones wait inside. Nothing is chosen at first, so what is not touched stays exact. */
@@ -136,23 +135,24 @@ fun HoldsAsk(holder: PackKind, onSkip: () -> Unit, onDone: (Long) -> Unit) = Col
 fun LevelSheet(product: Product, holder: PackKind, packs: List<Pack>, language: String, onHolds: (Long) -> Unit, onType: () -> Unit, onSave: (Long) -> Unit) = SheetColumn {
     val full = packs.fullOf(holder)
     var asking by remember(full) { mutableStateOf(full == null) }
-    Text(product.names(language).first, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+    SheetTitle(product.names(language).first)
     if (asking || full == null) return@SheetColumn HoldsAsk(holder, onType) { if (it == full) asking = false else onHolds(it) }
     val (open, inside) = inUse(product.stockMilli, full)
     var quarters by remember(full) { mutableStateOf<Int?>(null) }
     var spare by remember(full) { mutableIntStateOf(inside.toInt()) }
     val kind = stringResource(holder.label())
-    if (!product.notCounted) Text(stringResource(R.string.shelf_count_app, stockText(product, packs)), style = MaterialTheme.typography.bodyMedium, color = Ink.soft, textAlign = TextAlign.Center)
-    Text(stringResource(R.string.counter_how_full), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+    if (!product.notCounted) Text(stringResource(R.string.shelf_count_app, stockText(product, packs)), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, color = Ink.soft)
+    Text(stringResource(R.string.counter_how_full), Modifier.fillMaxWidth().padding(top = 6.dp), style = MaterialTheme.typography.titleMedium)
+    // Four of them on one ground, side by side, so they compare at a glance.
+    Row(Modifier.fillMaxWidth().background(GROUND, RoundedCornerShape(16.dp)).padding(4.dp)) {
         for ((n, word) in LEVELS) Column(
-            Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(if (n == quarters) Ink.brandSoft else Ink.paper)
-                .border(if (n == quarters) 2.dp else 1.dp, if (n == quarters) Ink.brand else Ink.line, RoundedCornerShape(14.dp))
-                .selectable(n == quarters, role = Role.RadioButton) { quarters = n }.padding(vertical = 8.dp),
-            Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
+            Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).background(if (n == quarters) Ink.paper else GROUND)
+                .border(2.dp, if (n == quarters) Ink.brand else GROUND, RoundedCornerShape(12.dp))
+                .selectable(n == quarters, role = Role.RadioButton) { quarters = n }.padding(vertical = 10.dp),
+            Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally,
         ) {
-            CounterArt(Counter(product.copy(stockMilli = full * n / 4, countedAt = 1), full, full * n / 4, 0, Need.FINE, ""), Modifier.size(68.dp))
-            Text(stringResource(word), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+            CounterArt(Counter(product.copy(stockMilli = full * n / 4, countedAt = 1), full, full * n / 4, 0, Need.FINE, ""), Modifier.fillMaxWidth().height(if (holder == PackKind.BOX) 88.dp else 112.dp).padding(horizontal = 5.dp).then(if (holder == PackKind.SARAM) Modifier.rod() else Modifier))
+            Text(stringResource(word), style = MaterialTheme.typography.labelMedium, color = if (n == quarters) Ink.brand else Ink.dark, textAlign = TextAlign.Center)
         }
     }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
@@ -163,13 +163,13 @@ fun LevelSheet(product: Product, holder: PackKind, packs: List<Pack>, language: 
     }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Text(stringResource(R.string.counter_holds, kind, full.qty()), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-        LineButton(stringResource(R.string.counter_change), { asking = true })
+        QuietButton(stringResource(R.string.counter_change), { asking = true })
     }
-    if (quarters == 0 && spare > 0) Text(stringResource(R.string.counter_open_next, kind), style = MaterialTheme.typography.titleSmall, color = Ink.amberText, textAlign = TextAlign.Center)
+    if (quarters == 0 && spare > 0) Text(stringResource(R.string.counter_open_next, kind), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleSmall, color = Ink.amberText)
     val total = quarters?.let { counterTotal(full, it, spare) } ?: (spare * full + open)
     val touched = quarters != null || spare != inside.toInt()
     BigButton(if (touched) stringResource(if (quarters == null) R.string.counter_save_exact else R.string.counter_save, total.qty()) else stringResource(R.string.save), { onSave(total) }, enabled = touched)
-    LineButton(stringResource(R.string.counter_pieces), onType, Modifier.fillMaxWidth())
+    QuietButton(stringResource(R.string.counter_pieces), onType, Modifier.fillMaxWidth())
 }
 
 private val LEVELS = listOf(4 to R.string.counter_full, 2 to R.string.counter_half, 1 to R.string.counter_little, 0 to R.string.counter_empty)

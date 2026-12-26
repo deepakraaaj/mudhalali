@@ -78,6 +78,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavController
+import com.kadai.app.feature.shelf.GoodsArt
+import com.kadai.app.feature.shelf.holder
 import com.kadai.app.KadaiApp
 import com.kadai.app.R
 import com.kadai.app.data.SellUnit
@@ -90,7 +92,6 @@ import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.Mudhalali
-import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.PackSign
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.Photo
@@ -286,7 +287,7 @@ private fun FamilyCell(item: StarterItem, brands: String, chosen: Int, onShelf: 
     modifier.clip(RoundedCornerShape(16.dp)).background(if (chosen > 0) Ink.brandSoft else Ink.paper).clickable(role = Role.Button, onClick = onOpen).padding(8.dp),
 ) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().height(88.dp), Alignment.Center) { PackArt(item.product(), Modifier.size(if (item.picture.isEmpty()) 56.dp else 88.dp)) }
+        Box(Modifier.fillMaxWidth().height(88.dp), Alignment.Center) { GoodsArt(item.product(), Modifier.size(if (item.picture.isEmpty() && item.product().holder == null) 56.dp else 88.dp)) }
         Text(if (language == "ta") item.nameTa else item.nameEn, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis)
         Text(
             if (onShelf > 0) stringResource(R.string.setup_have_some, onShelf) else brands,
@@ -306,7 +307,7 @@ private fun PickCell(item: StarterItem, chosen: Boolean, onShelf: Boolean, langu
     ) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.fillMaxWidth().height(88.dp), Alignment.Center) {
-                PackArt(item.product(), Modifier.size(if (item.picture.isEmpty()) 56.dp else 88.dp))
+                GoodsArt(item.product(), Modifier.size(if (item.picture.isEmpty() && item.product().holder == null) 56.dp else 88.dp))
             }
             Text(
                 if (language == "ta") item.nameTa else item.nameEn, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelMedium,

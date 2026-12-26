@@ -6,12 +6,12 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.LocalShipping
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.ShoppingBag
 import androidx.compose.material.icons.rounded.Storefront
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -51,12 +52,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -65,6 +79,7 @@ import androidx.compose.ui.unit.sp
 import com.kadai.app.R
 import com.kadai.app.data.MoveType
 import com.kadai.app.data.Pack
+import com.kadai.app.data.PackKind
 import com.kadai.app.data.Party
 import com.kadai.app.data.PayMode
 import com.kadai.app.data.Product
@@ -76,7 +91,6 @@ import com.kadai.app.domain.parseRupees
 import com.kadai.app.domain.qty
 import com.kadai.app.domain.rupees
 import com.kadai.app.ui.BigButton
-import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.KeyPad
 import com.kadai.app.ui.LineButton
@@ -89,6 +103,7 @@ import com.kadai.app.ui.stockText
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import kotlin.math.abs
 import kotlin.math.sign
 
 /** "250 g", "1.5 kg", "3": the way a customer says it. */
@@ -98,9 +113,33 @@ fun Resources.measure(qtyMilli: Long, unit: SellUnit): String = when {
     else -> getString(if (unit == SellUnit.KG) R.string.shelf_grams else R.string.shelf_ml, qtyMilli.toString())
 }
 
-/** The item, large. When one is sold it slips away and the next comes forward; an undone sale comes back the other way. */
+/** The pale ground goods stand on. */
+internal val GROUND = Color(0xFFE3EDEA)
+
+/** A soft shadow where something touches the ground, [at] this part of its height. */
+internal fun Modifier.contactShadow(at: Float) = drawBehind {
+    val middle = Offset(size.width / 2, size.height * at)
+    scale(1f, .16f, middle) {
+        drawCircle(Brush.radialGradient(listOf(Color.Black.copy(alpha = .26f), Color.Black.copy(alpha = .1f), Color.Transparent), middle, size.width * .46f), size.width * .46f, middle)
+    }
+}
+
+/** The brass rod a strip hangs from. */
+internal fun Modifier.rod() = drawBehind {
+    val thick = 5.dp.toPx()
+    drawRoundRect(Brush.verticalGradient(listOf(Color(0xFFF1DDA6), Color(0xFFC9A35B), Color(0xFF8A6A2F)), 0f, thick), Offset.Zero, Size(size.width, thick), CornerRadius(thick / 2))
+}.padding(top = 2.dp)
+
+/** The jar, strip or box as full as it is, or else the photo. When one is sold the photo slips away and the next comes forward; an undone sale comes back the other way. */
 @Composable
-fun Rack(product: Product, height: Dp) {
+fun Rack(info: ProductInfo, height: Dp) {
+    val product = info.product
+    val hasPhoto = product.photoPath != null || product.picture.isNotEmpty()
+    // Nobody has said how much is in it: the photo tells more than a pale jar.
+    info.jar?.takeIf { it.need != Need.ASK || !hasPhoto }?.let {
+        val strip = product.holder == PackKind.SARAM
+        return CounterArt(it, Modifier.size(height).then(if (strip) Modifier.rod() else Modifier), small = strip)
+    }
     val stock = product.stockMilli
     val before = remember { longArrayOf(stock) }
     val slide = remember(stock) { Animatable((before[0] - stock).sign.toFloat()) }
@@ -108,36 +147,54 @@ fun Rack(product: Product, height: Dp) {
     SideEffect { before[0] = stock }
     LaunchedEffect(slide) { slide.animateTo(0f, tween(360, easing = FastOutSlowInEasing)) }
     LaunchedEffect(Unit) { arrive.animateTo(1f, tween(320, easing = FastOutSlowInEasing)) }
-    Box(Modifier.fillMaxWidth().height(height).background(Ink.paper), Alignment.Center) {
-        PackArt(product, Modifier.padding(vertical = 8.dp).size(height - 16.dp).graphicsLayer {
-            val away = kotlin.math.abs(slide.value)
-            translationX = slide.value * 60.dp.toPx()
-            val size = (.9f + .1f * arrive.value) * (1 - .12f * away)
-            scaleX = size; scaleY = size
-            alpha = (if (product.finished) .35f else 1f) * (1 - .6f * away) * arrive.value
-        })
-    }
+    val paint = remember { Paint().apply { blendMode = BlendMode.Multiply } }
+    PackArt(product, Modifier.contactShadow(.94f).size(height).drawWithContent {
+        // Photos are taken on white: multiplied, the white becomes the ground they stand on.
+        paint.alpha = (if (product.finished) .35f else 1f) * (1 - .6f * abs(slide.value)) * arrive.value
+        drawIntoCanvas {
+            it.saveLayer(Rect(Offset.Zero, size).inflate(60.dp.toPx()), paint)
+            drawContent()
+            it.restore()
+        }
+    }.graphicsLayer {
+        translationX = slide.value * 60.dp.toPx()
+        val size = (.9f + .1f * arrive.value) * (1 - .12f * abs(slide.value))
+        scaleX = size; scaleY = size
+    })
 }
+
+/** A tile to choose from. The chosen one is washed green with a firm edge, so the only solid green is the button that acts. */
+@Composable
+internal fun ChoiceTile(selected: Boolean, onClick: () -> Unit, modifier: Modifier, color: Color = Ink.paper, content: @Composable ColumnScope.() -> Unit) = Surface(
+    selected, onClick, modifier, shape = RoundedCornerShape(12.dp), color = if (selected) Ink.brandSoft else color,
+    contentColor = if (selected) Ink.brand else Ink.dark, border = if (selected) BorderStroke(2.dp, Ink.brand) else null,
+) { Column(Modifier.padding(horizontal = 3.dp, vertical = 5.dp), Arrangement.Center, Alignment.CenterHorizontally, content) }
 
 /** One way to sell, with its price. */
 @Composable
-fun WayTile(title: String, price: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) = Surface(
-    selected, onClick, modifier.heightIn(min = 54.dp), shape = RoundedCornerShape(10.dp), color = if (selected) Ink.brand else Ink.paper,
-    contentColor = if (selected) Color.White else Ink.dark, border = if (selected) null else BorderStroke(1.dp, Ink.line),
+fun WayTile(title: String, price: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) = ChoiceTile(selected, onClick, modifier.heightIn(min = 54.dp)) {
+    Text(title, style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current, textAlign = TextAlign.Center, maxLines = 2)
+    Text(price, style = priceStyle(19.sp, LocalContentColor.current), maxLines = 1)
+}
+
+/** A second or third choice: only words and an icon, but as easy to hit as any button. */
+@Composable
+internal fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, color: Color = Ink.brand, style: TextStyle = MaterialTheme.typography.titleSmall) = Row(
+    modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = 8.dp),
+    Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
 ) {
-    Column(Modifier.padding(horizontal = 3.dp, vertical = 5.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-        Text(title, style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current, textAlign = TextAlign.Center, maxLines = 2)
-        Text(price, style = priceStyle(19.sp, LocalContentColor.current), maxLines = 1)
-    }
+    if (icon != null) Icon(icon, null, Modifier.size(20.dp), color)
+    Text(text, style = style, color = color, textAlign = TextAlign.Center)
 }
 
 /** What happened to this item lately, newest first. Each line can be taken back. */
 @Composable
-fun Lately(info: ProductInfo, showCost: Boolean, onTakeBack: (PastMove) -> Unit) = Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Ink.line), Arrangement.spacedBy(1.dp)) {
+fun Lately(info: ProductInfo, showCost: Boolean, onTakeBack: (PastMove) -> Unit) = Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
     val unit = info.product.unit
     for (past in info.past) key(past.move.id) {
+        HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = Ink.line)
         Row(
-            Modifier.fillMaxWidth().background(Ink.paper).heightIn(min = 60.dp).padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+            Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
         ) {
             Icon(moveIcon(past.move.type), null, Modifier.size(22.dp), Ink.soft)
             Column(Modifier.weight(1f)) {
@@ -193,7 +250,7 @@ internal fun SheetColumn(content: @Composable () -> Unit) = Column(
 ) { content() }
 
 @Composable
-private fun SheetTitle(text: String) = Text(text, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+internal fun SheetTitle(text: String) = Text(text, Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleLarge)
 
 @Composable
 private fun Typed(text: String, under: String?) = Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -208,7 +265,7 @@ fun RupeeSheet(title: String, done: String, quick: List<Long> = emptyList(), und
     val paise = parseRupees(text) ?: 0
     SheetTitle(title)
     if (quick.isNotEmpty()) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
-        for (q in quick) Choice(q.rupees(), false, { onDone(q) }, Modifier.weight(1f).heightIn(min = 48.dp))
+        for (q in quick) LineButton(q.rupees(), { onDone(q) }, Modifier.weight(1f))
     }
     Typed("₹$text", if (paise > 0) under(paise) else null)
     KeyPad(text, { text = it })
@@ -225,8 +282,9 @@ fun WeightSheet(unit: SellUnit, under: (Long) -> String?, onDone: (Long) -> Unit
     val bigWord = stringResource(unit.label())
     SheetTitle(stringResource(R.string.shelf_how_much))
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
-        Choice(smallWord, small, { small = true; text = "" }, Modifier.weight(1f).heightIn(min = 48.dp))
-        Choice(bigWord, !small, { small = false; text = "" }, Modifier.weight(1f).heightIn(min = 48.dp))
+        for ((word, isSmall) in listOf(smallWord to true, bigWord to false)) ChoiceTile(small == isSmall, { small = isSmall; text = "" }, Modifier.weight(1f).heightIn(min = 48.dp), Ink.field) {
+            Text(word, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current)
+        }
     }
     Typed("${text.ifEmpty { "0" }} ${if (small) smallWord else bigWord}", if (milli > 0) under(milli) else null)
     KeyPad(text, { text = it }, decimals = if (small) 0 else 3, maxDigits = if (small) 5 else 3)
@@ -252,18 +310,15 @@ fun CountSheet(product: Product, packs: List<Pack>, onDone: (Long) -> Unit) = Sh
     val total = countTotal(typed.mapIndexed { i, t -> (sizes.getOrNull(i)?.holdsMilli ?: ONE) to (parseQty(t) ?: 0) })
     val unitWord = if (product.unit == SellUnit.PIECE) null else stringResource(product.unit.label())
     SheetTitle(stringResource(R.string.shelf_count_title))
-    Text(stringResource(R.string.shelf_count_app, stockText(product, packs)), style = MaterialTheme.typography.bodyMedium, color = Ink.soft, textAlign = TextAlign.Center)
+    Text(stringResource(R.string.shelf_count_app, stockText(product, packs)), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, color = Ink.soft)
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
         typed.forEachIndexed { i, text ->
             val pack = sizes.getOrNull(i)
             val title = pack?.let { "${stringResource(it.kind.label())} ${it.holdsMilli.qty()}" }
                 ?: listOfNotNull(if (sizes.isEmpty()) null else stringResource(R.string.shelf_loose), unitWord).joinToString(" ")
-            val picked = at == i
-            Surface(selected = picked, onClick = { at = i }, modifier = Modifier.weight(1f), shape = RoundedCornerShape(12.dp), color = if (picked) Ink.brand else Ink.field, contentColor = if (picked) Color.White else Ink.dark) {
-                Column(Modifier.padding(6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally) {
-                    if (title.isNotEmpty()) Text(title, style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current, textAlign = TextAlign.Center)
-                    Text(text.ifEmpty { "–" }, style = priceStyle(36.sp, LocalContentColor.current), maxLines = 1)
-                }
+            ChoiceTile(at == i, { at = i }, Modifier.weight(1f), Ink.field) {
+                if (title.isNotEmpty()) Text(title, style = MaterialTheme.typography.labelMedium, color = LocalContentColor.current, textAlign = TextAlign.Center)
+                Text(text.ifEmpty { "–" }, style = priceStyle(36.sp, LocalContentColor.current), maxLines = 1)
             }
         }
     }
@@ -312,8 +367,8 @@ fun CustomerSheet(totalPaise: Long, customers: List<Party>, onSpeak: () -> Unit,
 /** Shown before expired stock can be sold. Throwing it away is the main button on purpose. */
 @Composable
 fun ExpiredSheet(amount: String, onThrow: () -> Unit, onSell: () -> Unit) = SheetColumn {
-    Text(stringResource(R.string.shelf_expired_band, amount), style = MaterialTheme.typography.headlineSmall, color = Ink.redText, textAlign = TextAlign.Center)
-    Text(stringResource(R.string.shelf_expired_law), Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+    Text(stringResource(R.string.shelf_expired_band, amount), Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall, color = Ink.redText)
+    Text(stringResource(R.string.shelf_expired_law), Modifier.fillMaxWidth().padding(bottom = 6.dp), style = MaterialTheme.typography.bodyLarge)
     BigButton(stringResource(R.string.shelf_throw_expired, amount), onThrow)
     LineButton(stringResource(R.string.shelf_sell_anyway), onSell, Modifier.fillMaxWidth())
 }
@@ -321,7 +376,7 @@ fun ExpiredSheet(amount: String, onThrow: () -> Unit, onSell: () -> Unit) = Shee
 @Composable
 fun ThrowSheet(amount: String, onThrow: () -> Unit, onCancel: () -> Unit) = SheetColumn {
     SheetTitle(stringResource(R.string.shelf_throw_ask, amount))
-    Text(stringResource(R.string.shelf_throw_note), Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+    Text(stringResource(R.string.shelf_throw_note), Modifier.fillMaxWidth().padding(bottom = 6.dp), style = MaterialTheme.typography.bodyLarge)
     BigButton(stringResource(R.string.shelf_throw), onThrow, color = Ink.redText)
     LineButton(stringResource(R.string.cancel), onCancel, Modifier.fillMaxWidth())
 }

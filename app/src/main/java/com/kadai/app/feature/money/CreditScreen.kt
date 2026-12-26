@@ -147,9 +147,9 @@ fun CreditList(
             // While searching, the keyboard needs this room for the names.
             AnimatedVisibility(search.isBlank()) {
                 Column(Modifier.padding(start = 4.dp, bottom = 14.dp), Arrangement.spacedBy(6.dp)) {
-                    Label(stringResource(R.string.money_to_come), color = onHead)
-                    Amount(rolling(state.totalPaise).rupees(), size = 50.sp, color = Color.White)
-                    if (state.latePaise > 0) Remark(stringResource(R.string.money_late_total, state.latePaise.rupees(), LATE_DAYS.toInt()), Icons.Rounded.Warning, warnOnHead)
+                    Label(stringResource(R.string.money_to_come), color = Ink.soft)
+                    Amount(rolling(state.totalPaise).rupees(), size = 50.sp, color = Ink.dark)
+                    if (state.latePaise > 0) Remark(stringResource(R.string.money_late_total, state.latePaise.rupees(), LATE_DAYS.toInt()), Icons.Rounded.Warning, Ink.amberText)
                 }
             }
             SearchField(search, onSearch, onMic, R.string.money_find_person)
@@ -178,8 +178,8 @@ fun CreditList(
 private fun SuppliersLink(onClick: () -> Unit) = Row(
     Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onClick).heightIn(min = 48.dp).padding(horizontal = 12.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
 ) {
-    Icon(Icons.Rounded.LocalShipping, null, Modifier.size(24.dp))
-    Text(stringResource(R.string.money_suppliers), style = MaterialTheme.typography.titleSmall, color = Color.White)
+    Icon(Icons.Rounded.LocalShipping, null, Modifier.size(24.dp), Ink.brand)
+    Text(stringResource(R.string.money_suppliers), style = MaterialTheme.typography.titleSmall, color = Ink.brand)
 }
 
 /** The first row of a list of people: someone new. */

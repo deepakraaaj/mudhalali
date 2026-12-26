@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.kadai.app.feature.shelf.GoodsArt
 import com.kadai.app.R
 import com.kadai.app.data.PackKind
 import com.kadai.app.data.PackShape
@@ -49,7 +50,6 @@ import com.kadai.app.data.SellUnit
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Ink
-import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.PriceTag
 
 /** One item in every brand and size it is sold in. [rows] hold places in [ReadyList.all]; the first row is the one without a brand. */
@@ -158,7 +158,7 @@ fun BrandCard(name: String, art: Product?, marked: Boolean, modifier: Modifier, 
         .border(if (marked) 2.dp else 1.dp, if (marked) Ink.brand else Ink.line, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp, vertical = 8.dp),
     Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
 ) {
-    if (art == null) Icon(Icons.Rounded.Add, null, Modifier.size(56.dp).padding(12.dp), Ink.brand) else PackArt(art, Modifier.size(56.dp))
+    if (art == null) Icon(Icons.Rounded.Add, null, Modifier.size(56.dp).padding(12.dp), Ink.brand) else GoodsArt(art, Modifier.size(56.dp))
     Text(name, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
     under()
 }
@@ -171,7 +171,7 @@ fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (I
     val sizes = family.rows.first().places.map { state.all[it].size }
     var size by rememberSaveable { mutableStateOf(plain.size) }
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-        PackArt(plain.product(), Modifier.size(52.dp))
+        GoodsArt(plain.product(), Modifier.size(52.dp))
         Text(if (language == "ta") plain.nameTa else plain.nameEn, style = MaterialTheme.typography.titleLarge)
     }
     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 10.dp), Arrangement.spacedBy(8.dp)) {

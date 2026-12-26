@@ -70,10 +70,10 @@ fun Page(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modifier, ac
 /** The dark top of a tab. Words and icons inside are white. */
 @Composable
 fun Head(title: String, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}, content: @Composable ColumnScope.() -> Unit = {}) =
-    Surface(modifier.fillMaxWidth(), color = Ink.brand, contentColor = Color.White) {
+    Surface(modifier.fillMaxWidth(), color = Ink.paper, contentColor = Ink.dark) {
         Column {
             Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, color = Ink.dark, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 actions()
             }
             content()

@@ -233,22 +233,22 @@ private fun DayHead(v: DayView, onDay: (Long) -> Unit) = Head(
     actions = {
         IconButton({ onDay(v.day - 1) }, Modifier.size(48.dp)) { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, stringResource(R.string.money_day_before), Modifier.size(34.dp)) }
         IconButton({ onDay(v.day + 1) }, Modifier.size(48.dp), enabled = v.day < v.today) {
-            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.money_day_after), Modifier.size(34.dp), Color.White.copy(alpha = if (v.day < v.today) 1f else .3f))
+            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, stringResource(R.string.money_day_after), Modifier.size(34.dp), Ink.dark.copy(alpha = if (v.day < v.today) 1f else .3f))
         }
     },
 ) {
     val r = v.summary.result
     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 16.dp), Arrangement.spacedBy(6.dp)) {
         if (r.looksWrong) {
-            Label(stringResource(R.string.money_sales), color = onHead)
-            Text(stringResource(R.string.money_not_sure), style = MaterialTheme.typography.headlineMedium, color = Color.White)
-            return@Column Remark(stringResource(R.string.money_something_missing), Icons.Rounded.Warning, warnOnHead)
+            Label(stringResource(R.string.money_sales), color = Ink.soft)
+            Text(stringResource(R.string.money_not_sure), style = MaterialTheme.typography.headlineMedium, color = Ink.dark)
+            return@Column Remark(stringResource(R.string.money_something_missing), Icons.Rounded.Warning, Ink.amberText)
         }
-        Label(stringResource(if (r.isClosed) R.string.money_sales else if (v.day == v.today) R.string.money_sales_so_far else R.string.money_sales_written), color = onHead)
-        Amount(rolling(r.total).rupees(), size = 50.sp, color = Color.White)
+        Label(stringResource(if (r.isClosed) R.string.money_sales else if (v.day == v.today) R.string.money_sales_so_far else R.string.money_sales_written), color = Ink.soft)
+        Amount(rolling(r.total).rupees(), size = 50.sp, color = Ink.dark)
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), Arrangement.spacedBy(8.dp)) {
             for ((label, paise) in listOf(R.string.cash to r.cashSales, R.string.upi to r.upiSales, R.string.money_on_credit to r.creditSales)) {
-                Column(Modifier.weight(1f)) { Label(stringResource(label), color = onHead); Amount(paise.rupees(), size = 21.sp, color = Color.White) }
+                Column(Modifier.weight(1f)) { Label(stringResource(label), color = Ink.soft); Amount(paise.rupees(), size = 21.sp, color = Ink.dark) }
             }
         }
     }

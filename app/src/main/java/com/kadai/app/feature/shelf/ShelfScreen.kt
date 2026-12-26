@@ -1,5 +1,6 @@
 package com.kadai.app.feature.shelf
 
+import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,26 +40,9 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Inventory2
-import androidx.compose.material.icons.rounded.Grain
-import androidx.compose.material.icons.rounded.BakeryDining
-import androidx.compose.material.icons.rounded.Coffee
-import androidx.compose.material.icons.rounded.LocalDrink
-import androidx.compose.material.icons.rounded.SoupKitchen
-import androidx.compose.material.icons.rounded.Spa
-import androidx.compose.material.icons.rounded.Eco
-import androidx.compose.material.icons.rounded.ShoppingBasket
-import androidx.compose.material.icons.rounded.Soap
-import androidx.compose.material.icons.rounded.LocalLaundryService
-import androidx.compose.material.icons.rounded.CleaningServices
-import androidx.compose.material.icons.rounded.LocalFireDepartment
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.ChildCare
-import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.ReceiptLong
-import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -78,11 +61,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -112,6 +106,10 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.paging.filter
 import androidx.paging.map
+import coil3.compose.rememberAsyncImagePainter
+import coil3.request.ImageRequest
+import coil3.request.transformations
+import coil3.transform.Transformation
 import com.kadai.app.R
 import com.kadai.app.data.Pack
 import com.kadai.app.data.PackKind
@@ -136,7 +134,6 @@ import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
-import com.kadai.app.ui.Photo
 import com.kadai.app.ui.Pose
 import com.kadai.app.ui.PriceTag
 import com.kadai.app.ui.daysLeftText
@@ -275,23 +272,26 @@ fun ShelfContent(
     items: LazyPagingItems<ShelfItem>, info: ShelfInfo, shopName: String, search: String, place: Place?, brands: List<GroupCount>, language: String,
     onSearch: (String) -> Unit, onSpeak: () -> Unit, onPlace: (Place?) -> Unit, onBack: () -> Unit, open: (String) -> Unit, onAsked: () -> Unit,
     onPrice: (Daily) -> Unit = {},
-) = Column(Modifier.fillMaxSize()) {
-    Column(Modifier.background(Ink.brand).padding(bottom = 14.dp)) {
-        Row(Modifier.heightIn(min = 60.dp).padding(start = if (place == null) 18.dp else 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (place != null) IconButton(onBack, Modifier.size(48.dp)) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), tint = Color.White) }
+) = Column(
+    // The page is as white as the bar of tabs under it, so a hairline tells them apart.
+    Modifier.fillMaxSize().background(Ink.paper).drawWithContent { drawContent(); drawRect(Ink.line, Offset(0f, size.height - 1.dp.toPx())) },
+) {
+    Column(Modifier.padding(bottom = 10.dp)) {
+        Row(Modifier.heightIn(min = 60.dp).padding(start = if (place == null) SIDE else 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (place != null) IconButton(onBack, Modifier.size(48.dp)) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back)) }
             val title = when {
                 place == null -> shopName.ifBlank { stringResource(R.string.app_name) }
                 place.group != null -> groupName(place.group)
                 else -> stringResource(place.filter.word())
             }
-            Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            IconButton({ open(Go.add()) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Add, stringResource(R.string.shelf_goods), Modifier.size(30.dp), Color.White) }
-            IconButton({ open(Go.SETTINGS) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Settings, stringResource(R.string.shelf_settings), Modifier.size(25.dp), Color.White) }
+            Text(title, Modifier.weight(1f), style = if (title.length > 13) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            IconButton({ open(Go.add()) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Add, stringResource(R.string.shelf_goods), Modifier.size(30.dp), Ink.brand) }
+            IconButton({ open(Go.SETTINGS) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Settings, stringResource(R.string.shelf_settings), Modifier.size(25.dp), Ink.soft) }
         }
-        SearchBox(search, onSearch, onSpeak, stringResource(R.string.search), Modifier.padding(horizontal = 14.dp), Ink.paper)
+        SearchBox(search, onSearch, onSpeak, stringResource(R.string.search), Modifier.padding(horizontal = SIDE))
     }
     if (place?.group != null && brands.size > 1) LazyRow(
-        Modifier.background(Ink.paper).padding(vertical = 10.dp), contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.padding(bottom = 6.dp), contentPadding = PaddingValues(horizontal = SIDE), horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item { Choice(stringResource(R.string.shelf_all), place.brand == null, { onPlace(place.copy(brand = null)) }) }
         items(brands, { it.name }) { b ->
@@ -332,7 +332,7 @@ fun SearchBox(text: String, onText: (String) -> Unit, onSpeak: () -> Unit, hint:
                 if (text.isEmpty()) Text(hint, style = MaterialTheme.typography.bodyLarge, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 field()
             }
-            if (text.isEmpty()) IconButton(onSpeak, Modifier.size(50.dp)) { Icon(Icons.Rounded.Mic, stringResource(R.string.shelf_speak), Modifier.size(26.dp)) }
+            if (text.isEmpty()) IconButton(onSpeak, Modifier.size(50.dp)) { Icon(Icons.Rounded.Mic, stringResource(R.string.shelf_speak), Modifier.size(26.dp), Ink.brand) }
             else IconButton({ onText("") }, Modifier.size(50.dp)) { Icon(Icons.Rounded.Close, stringResource(R.string.shelf_clear), Modifier.size(24.dp)) }
         }
     }
@@ -345,7 +345,9 @@ private fun ShelfFilter.word() = when (this) {
     ShelfFilter.FINISHED -> R.string.shelf_finished
 }
 
-private val card = RoundedCornerShape(16.dp)
+/** The edge of every shelf page. */
+internal val SIDE = 16.dp
+internal val block = RoundedCornerShape(14.dp)
 
 /** Squeezes a little under the finger. */
 @Composable
@@ -353,62 +355,121 @@ private fun Modifier.press(label: String, onClick: () -> Unit): Modifier {
     val touch = remember { MutableInteractionSource() }
     val pressed by touch.collectIsPressedAsState()
     val scale = animateFloatAsState(if (pressed) .95f else 1f, tween(110), label = "press")
-    return graphicsLayer { scaleX = scale.value; scaleY = scale.value }.clip(card).background(Ink.paper)
+    return graphicsLayer { scaleX = scale.value; scaleY = scale.value }.clip(block)
         .clickable(touch, LocalIndication.current, role = Role.Button, onClick = onClick)
         .clearAndSetSemantics { contentDescription = label; role = Role.Button; onClick { onClick(); true } }
 }
 
-/** The front of the shop: today's prices, what needs a look, then the groups it has goods in. The rest of the ready list waits in [AddScreen]. */
+/** Turns the nearly white around the goods white and cuts it away, so big and small photos stand equally large and on the same line. */
+private object Trim : Transformation() {
+    override val cacheKey = "trim"
+    override suspend fun transform(input: Bitmap, size: coil3.size.Size): Bitmap {
+        val w = input.width; val h = input.height
+        val all = IntArray(w * h).also { input.getPixels(it, 0, w, 0, 0, w, h) }
+        var left = w; var top = h; var right = -1; var bottom = -1
+        for (y in 0 until h) for (x in 0 until w) {
+            val c = all[y * w + x]
+            val red = c shr 16 and 255; val green = c shr 8 and 255; val blue = c and 255
+            val pale = minOf(red, green, blue) - 212
+            if (pale > 0) {
+                fun lift(v: Int) = v + (255 - v) * minOf(pale, 24) / 24
+                all[y * w + x] = (c and (255 shl 24)) or (lift(red) shl 16) or (lift(green) shl 8) or lift(blue)
+            }
+            if ((c ushr 24) < 60 || pale >= 18) continue
+            if (x < left) left = x; if (x > right) right = x; if (y < top) top = y; bottom = y
+        }
+        return if (right < left) input else Bitmap.createBitmap(all, top * w + left, w, right - left + 1, bottom - top + 1, Bitmap.Config.ARGB_8888)
+    }
+}
+
+/** Photos of a whole heap, with nothing around it: they fill the ground. */
+private val HEAPS = setOf("onion", "small_onion")
+
+private val soft = Brush.radialGradient(listOf(Color(0x5C1E3B38), Color(0x261E3B38), Color.Transparent), Offset.Zero, 1f)
+
+/** A photo that ships with the app, standing on the pale ground with a soft shadow where it touches. Its white takes the colour of the ground. */
+@Composable
+internal fun Goods(photo: String, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val painter = rememberAsyncImagePainter(remember(photo) { ImageRequest.Builder(context).data("file:///android_asset/photos/$photo.webp").transformations(Trim).build() })
+    val onGround = remember { ColorFilter.tint(Ink.ground, BlendMode.Modulate) }
+    Box(modifier.clip(block).background(Ink.ground).drawBehind {
+        val own = painter.intrinsicSize
+        if (!own.isSpecified || own.minDimension <= 0f) return@drawBehind
+        if (photo in HEAPS) {
+            // A little over the edges, because the corners of these photos are round.
+            val fill = maxOf(size.width / own.width, size.height / own.height) * 1.1f
+            val s = Size(own.width * fill, own.height * fill)
+            translate((size.width - s.width) / 2, (size.height - s.height) / 2) { with(painter) { draw(s) } }
+            return@drawBehind
+        }
+        val floor = size.height * .88f
+        val fit = minOf(size.width * .84f / own.width, size.height * .78f / own.height)
+        val s = Size(own.width * fit, own.height * fit)
+        translate((size.width - s.width) / 2, floor - s.height) { with(painter) { draw(s, colorFilter = onGround) } }
+        translate(size.width / 2, floor) { scale(s.width * .56f, 5.dp.toPx(), Offset.Zero) { drawCircle(soft, 1f, Offset.Zero, blendMode = BlendMode.Multiply) } }
+    })
+}
+
+/** The item on its ground: the photo that ships with the app, the owner's own to the edges, or a faint sign of its pack. */
+@Composable
+internal fun Standing(product: Product, modifier: Modifier = Modifier) = when {
+    product.photoPath != null -> PackArt(product, modifier.clip(block))
+    product.picture.isNotEmpty() -> Goods(product.picture, modifier)
+    else -> Box(modifier.clip(block).background(Ink.ground), Alignment.Center) { PackArt(product, Modifier.fillMaxSize().alpha(.5f)) }
+}
+
+/** The front of the shop: today's prices, what needs a look, then the groups it has goods in, those with a photo first. The rest of the ready list waits in [AddScreen]. */
 @Composable
 private fun Groups(info: ShelfInfo, language: String, onPlace: (Place) -> Unit, onPrice: (Daily) -> Unit, open: (String) -> Unit) = LazyVerticalGrid(
-    GridCells.Fixed(3), Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp),
-    horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+    GridCells.Fixed(6), Modifier.fillMaxSize(), contentPadding = PaddingValues(SIDE, 4.dp, SIDE, 20.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
 ) {
-    if (info.daily.isNotEmpty()) item(span = { GridItemSpan(3) }) { DailyRow(info.daily, info.today, language, onPrice) { open(Go.pick(Aisle.VEG.name)) } }
-    item(span = { GridItemSpan(3) }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    if (info.daily.isNotEmpty()) item(span = { GridItemSpan(6) }) { DailyRow(info.daily, info.today, language, onPrice) { open(Go.pick(Aisle.VEG.name)) } }
+    item(span = { GridItemSpan(6) }) {
+        Row(Modifier.padding(vertical = 6.dp).background(Ink.ground, block)) {
             for (f in ShelfFilter.entries) FilterTile(f, info.counts[f], Modifier.weight(if (f == ShelfFilter.SELL_FIRST) 1.5f else 1f)) { onPlace(Place(filter = f)) }
         }
     }
     val have = info.groups.associate { it.name to it.items }
-    items(Aisle.entries.filter { it.name in have }, { it.name }, contentType = { 1 }) { aisle -> GroupTile(aisle, stringResource(aisle.label), have[aisle.name]) { onPlace(Place(aisle.name)) } }
+    val (seen, told) = Aisle.entries.filter { it.name in have }.partition { groupPhoto(it) != null }
+    items(seen, { it.name }, { GridItemSpan(2) }, { 1 }) { aisle -> GroupTile(aisle, stringResource(aisle.label), have[aisle.name]) { onPlace(Place(aisle.name)) } }
+    // The lines of words start on a row of their own.
+    if (seen.size % 3 > 0) item(span = { GridItemSpan(6 - seen.size % 3 * 2) }) { }
+    items(told, { it.name }, { GridItemSpan(3) }, { 2 }) { aisle -> GroupLine(stringResource(aisle.label), have.getValue(aisle.name)) { onPlace(Place(aisle.name)) } }
     val other = info.groups.filter { g -> Aisle.entries.none { it.name == g.name } }
-    items(other, { "other ${it.name}" }, contentType = { 1 }) { g -> GroupTile(null, stringResource(R.string.shelf_other_group), g.items) { onPlace(Place(g.name)) } }
-    item(span = { GridItemSpan(3) }) { LineButton(stringResource(R.string.shelf_add_goods), { open(Go.add()) }, Modifier.fillMaxWidth(), Icons.Rounded.Add) }
+    items(other, { "other ${it.name}" }, { GridItemSpan(3) }, { 2 }) { g -> GroupLine(stringResource(R.string.shelf_other_group), g.items) { onPlace(Place(g.name)) } }
+    item(span = { GridItemSpan(6) }) { LineButton(stringResource(R.string.shelf_add_goods), { open(Go.add()) }, Modifier.padding(top = 6.dp).fillMaxWidth(), Icons.Rounded.Add) }
 }
 
+/** The goods, and under them the name and how many. A group without a photo says its name large on the ground instead. */
 @Composable
-internal fun GroupTile(aisle: Aisle?, name: String, count: Int?, onClick: () -> Unit) = Box(Modifier.press(if (count == null) name else "$name, $count", onClick)) {
-    Column(Modifier.padding(8.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().aspectRatio(1.12f), Alignment.Center) {
-            val icon = if (aisle == null) Icons.Rounded.Inventory2 else groupIcon(aisle)
-            if (icon == null) Photo("group_${aisle!!.name.lowercase()}", Modifier.fillMaxSize())
-            else Box(Modifier.size(72.dp).background(Ink.brandSoft, CircleShape), Alignment.Center) { Icon(icon, null, Modifier.size(38.dp), Ink.brand) }
+internal fun GroupTile(aisle: Aisle?, name: String, count: Int?, onClick: () -> Unit) = Column(Modifier.press(if (count == null) name else "$name, $count", onClick).fillMaxWidth().padding(bottom = 6.dp)) {
+    val photo = groupPhoto(aisle)
+    Box(Modifier.fillMaxWidth().height(CARD_GROUND)) {
+        if (photo != null) Goods(photo, Modifier.fillMaxSize())
+        else Box(Modifier.fillMaxSize().background(Ink.brandSoft, block).padding(10.dp), Alignment.BottomStart) {
+            Text(name, style = MaterialTheme.typography.titleSmall.copy(lineHeight = 20.sp), color = Ink.brand, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
-        Text(name, Modifier.padding(top = 6.dp).heightIn(min = 36.dp), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        if (count == null) Icon(Icons.Rounded.Add, null, Modifier.align(Alignment.TopEnd).padding(5.dp).size(24.dp).background(Ink.paper, CircleShape).padding(3.dp), Ink.brand)
     }
-    val corner = Modifier.align(Alignment.TopEnd).padding(7.dp)
-    if (count == null) Icon(Icons.Rounded.Add, null, corner.size(24.dp).background(Ink.brandSoft, CircleShape).padding(3.dp), Ink.brand)
-    else Text("$count", corner.background(Ink.field, RoundedCornerShape(10.dp)).padding(horizontal = 7.dp, vertical = 1.dp), style = priceStyle(14.sp, Ink.soft).copy(lineHeight = 18.sp))
+    if (photo != null) Text(name, Modifier.padding(start = 2.dp, top = 7.dp), style = MaterialTheme.typography.titleSmall.copy(lineHeight = 20.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+    if (count != null) Text("$count", Modifier.padding(start = 2.dp, top = if (photo != null) 0.dp else 7.dp), style = MaterialTheme.typography.bodySmall, color = Ink.soft)
 }
 
-/** For groups that have no good photo yet. Null when there is one. */
-private fun groupIcon(aisle: Aisle): ImageVector? = when (aisle) {
-    Aisle.MILLET -> Icons.Rounded.Grain
-    Aisle.BAKERY -> Icons.Rounded.BakeryDining
-    Aisle.TEA -> Icons.Rounded.Coffee
-    Aisle.DRINK -> Icons.Rounded.LocalDrink
-    Aisle.PICKLE -> Icons.Rounded.SoupKitchen
-    Aisle.DRYFRUIT -> Icons.Rounded.Spa
-    Aisle.VEG -> Icons.Rounded.Eco
-    Aisle.FRUIT -> Icons.Rounded.ShoppingBasket
-    Aisle.BATH -> Icons.Rounded.Soap
-    Aisle.WASH -> Icons.Rounded.LocalLaundryService
-    Aisle.CLEAN -> Icons.Rounded.CleaningServices
-    Aisle.POOJA -> Icons.Rounded.LocalFireDepartment
-    Aisle.STATIONERY -> Icons.Rounded.EditNote
-    Aisle.BABY -> Icons.Rounded.ChildCare
-    Aisle.HOME -> Icons.Rounded.Lightbulb
+/** On the front, a group without a photo is one line of words: they stand together after the photos, like the list beside a display. */
+@Composable
+private fun GroupLine(name: String, count: Int, onClick: () -> Unit) = Row(
+    Modifier.press("$name, $count", onClick).background(Ink.ground).fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 14.dp, vertical = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+) {
+    Text(name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall.copy(lineHeight = 20.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+    Text("$count", style = MaterialTheme.typography.bodySmall, color = Ink.soft)
+}
+
+/** Null when there is no good photo yet. */
+private fun groupPhoto(aisle: Aisle?): String? = when (aisle) {
+    Aisle.RICE, Aisle.DAL, Aisle.FLOUR, Aisle.SUGAR, Aisle.MASALA, Aisle.SPICE, Aisle.OIL, Aisle.DAIRY, Aisle.BISCUIT, Aisle.SNACK, Aisle.SWEET, Aisle.NOODLE -> "group_${aisle.name.lowercase()}"
+    Aisle.VEG -> "tomato"
     else -> null
 }
 
@@ -416,14 +477,14 @@ private fun groupIcon(aisle: Aisle): ImageVector? = when (aisle) {
 @Composable
 private fun FilterTile(filter: ShelfFilter, count: Int?, modifier: Modifier, onClick: () -> Unit) {
     val word = stringResource(filter.word())
-    val color = if (count == 0) Ink.dark else when (filter) {
-        ShelfFilter.SELL_FIRST -> Ink.amberText
+    val color = if (count == null || count == 0) Ink.soft else when (filter) {
+        ShelfFilter.ALL -> Ink.dark
         ShelfFilter.FINISHED -> Ink.redText
-        else -> Ink.dark
+        else -> Ink.amberText
     }
-    Column(modifier.press("$word, ${count ?: ""}", onClick).height(60.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+    Column(modifier.press("$word, ${count ?: ""}", onClick).heightIn(min = 64.dp).padding(top = 9.dp, bottom = 7.dp), Arrangement.Top, Alignment.CenterHorizontally) {
         Text(count?.let { "%,d".format(java.util.Locale.ROOT, it) } ?: "–", style = priceStyle(22.sp, color), maxLines = 1)
-        Text(word, style = MaterialTheme.typography.labelSmall, color = Ink.soft, maxLines = 1)
+        Text(word, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelSmall, color = Ink.soft, textAlign = TextAlign.Center, maxLines = 2)
     }
 }
 
@@ -433,8 +494,8 @@ private fun Items(items: LazyPagingItems<ShelfItem>, info: ShelfInfo, rack: List
     val looking by rememberUpdatedState(Triple(search.trim(), place, rack.isEmpty()))
     LaunchedEffect(Unit) { snapshotFlow { looking }.drop(1).collect { grid.scrollToItem(0) } }
     LazyVerticalGrid(
-        GridCells.Fixed(3), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+        GridCells.Fixed(3), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(SIDE, 4.dp, SIDE, 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(rack.size, { "rack $it" }, { GridItemSpan(3) }, { 3 }) { i -> RackShelf(rack[i], i == 0, i == rack.lastIndex, info, language) { open(Go.product(it)) } }
         items(items.itemCount, items.itemKey { it.key }, contentType = { 0 }) { i -> ItemCard(items[i]?.product, info, language, open) }
@@ -442,39 +503,44 @@ private fun Items(items: LazyPagingItems<ShelfItem>, info: ShelfInfo, rack: List
     }
 }
 
-private val CELL = 206.dp
+private val CARD_GROUND = 104.dp
+/** Room for two lines of name, so every row is as tall as the next one. */
+private val CELL = 200.dp
 
 @Composable
 private fun MoreCard(onClick: () -> Unit) = Column(
-    Modifier.press(stringResource(R.string.shelf_add_more), onClick).background(Ink.brandSoft).height(CELL).fillMaxWidth().padding(8.dp), Arrangement.Center, Alignment.CenterHorizontally,
+    Modifier.press(stringResource(R.string.shelf_add_more), onClick).height(CARD_GROUND).fillMaxWidth().background(Ink.brandSoft).padding(8.dp), Arrangement.Center, Alignment.CenterHorizontally,
 ) {
-    Icon(Icons.Rounded.Add, null, Modifier.size(36.dp), Ink.brand)
-    Text(stringResource(R.string.shelf_add_more), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall, color = Ink.brand, textAlign = TextAlign.Center)
+    Icon(Icons.Rounded.Add, null, Modifier.size(32.dp), Ink.brand)
+    Text(stringResource(R.string.shelf_add_more), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall, color = Ink.brand, textAlign = TextAlign.Center)
 }
 
 @Composable
 private fun ItemCard(product: Product?, info: ShelfInfo, language: String, open: (String) -> Unit) {
-    if (product == null) { Box(Modifier.height(CELL).background(Ink.paper, card)); return }
+    if (product == null) { Box(Modifier.height(CELL)) { Box(Modifier.fillMaxWidth().height(CARD_GROUND).background(Ink.ground, block)) }; return }
     val name = product.names(language).first
     val price = unitPrice(product.pricePaise, info.offers[product.id])
     val jar = info.jars[product.id]
     val stock = if (product.notCounted) stringResource(R.string.voice_unknown_stock) else stringResource(R.string.shelf_have, stockText(product, jar?.fullMilli?.let { listOf(Pack(0, 0, PackKind.valueOf(product.shape.name), it)) }.orEmpty()))
     val fill = if (jar?.need == Need.FILL) stringResource(R.string.counter_fill) else null
-    Box(Modifier.press(listOfNotNull(stringResource(R.string.shelf_cell, name, price.rupees(), stock), fill).joinToString(", ")) { open(Go.product(product.id)) }.height(CELL)) {
-        Column(Modifier.padding(8.dp)) {
-            Box(Modifier.fillMaxWidth().height(94.dp)) {
-                if (jar != null) CounterArt(jar, Modifier.fillMaxSize())
-                else PackArt(product, Modifier.fillMaxSize().graphicsLayer { alpha = if (product.finished) .35f else 1f })
-            }
-            Text(name, Modifier.padding(top = 6.dp).weight(1f), style = MaterialTheme.typography.labelSmall.copy(lineHeight = 17.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(stock, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal), color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                PriceTag(price, size = 21.sp)
-                val per = if (product.unit == SellUnit.PIECE) product.sizeLabel else stringResource(product.unit.label())
-                Text(per, style = MaterialTheme.typography.labelSmall, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+    val per = if (product.unit == SellUnit.PIECE) product.sizeLabel else stringResource(product.unit.label())
+    // A long price leaves no room for the size beside it.
+    val long = price.rupees().length > 7
+    Column(Modifier.press(listOfNotNull(stringResource(R.string.shelf_cell, name, price.rupees(), stock), fill).joinToString(", ")) { open(Go.product(product.id)) }.heightIn(min = CELL)) {
+        Box(Modifier.fillMaxWidth().height(CARD_GROUND)) {
+            if (jar != null) CounterArt(jar, Modifier.fillMaxSize().background(Ink.ground, block).padding(top = 10.dp, bottom = 12.dp))
+            else Standing(product, Modifier.fillMaxSize().graphicsLayer { alpha = if (product.finished) .4f else 1f })
+            Mark(product, info.today, fill, Modifier.align(Alignment.TopStart).padding(5.dp))
         }
-        Mark(product, info.today, fill, Modifier.align(Alignment.TopStart).padding(6.dp))
+        Column(Modifier.padding(start = 2.dp, top = 7.dp, bottom = 6.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                PriceTag(price, Modifier.alignByBaseline(), 23.sp)
+                if (!long) Text(per, Modifier.alignByBaseline(), style = MaterialTheme.typography.labelSmall, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Text(name, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelMedium.copy(lineHeight = 18.sp), maxLines = 4, overflow = TextOverflow.Ellipsis)
+            if (long && per.isNotEmpty()) Text(per, style = MaterialTheme.typography.labelSmall, color = Ink.soft, maxLines = 1)
+            Text(stock, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal, lineHeight = 18.sp), color = Ink.soft, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
     }
 }
 
@@ -491,8 +557,8 @@ internal fun Mark(product: Product, today: Long, fill: String?, modifier: Modifi
         else -> return
     }
     Row(modifier.background(back, RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 2.dp), Arrangement.spacedBy(3.dp), Alignment.CenterVertically) {
-        if (!finished && left != null && left <= SOON_DAYS) Icon(if (left < 0) Icons.Rounded.Block else Icons.Rounded.Schedule, null, Modifier.size(13.dp), ink)
-        Text(text, style = MaterialTheme.typography.labelSmall, color = ink, maxLines = 1)
+        if (!finished && left != null && left < 0) Icon(Icons.Rounded.Block, null, Modifier.size(13.dp), ink)
+        Text(text, style = MaterialTheme.typography.labelSmall, color = ink, maxLines = 2)
     }
 }
 

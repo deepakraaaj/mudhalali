@@ -1,6 +1,5 @@
 package com.kadai.app.feature.shelf
 
-import com.kadai.app.feature.edit.PhotoWays
 import com.kadai.app.feature.edit.keepPhoto
 import com.kadai.app.feature.edit.rememberCamera
 import com.kadai.app.feature.edit.rememberGallery
@@ -20,8 +19,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,17 +39,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.outlined.PhotoCamera
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.ImageSearch
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -65,6 +68,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -101,7 +105,6 @@ import com.kadai.app.domain.qty
 import com.kadai.app.domain.rupees
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
-import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Dot
 import com.kadai.app.ui.Go
 import com.kadai.app.feature.setup.BrandCard
@@ -383,14 +386,12 @@ class ProductActions(
 )
 
 @Composable
-fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: String, note: SaleNote?, act: ProductActions, packets: List<Option> = emptyList()) = BoxWithConstraints(Modifier.fillMaxSize()) {
-    // Loose goods need two rows of choices, so their shelf gives up some height.
+fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: String, note: SaleNote?, act: ProductActions, packets: List<Option> = emptyList()) {
+    // The brand cards already show the photo, so the item itself is smaller under them.
     val brandCards = packets.count { it.key == sizeKey(info.product.sizeLabel) } > 1
-    // The brand cards already show the photo, so the shelf gives way to them.
-    val rackHeight = if (brandCards) 110.dp else (maxHeight * if (info.product.unit == SellUnit.PIECE) .31f else .24f).coerceIn(140.dp, 270.dp)
     val mine = sizeKey(info.product.sizeLabel)
     var size by remember(info.product.id) { mutableStateOf(mine) }
-    Column {
+    Column(Modifier.fillMaxSize()) {
         TopBar(info.product, language, act)
         if (packets.size > 1 || packets.any { it.product?.id != info.product.id }) Packets(info.product, packets, size, { size = it }, act)
         // Another size is open and nothing in it is chosen yet: this item's price and sell button would be the wrong ones.
@@ -398,27 +399,24 @@ fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: S
             Mudhalali(Pose.THINK)
             Text(stringResource(R.string.shelf_choose_brand), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         }
-        Box(Modifier.weight(1f)) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 12.dp), Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.weight(1f).background(Ink.paper)) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp)) {
                 if (info.expired > 0) ExpiredBand(LocalResources.current.stock(info.expired, info.product.unit, info.packs))
-                Column(Modifier.clip(card).background(Ink.paper)) {
-                    val hasPhoto = info.product.photoPath != null || info.product.picture.isNotEmpty()
-                    if (hasPhoto) Rack(info.product, rackHeight)
-                    PriceAndStock(info, cart, showCost, if (hasPhoto) 0.dp else 18.dp) { act.ask(Ask.Price) }
-                    if (info.jar?.need == Need.FILL) Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp, top = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                        Text(stringResource(R.string.counter_fill), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = Ink.amberText)
-                        LineButton(stringResource(R.string.counter_i_filled), act.filled, Modifier, Icons.Rounded.Check)
-                    }
-                    // Small on purpose: the price is what the owner came for.
-                    if (!hasPhoto) PhotoWays(act.find, act.camera, act.gallery, Modifier.padding(start = 14.dp, end = 14.dp, top = 14.dp))
-                    if (info.batches.isNotEmpty()) HorizontalDivider(Modifier.padding(top = 12.dp), color = Ink.line)
-                    for (b in info.batches) BatchRow(b, info, act)
-                    if (info.batches.isEmpty()) Spacer(Modifier.height(14.dp))
+                Display(info, cart, if (brandCards) 104.dp else 140.dp) { act.ask(Ask.Price) }
+                if (info.jar?.need == Need.FILL) Row(Modifier.fillMaxWidth().padding(start = PAGE_SIDE, end = PAGE_SIDE, top = 10.dp, bottom = 4.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                    Text(stringResource(R.string.counter_fill), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, color = Ink.amberText)
+                    LineButton(stringResource(R.string.counter_i_filled), act.filled, Modifier, Icons.Rounded.Check)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LineButton(stringResource(R.string.shelf_add_stock), act.stock, Modifier.weight(1f))
-                    LineButton(stringResource(R.string.shelf_count), { act.ask(Ask.Count) }, Modifier.weight(1f))
+                if (showCost) CostLine(info, cart)
+                info.batches.forEachIndexed { i, b ->
+                    if (i > 0) HorizontalDivider(Modifier.padding(start = PAGE_SIDE + 25.dp, end = PAGE_SIDE), color = Ink.line)
+                    BatchRow(b, info, act)
                 }
+                Row(Modifier.padding(horizontal = PAGE_SIDE, vertical = 6.dp), Arrangement.spacedBy(8.dp)) {
+                    QuietButton(stringResource(R.string.shelf_add_stock), act.stock, Modifier.weight(1f).background(Ink.wall, RoundedCornerShape(12.dp)), Icons.Rounded.Add)
+                    QuietButton(stringResource(R.string.shelf_count), { act.ask(Ask.Count) }, Modifier.weight(1f).background(Ink.wall, RoundedCornerShape(12.dp)), Icons.Rounded.Checklist)
+                }
+                if (!info.product.hasPhoto) PhotoLine(act)
                 if (info.past.isNotEmpty()) Lately(info, showCost) { act.ask(Ask.TakeBack(it)) }
             }
             // Kept above the sell button, so the next sale is never blocked by the last one's message.
@@ -426,6 +424,19 @@ fun ProductContent(info: ProductInfo, cart: Cart, showCost: Boolean, language: S
         }
         SellPanel(info, cart, act)
     }
+}
+
+/** The same edge for everything on the page. */
+private val PAGE_SIDE = 16.dp
+private val Product.hasPhoto get() = photoPath != null || picture.isNotEmpty()
+
+/** The ways to get a photo, on one quiet line. */
+@Composable
+private fun PhotoLine(act: ProductActions) = FlowRow(Modifier.fillMaxWidth().padding(horizontal = 8.dp), Arrangement.SpaceBetween) {
+    val small = MaterialTheme.typography.labelMedium
+    QuietButton(stringResource(R.string.edit_find), act.find, Modifier, Icons.Rounded.ImageSearch, Ink.soft, small)
+    QuietButton(stringResource(R.string.edit_camera), act.camera, Modifier, Icons.Outlined.PhotoCamera, Ink.soft, small)
+    QuietButton(stringResource(R.string.edit_gallery), act.gallery, Modifier, Icons.Outlined.PhotoLibrary, Ink.soft, small)
 }
 
 /** Every size, and under them the brands in the open size side by side, with the price or a way to add them. */
@@ -455,8 +466,6 @@ private fun Packets(product: Product, packets: List<Option>, size: String, onSiz
     }
 }
 
-private val card = RoundedCornerShape(16.dp)
-
 @Composable
 private fun TopBar(product: Product, language: String, act: ProductActions) = Row(
     Modifier.fillMaxWidth().heightIn(min = 62.dp).padding(horizontal = 4.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically,
@@ -465,7 +474,7 @@ private fun TopBar(product: Product, language: String, act: ProductActions) = Ro
     TopIcon(Icons.AutoMirrored.Rounded.ArrowBack, R.string.back, act.back)
     Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
         Text(name, style = MaterialTheme.typography.titleLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)
-        val second = listOfNotNull(other, product.sizeLabel.replace(' ', '\u00A0').ifBlank { null }).joinToString("   ")
+        val second = listOfNotNull(product.sizeLabel.replace(' ', '\u00A0').ifBlank { null }, other).joinToString("   ")
         if (second.isNotEmpty()) Text(second, style = MaterialTheme.typography.bodySmall, color = Ink.soft, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
     TopIcon(Icons.AutoMirrored.Rounded.VolumeUp, R.string.shelf_say, act.say)
@@ -478,76 +487,102 @@ private fun TopIcon(icon: ImageVector, label: Int, onClick: () -> Unit) =
 
 @Composable
 private fun ExpiredBand(amount: String) = Row(
-    Modifier.fillMaxWidth().background(Ink.redText, card).padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
+    Modifier.fillMaxWidth().background(Ink.redText).padding(horizontal = PAGE_SIDE, vertical = 10.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically,
 ) {
     Icon(Icons.Rounded.Block, null, Modifier.size(24.dp), Color.White)
     Text(stringResource(R.string.shelf_expired_band, amount), style = MaterialTheme.typography.titleSmall, color = Color.White)
 }
 
+/** The price shown is of one, or of the whole pack being sold. */
+private val Cart.shown get() = pick as? Pick.Whole ?: Pick.Amount(ONE)
+
+/** The item standing on its pale ground, with its price beside it and under that how much there is. */
 @Composable
-private fun PriceAndStock(info: ProductInfo, cart: Cart, showCost: Boolean, top: Dp, onPrice: () -> Unit) {
-    val product = info.product
-    // The tag names the price of one, or of the whole pack being sold.
-    val shown = cart.pick as? Pick.Whole ?: Pick.Amount(ONE)
-    val one = info.one(shown)!!
-    val onOffer = shown is Pick.Amount && info.unitPaise < product.pricePaise
-    Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 16.dp, top = top), Arrangement.spacedBy(12.dp)) {
-        Column(Modifier.widthIn(max = 220.dp)) {
-            val length = one.totalPaise.rupees().length
-            // A pack sold whole has its own price, set where packs are.
-            Row(if (shown is Pick.Whole) Modifier else Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onPrice), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                PriceTag(one.totalPaise, size = (if (length <= 4) 56 else if (length <= 6) 46 else 36).sp)
-                if (shown !is Pick.Whole) Icon(Icons.Rounded.Edit, stringResource(R.string.shelf_change_price), Modifier.size(22.dp), Ink.brand)
-            }
-            val per = if (shown is Pick.Whole) "1 " + stringResource(info.packs.first { it.id == shown.packId }.kind.label())
-            else if (product.unit != SellUnit.PIECE) unitName(product.unit) else null
-            Row(Modifier.padding(top = 5.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                if (per != null) Text(per, style = MaterialTheme.typography.titleSmall, color = Ink.soft)
-                if (onOffer) {
-                    Text(product.pricePaise.rupees(), style = priceStyle(20.sp, Ink.soft).copy(textDecoration = TextDecoration.LineThrough))
-                    Text(stringResource(R.string.shelf_offer), style = MaterialTheme.typography.titleSmall, color = Ink.greenText)
-                }
-            }
-        }
-        Column(Modifier.weight(1f).padding(top = 12.dp), horizontalAlignment = Alignment.End) {
-            if (product.notCounted) Text(stringResource(R.string.voice_unknown_stock), style = MaterialTheme.typography.titleMedium, color = Ink.soft, textAlign = TextAlign.End)
-            else if (product.finished) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Dot(Ink.red); Text(stringResource(R.string.shelf_finished), style = MaterialTheme.typography.titleLarge, color = Ink.redText)
-                }
-            } else {
-                Text(stringResource(R.string.shelf_in_stock), style = MaterialTheme.typography.bodySmall, color = Ink.soft)
-                // Lines break only after a plus, never between a number and its pack.
-                Text(stockText(product, info.packs).replace(' ', '\u00A0').replace("+\u00A0", "+ "), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.End)
-                if (product.stockMilli <= product.lowMilli) Text(stringResource(R.string.shelf_low), style = MaterialTheme.typography.titleSmall, color = Ink.amberText)
-            }
-        }
-        info.jar?.takeIf { it.need != Need.ASK }?.let { CounterArt(it, Modifier.padding(top = 12.dp).size(76.dp)) }
-    }
-    if (showCost && product.costPaise != null && one.totalPaise > 0) {
-        val cost = amountFor(product.costPaise, one.qtyMilli)
-        val gain = one.totalPaise - cost
-        Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 16.dp, top = 8.dp), Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(R.string.shelf_bought, cost.rupees()), style = MaterialTheme.typography.bodySmall, color = Ink.soft)
-            if (gain >= 0) Text(stringResource(R.string.shelf_profit, gain.rupees()), style = MaterialTheme.typography.labelMedium, color = Ink.greenText)
-            else Text(stringResource(R.string.shelf_loss, (-gain).rupees()), style = MaterialTheme.typography.labelMedium, color = Ink.redText)
+private fun Display(info: ProductInfo, cart: Cart, height: Dp, onPrice: () -> Unit) {
+    val art = info.jar != null || info.product.hasPhoto
+    Row(Modifier.fillMaxWidth().background(GROUND).padding(horizontal = PAGE_SIDE, vertical = 12.dp), Arrangement.spacedBy(16.dp), if (art) Alignment.CenterVertically else Alignment.Top) {
+        if (art) {
+            Rack(info, height)
+            Column(Modifier.weight(1f), Arrangement.spacedBy(10.dp)) { Price(info, cart, onPrice); InStock(info, Alignment.Start) }
+        } else {
+            Price(info, cart, onPrice)
+            Box(Modifier.weight(1f), Alignment.TopEnd) { InStock(info, Alignment.End) }
         }
     }
 }
 
 @Composable
+private fun Price(info: ProductInfo, cart: Cart, onPrice: () -> Unit) = Column {
+    val product = info.product
+    val shown = cart.shown
+    val one = info.one(shown)!!
+    val size = one.totalPaise.rupees().length.let { if (it <= 4) 56 else if (it <= 6) 46 else 36 }
+    // A pack sold whole has its own price, set where packs are.
+    Row((if (shown is Pick.Whole) Modifier else Modifier.clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onPrice)).heightIn(min = 48.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Text(if (one.totalPaise > 0) one.totalPaise.rupees() else "₹ –", Modifier.tight(), style = priceStyle(size.sp), maxLines = 1)
+        if (shown !is Pick.Whole) Icon(Icons.Rounded.Edit, stringResource(R.string.shelf_change_price), Modifier.size(20.dp), Ink.brand)
+    }
+    val per = if (shown is Pick.Whole) "1 " + stringResource(info.packs.first { it.id == shown.packId }.kind.label())
+    else if (product.unit != SellUnit.PIECE) unitName(product.unit) else null
+    val onOffer = shown is Pick.Amount && info.unitPaise < product.pricePaise
+    if (per != null || onOffer) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+        if (per != null) Text(per, style = MaterialTheme.typography.titleSmall, color = Ink.soft)
+        if (onOffer) {
+            Text(product.pricePaise.rupees(), style = priceStyle(20.sp, Ink.soft).copy(textDecoration = TextDecoration.LineThrough))
+            Text(stringResource(R.string.shelf_offer), style = MaterialTheme.typography.titleSmall, color = Ink.greenText)
+        }
+    }
+}
+
+/** Large figures without the empty room the font keeps above and below them for Tamil signs. */
+private fun Modifier.tight() = layout { text, limits ->
+    val it = text.measure(limits)
+    layout(it.width, it.height * 62 / 100) { it.place(0, -it.height * 18 / 100) }
+}
+
+@Composable
+private fun InStock(info: ProductInfo, side: Alignment.Horizontal) = Column(horizontalAlignment = side) {
+    val product = info.product
+    val align = if (side == Alignment.End) TextAlign.End else TextAlign.Start
+    if (product.notCounted) Text(stringResource(R.string.voice_unknown_stock), style = MaterialTheme.typography.titleSmall, color = Ink.soft, textAlign = align)
+    else if (product.finished) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Dot(Ink.red); Text(stringResource(R.string.shelf_finished), style = MaterialTheme.typography.titleMedium, color = Ink.redText)
+    } else {
+        Text(stringResource(R.string.shelf_in_stock), style = MaterialTheme.typography.bodySmall, color = Ink.soft)
+        Text(stockText(product, info.packs).unbroken(), style = MaterialTheme.typography.titleLarge, textAlign = align)
+        if (product.stockMilli <= product.lowMilli) Text(stringResource(R.string.shelf_low), style = MaterialTheme.typography.titleSmall, color = Ink.amberText)
+    }
+}
+
+/** Lines break only after a plus, never between a number and its pack. */
+private fun String.unbroken() = replace(' ', '\u00A0').replace("+\u00A0", "+ ")
+
+@Composable
+private fun CostLine(info: ProductInfo, cart: Cart) {
+    val one = info.one(cart.shown)!!
+    if (info.product.costPaise == null || one.totalPaise <= 0) return
+    val cost = amountFor(info.product.costPaise, one.qtyMilli)
+    val gain = one.totalPaise - cost
+    FlowRow(Modifier.fillMaxWidth().padding(start = PAGE_SIDE, end = PAGE_SIDE, top = 10.dp), Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.shelf_bought, cost.rupees()), style = MaterialTheme.typography.bodySmall, color = Ink.soft)
+        if (gain >= 0) Text(stringResource(R.string.shelf_profit, gain.rupees()), style = MaterialTheme.typography.labelMedium, color = Ink.greenText)
+        else Text(stringResource(R.string.shelf_loss, (-gain).rupees()), style = MaterialTheme.typography.labelMedium, color = Ink.redText)
+    }
+}
+
+@Composable
 private fun BatchRow(batch: Batch, info: ProductInfo, act: ProductActions) = Row(
-    Modifier.fillMaxWidth().padding(start = 18.dp, end = 4.dp).heightIn(min = 50.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+    Modifier.fillMaxWidth().padding(start = PAGE_SIDE, end = 4.dp).heightIn(min = 48.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
 ) {
     val expired = batch.expiryDay != null && batch.expiryDay < info.today
     Dot(expiryColor(batch.expiryDay, info.today), 13.dp)
-    Text(LocalResources.current.stock(batch.qtyMilli, info.product.unit, info.packs), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+    Text(LocalResources.current.stock(batch.qtyMilli, info.product.unit, info.packs).unbroken(), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
     Text(
         batch.expiryDay?.let { daysLeftText(it, info.today) } ?: stringResource(R.string.shelf_no_date),
-        style = MaterialTheme.typography.bodyLarge, color = if (expired) Ink.redText else if (batch.expiryDay == null) Ink.soft else Ink.dark,
+        style = MaterialTheme.typography.bodyMedium, color = if (expired) Ink.redText else if (batch.expiryDay == null) Ink.soft else Ink.dark,
     )
     if (expired) IconButton({ act.ask(Ask.Throw(batch)) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.DeleteOutline, stringResource(R.string.shelf_throw), tint = Ink.redText) }
-    IconButton({ act.expiry(batch.id) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.PhotoCamera, stringResource(R.string.shelf_read_date), tint = Ink.soft) }
+    IconButton({ act.expiry(batch.id) }, Modifier.size(48.dp)) { Icon(Icons.Outlined.PhotoCamera, stringResource(R.string.shelf_read_date), Modifier.size(22.dp), Ink.soft) }
 }
 
 @Composable
@@ -562,7 +597,7 @@ private fun Undo(note: SaleNote?, onUndo: () -> Unit, modifier: Modifier) {
 
 @Composable
 private fun SellPanel(info: ProductInfo, cart: Cart, act: ProductActions) = Column(
-    Modifier.background(Ink.paper).padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp),
+    Modifier.background(Ink.wall).padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp),
 ) {
     val loose = info.product.unit != SellUnit.PIECE
     val ready = picks(info.product.unit, info.packs, cart.pick, info.bundle)
@@ -579,12 +614,13 @@ private fun SellPanel(info: ProductInfo, cart: Cart, act: ProductActions) = Colu
     }
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val pay = Modifier.weight(1f).heightIn(min = 48.dp)
-        Choice(stringResource(R.string.cash), !cart.upi, { act.upi(false) }, pay)
-        Choice(stringResource(R.string.upi), cart.upi, { act.upi(true) }, pay)
-        Choice(stringResource(R.string.credit), false, act.credit, pay)
+        PayTile(stringResource(R.string.cash), !cart.upi, pay) { act.upi(false) }
+        PayTile(stringResource(R.string.upi), cart.upi, pay) { act.upi(true) }
+        // Not a third way that stays chosen: it asks for a name and sells.
+        QuietButton(stringResource(R.string.credit), act.credit, pay)
     }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.background(Ink.field, RoundedCornerShape(14.dp)), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.background(Ink.paper, RoundedCornerShape(14.dp)), verticalAlignment = Alignment.CenterVertically) {
             IconButton({ act.times(cart.times - 1) }, Modifier.size(48.dp, 60.dp), enabled = cart.times > 1) { Icon(Icons.Rounded.Remove, stringResource(R.string.shelf_less)) }
             Box(Modifier.heightIn(min = 60.dp).widthIn(min = 40.dp).clickable { act.ask(Ask.Times) }, Alignment.Center) { Text("${cart.times}", style = priceStyle(26.sp)) }
             IconButton({ act.times(cart.times + 1) }, Modifier.size(48.dp, 60.dp)) { Icon(Icons.Rounded.Add, stringResource(R.string.shelf_more)) }
@@ -596,6 +632,11 @@ private fun SellPanel(info: ProductInfo, cart: Cart, act: ProductActions) = Colu
             act.sell, Modifier.weight(1f),
         )
     }
+}
+
+@Composable
+private fun PayTile(text: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) = ChoiceTile(selected, onClick, modifier) {
+    Text(text, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current)
 }
 
 @Composable

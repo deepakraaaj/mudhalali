@@ -91,7 +91,7 @@
     <string name="setup_bad_no_space">The phone is full. Make some space and try again</string>
     <string name="setup_about">About</string>
     <string name="setup_about_private">Your stock, money and credit book stay on this phone. They leave it only when you send a backup. Voice typing and barcode names may use the internet. The camera reader is made by Google and may send Google details of the phone and how well the reader works, but not your pictures or shop records.</string>
-    <string name="setup_about_food">Some item names and pictures come from Open Food Facts (openfoodfacts.org), under the Open Database License. Pictures: Creative Commons Attribution ShareAlike. Jar: oskay, CC BY 2.0. Sweets: LaurelG, CC BY-SA 4.0, colours changed. Wood: Poly Haven, CC0.</string>
+    <string name="setup_about_food">Some item names and pictures come from Open Food Facts (openfoodfacts.org), under the Open Database License. Pictures: Creative Commons Attribution ShareAlike. Jar: oskay, CC BY 2.0. Sweets: Rmacparland, CC BY-SA 4.0, colours changed.</string>
     <string name="setup_about_font">Letters: Anek Tamil by Ek Type, under the SIL Open Font License 1.1.</string>
     <string name="setup_aisle_rice">Rice</string>
     <string name="setup_aisle_dal">Dal, pulses</string>

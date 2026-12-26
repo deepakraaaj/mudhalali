@@ -152,13 +152,14 @@ fun KadaiRoot() {
     val toasts = remember(undo) { Toasts(host, scope, undo) }
     val window = LocalActivity.current?.window
     val onTab = tabs.any { it.route == route }
-    // The four tabs and the welcome have a dark top, so the clock and battery are white there and dark everywhere else.
-    val darkTop = onTab || route == Go.WELCOME
+    // Only the welcome has a dark top, so the clock and battery are white there and dark everywhere else.
+    val darkTop = route == Go.WELCOME
+    val whiteTop = onTab || route == Go.GROUP
     if (window != null) SideEffect { WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = !darkTop }
     val start = if (kadai().prefs.setupDone) Go.SHELF else Go.WELCOME
 
     CompositionLocalProvider(LocalToasts provides toasts) {
-        Column(Modifier.fillMaxSize().background(if (darkTop) Ink.paper else Ink.wall).navigationBarsPadding().imePadding().background(if (darkTop) Ink.brand else Ink.wall).statusBarsPadding().touchWhenArrived(nav)) {
+        Column(Modifier.fillMaxSize().background(if (darkTop || onTab) Ink.paper else Ink.wall).navigationBarsPadding().imePadding().background(if (darkTop) Ink.brand else if (whiteTop) Ink.paper else Ink.wall).statusBarsPadding().touchWhenArrived(nav)) {
             Box(Modifier.weight(1f).background(Ink.wall)) {
                 NavHost(
                     nav, start, Modifier.fillMaxSize(),

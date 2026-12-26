@@ -82,7 +82,9 @@ private fun Goods(picture: Int, wait: Int) {
 /** The board above the shop. [faded] while it only shows what will go there. */
 @Composable
 fun ShopSign(name: String, modifier: Modifier = Modifier, faded: Boolean = false) = Box(modifier.fillMaxWidth().background(Ink.brand).heightIn(min = 104.dp).padding(horizontal = 20.dp, vertical = 10.dp), Alignment.Center) {
-    Text(name, style = MaterialTheme.typography.headlineMedium.copy(fontSize = 34.sp, lineHeight = 42.sp), color = if (faded) Color.White.copy(alpha = .6f) else Color.White, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    // A long name takes smaller letters, so all of it fits on the board.
+    val (letters, line) = if (name.length > 34) 21.sp to 27.sp else if (name.length > 14) 28.sp to 36.sp else 34.sp to 42.sp
+    Text(name, style = MaterialTheme.typography.headlineMedium.copy(fontSize = letters, lineHeight = line), color = if (faded) Color.White.copy(alpha = .6f) else Color.White, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
 }
 
 /** One white block on the pale wall. */

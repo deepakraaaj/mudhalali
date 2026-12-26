@@ -24,10 +24,12 @@ object Ink {
     val field = Color(0xFFE9EFEC)
     val paper = Color.White
 
-    /** Peacock green: what can be tapped, what is chosen, and the head of the shelf. */
+    /** Peacock green: what can be tapped, what is chosen, and the head of a tab. */
     val brand = Color(0xFF0B5B57)
     /** A light wash of it, for second choices. */
     val brandSoft = Color(0xFFDCECE8)
+    /** The palest wash of it, for goods to stand on. */
+    val ground = Color(0xFFEAF2EF)
 
     /** Dots and fills. */
     val green = Color(0xFF57B583)

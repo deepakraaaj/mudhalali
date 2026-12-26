@@ -146,10 +146,10 @@ fun Modifier.part(first: Boolean, last: Boolean): Modifier {
 @Composable
 fun RowLine(start: Dp = 14.dp) = HorizontalDivider(Modifier.padding(horizontal = 12.dp).background(Ink.paper).padding(start = start, end = 14.dp), color = Ink.line)
 
-/** White that steps back a little, for second words on the dark head. */
+/** White that steps back a little, for second words on the dark result of a closed day. */
 val onHead = Color.White.copy(alpha = .82f)
 
-/** A warning on the dark head, where red cannot be read. */
+/** A warning on that dark result, where red cannot be read. */
 val warnOnHead = Color(0xFFFFD08A)
 
 /** Letters and washes away from red, amber and green, which mean something here. */
@@ -226,7 +226,7 @@ fun SearchField(text: String, onText: (String) -> Unit, onMic: () -> Unit, @Stri
         text, onText, modifier.fillMaxWidth(), singleLine = true, textStyle = MaterialTheme.typography.bodyLarge, cursorBrush = SolidColor(Ink.brand),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
     ) { field ->
-        Row(Modifier.heightIn(min = 52.dp).background(Ink.paper, RoundedCornerShape(14.dp)).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.heightIn(min = 52.dp).background(Ink.field, RoundedCornerShape(14.dp)).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f), Alignment.CenterStart) {
                 if (text.isEmpty()) Text(stringResource(hint), style = MaterialTheme.typography.bodyLarge, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 field()

@@ -1,8 +1,12 @@
 package com.kadai.app
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.*
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
@@ -33,9 +37,9 @@ class CounterTest {
 
     @Before fun english() { app.prefs.language = "en" }
 
-    private fun add(name: String, shape: PackShape, full: Int?, pieces: Int?, color: Int = 0xC06A1E, category: String = "SWEET", size: String = "", picture: String = "", brand: String = "") = runBlocking {
+    private fun add(name: String, shape: PackShape, full: Int?, pieces: Int?, color: Int = 0xC06A1E, category: String = "SWEET", size: String = "", picture: String = "", brand: String = "", ta: String = "") = runBlocking {
         val packs = listOfNotNull(full?.let { Pack(0, 0, PackKind.valueOf(shape.name), it * 1000L) })
-        shop.saveProduct(Product(nameEn = name, lowMilli = full?.let { it * 250L } ?: 20_000, shape = shape, category = category, sizeLabel = size, pricePaise = if (size.startsWith("₹")) size.drop(1).toLong() * 100 else 1_00, color = color, picture = picture, brand = brand), packs).also { id -> if (pieces != null) shop.setCount(id, pieces * 1000L) }
+        shop.saveProduct(Product(nameEn = name, nameTa = ta, lowMilli = full?.let { it * 250L } ?: 20_000, shape = shape, category = category, sizeLabel = size, pricePaise = if (size.startsWith("₹")) size.drop(1).toLong() * 100 else 1_00, color = color, picture = picture, brand = brand), packs).also { id -> if (pieces != null) shop.setCount(id, pieces * 1000L) }
     }
     private fun all() = runBlocking { shop.counter().first() }
     private fun one(id: Long) = all().single { it.product.id == id }
@@ -138,7 +142,7 @@ class CounterTest {
         app.prefs.language = "ta"
         val candy = add("Orange candy", PackShape.JAR, 100, 220); add("Pulse", PackShape.JAR, 100, 80, 0x6E8A2A)
         open(Go.group("SWEET")); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Pulse", substring = true)).fetchSemanticsNodes().isNotEmpty() }; phone.shot("jars-group-ta")
-        phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), "ta", {}, {}) {} }; phone.waitForIdle(); phone.shot("jars-sheet-ta")
+        phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), "ta", {}, {}) {} }; phone.photos(); phone.shot("jars-sheet-ta")
         phone.show { HoldsAsk(PackKind.JAR, {}) {} }; phone.waitForIdle(); phone.shot("jars-holds-ta")
         open("product/$candy?pack=0"); phone.waitUntil(5_000) { phone.onAllNodesWithText("₹1").fetchSemanticsNodes().isNotEmpty() }; phone.shot("jars-item-ta")
     }
@@ -151,7 +155,7 @@ class CounterTest {
             phone.photos(); phone.shot("jars-group-$lang")
             open(Go.PRODUCT.replace("{id}", "$candy").replace("{pack}", "0")); phone.waitUntil(5_000) { phone.onAllNodesWithText("₹1").fetchSemanticsNodes().isNotEmpty() }
             phone.photos(); phone.shot("jars-item-$lang")
-            phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), lang, {}, {}) {} }; phone.waitForIdle(); phone.shot("jars-sheet-$lang")
+            phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), lang, {}, {}) {} }; phone.photos(); phone.shot("jars-sheet-$lang")
         }
     }
 
@@ -197,8 +201,17 @@ class CounterTest {
         phone.onAllNodes(hasScrollToIndexAction()).onLast().performTouchInput { swipeUp() }; phone.photos(); phone.shot("rack-$name-${app.prefs.language}-2")
     }
 
+    @Test fun `boxes and small ones in pictures`() {
+        add("Dairy Milk", PackShape.BOX, 24, 20, 0x4A2F78, picture = "dairy_milk"); add("5 Star", PackShape.BOX, 24, 9, 0xA8821E, picture = "five_star"); add("KitKat", PackShape.BOX, 24, null, 0xA8282A, picture = "kitkat")
+        add("Gems", PackShape.BOX, 12, 12, 0x8A3A7A); add("Coconut burfi", PackShape.BOX, 12, 4, 0xB0782A); add("Munch", PackShape.BOX, 12, 0, 0x5A2A78, picture = "munch")
+        open(Go.group("SWEET")); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Gems", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        phone.photos(); phone.shot("rack-boxes-en")
+        jars(); strips(); val some = all()
+        phone.show { FlowRow { some.forEach { CounterArt(it, Modifier.size(90.dp, 94.dp)) } } }; phone.photos(); phone.shot("rack-small")
+    }
+
     @Test fun `strips in pictures`() { strips(); rack("SNACK", "Lays") }
     @Test fun `jars in pictures`() { jars(); rack("SWEET", "Alpenliebe") }
-    @Config(qualifiers = "+ta") @Test fun `strips in Tamil`() { app.prefs.language = "ta"; strips(); rack("SNACK", "Lays") }
-    @Config(qualifiers = "+ta") @Test fun `jars in Tamil`() { app.prefs.language = "ta"; jars(); rack("SWEET", "Alpenliebe") }
+    @Config(qualifiers = "+ta") @Test fun `strips in Tamil`() { app.prefs.language = "ta"; strips(); add("Banana chips", PackShape.SARAM, 12, 7, 0xC28A1C, "SNACK", "₹10", ta = "நேந்திரம் வாழைக்காய் சிப்ஸ் பாக்கெட்"); rack("SNACK", "Bingo potato") }
+    @Config(qualifiers = "+ta") @Test fun `jars in Tamil`() { app.prefs.language = "ta"; jars(); add("Black candy", PackShape.JAR, 100, 215, 0x5A3826, ta = "கருப்பட்டி தேங்காய் மிட்டாய்"); add("Burfi", PackShape.BOX, 12, 7, 0xB0782A, ta = "கடலை பர்ஃபி மிட்டாய்"); rack("SWEET", "Alpenliebe") }
 }

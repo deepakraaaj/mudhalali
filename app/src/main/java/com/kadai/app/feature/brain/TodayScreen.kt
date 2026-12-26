@@ -50,7 +50,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalResources
@@ -279,25 +278,25 @@ fun Today(
 @Composable
 private fun TodayHead(state: TodayState, calm: Boolean, showMoney: Boolean, onSpeak: () -> Unit) = Head(
     dateWords(state.today, appLocale, "EEEE, d MMMM"),
-    actions = { IconButton(onSpeak, Modifier.size(52.dp)) { Icon(Icons.Rounded.Mic, stringResource(R.string.brain_speak), Modifier.size(28.dp), Color.White) } },
+    actions = { IconButton(onSpeak, Modifier.size(52.dp)) { Icon(Icons.Rounded.Mic, stringResource(R.string.brain_speak), Modifier.size(28.dp), Ink.brand) } },
 ) {
     Column(Modifier.padding(start = 18.dp, end = 18.dp, bottom = 18.dp), Arrangement.spacedBy(16.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             val words = MaterialTheme.typography.headlineSmall
             if (calm) {
                 Mudhalali(Pose.MEESAI, size = 84.dp)
-                Text(stringResource(R.string.brain_calm), Modifier.weight(1f), style = words, color = Color.White)
+                Text(stringResource(R.string.brain_calm), Modifier.weight(1f), style = words, color = Ink.dark)
             } else if (state.cards.isEmpty()) { Mudhalali(Pose.VANAKKAM, size = 84.dp); Column {
-                Text(stringResource(R.string.brain_hello), style = MaterialTheme.typography.headlineMedium, color = Color.White)
-                Text(stringResource(R.string.brain_start), style = MaterialTheme.typography.bodyLarge, color = Color.White)
+                Text(stringResource(R.string.brain_hello), style = MaterialTheme.typography.headlineMedium, color = Ink.dark)
+                Text(stringResource(R.string.brain_start), style = MaterialTheme.typography.bodyLarge, color = Ink.dark)
             } } else {
-                Text(state.cards.size.toString(), style = priceStyle(56.sp, Color.White))
-                Text(stringResource(R.string.brain_jobs), Modifier.weight(1f), style = words, color = Color.White)
+                Text(state.cards.size.toString(), style = priceStyle(56.sp, Ink.dark))
+                Text(stringResource(R.string.brain_jobs), Modifier.weight(1f), style = words, color = Ink.dark)
             }
         }
         if (calm && state.savedPaise > 0 && showMoney) Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(state.savedPaise.rupees(), style = priceStyle(44.sp, Color.White))
-            Text(stringResource(R.string.brain_saved), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text(state.savedPaise.rupees(), style = priceStyle(44.sp, Ink.dark))
+            Text(stringResource(R.string.brain_saved), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = Ink.dark)
         }
     }
 }
