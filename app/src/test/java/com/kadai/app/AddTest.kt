@@ -41,9 +41,10 @@ class AddTest {
         open(Go.SHELF)
         seen(hasContentDescription("Sugar, salt, 1"))
         phone.onAllNodes(hasContentDescription("Rice") or hasContentDescription("Millets")).assertCountEquals(0)
+        phone.onAllNodes(hasText("Jars and hanging packets")).assertCountEquals(0)
         phone.photos(); phone.shot("front-own-en")
         phone.onNodeWithText("Add items, stock").performClick()
-        seen(hasContentDescription("Rice")); seen(hasText("Scan a packet"))
+        seen(hasContentDescription("Rice")); seen(hasText("Scan a packet")); seen(hasText("Jars and hanging packets") and hasText("+ Add"))
         phone.photos(); phone.shot("add-en")
         phone.onNodeWithContentDescription("Rice").performClick()
         phone.waitForIdle(); assertEquals(Go.PICK, nav.currentDestination?.route)
@@ -65,7 +66,6 @@ class AddTest {
 
     @Test fun `typing can finds candy in the ready list, from both searches`() {
         open(Go.SHELF)
-        seen(hasText("Jars and hanging packets") and hasText("+ Add"))
         phone.onNode(hasSetTextAction()).performTextInput("can")
         seen(hasText("Add it")); phone.onNodeWithText("Add it").performClick()
         seen(hasText("Orange candy")); phone.photos(); phone.shot("add-candy")

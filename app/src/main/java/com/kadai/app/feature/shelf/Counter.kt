@@ -204,7 +204,7 @@ private fun CounterCell(item: Counter, language: String, modifier: Modifier, onC
     Text(if (item.spare > 0) stringResource(R.string.counter_inside, item.spare.toInt()) else "", style = MaterialTheme.typography.labelSmall, color = Ink.soft, textAlign = TextAlign.Center)
 }
 
-/** The way in from the front of the shop, with how many need the owner. */
+/** The way in from [AddScreen], with how many need the owner. */
 @Composable
 fun CounterLine(items: List<Counter>, onClick: () -> Unit) = Row(
     Modifier.clip(RoundedCornerShape(16.dp)).background(Ink.paper).clickable(role = Role.Button, onClick = onClick).fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 14.dp, vertical = 8.dp),

@@ -74,9 +74,9 @@ class CounterTest {
         assertEquals(24_000, counterTotal(12_000, 0, 2))
     }
 
-    @Test fun `from the front page, two taps say how full a jar is`() {
+    @Test fun `from the stock page, a few taps say how full a jar is`() {
         val id = add("Orange candy", PackShape.JAR, null, null)
-        phone.show { val nav = rememberNavController(); NavHost(nav, Go.SHELF) { shelfScreens(nav) } }
+        phone.show { val nav = rememberNavController(); NavHost(nav, Go.ADD) { shelfScreens(nav) } }
         fun seen(text: String) = phone.waitUntil(5_000) { phone.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
         seen("Jars and hanging packets"); phone.onNodeWithText("Jars and hanging packets").performClick()
         seen("How full?"); phone.onNodeWithText("Orange candy").performClick()
@@ -94,7 +94,7 @@ class CounterTest {
         val items = all()
         for (lang in listOf("en", "ta")) { phone.show { CounterContent(items, lang, {}, {}) {} }; phone.waitForIdle(); phone.shot("counter-$lang") }
         phone.show { CounterSheet(one(candy), "ta", {}) { _, _ -> } }; phone.waitForIdle(); phone.shot("counter-sheet")
-        phone.show { val nav = rememberNavController(); NavHost(nav, Go.SHELF) { shelfScreens(nav) } }
-        phone.waitUntil(5_000) { phone.onAllNodesWithText("Jars and hanging packets").fetchSemanticsNodes().isNotEmpty() }; phone.photos(); phone.shot("counter-home")
+        phone.show { val nav = rememberNavController(); NavHost(nav, Go.ADD) { shelfScreens(nav) } }
+        phone.waitUntil(5_000) { phone.onAllNodesWithText("Jars and hanging packets").fetchSemanticsNodes().isNotEmpty() }; phone.photos(); phone.shot("counter-stock")
     }
 }

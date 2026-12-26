@@ -75,6 +75,7 @@ import kotlinx.coroutines.withContext
 fun AddScreen(nav: NavController, start: String = "") {
     val app = kadai()
     val groups by remember { app.db.shelf().groups() }.collectAsStateWithLifecycle(emptyList())
+    val counter by remember { app.shop.counter() }.collectAsStateWithLifecycle(null)
     var search by rememberSaveable { mutableStateOf(start) }
     // Null while looking, so "not found" does not flash.
     var found by remember { mutableStateOf<List<Product>?>(null) }
@@ -88,13 +89,13 @@ fun AddScreen(nav: NavController, start: String = "") {
         }
     }
     val listen = rememberListen { search = it.first() }
-    AddContent(groups, search, found, app.prefs.language, { search = it }, listen, { nav.popBackStack() }, { nav.navigate(it) }, ready)
+    AddContent(groups, search, found, app.prefs.language, { search = it }, listen, { nav.popBackStack() }, { nav.navigate(it) }, ready, counter)
 }
 
 @Composable
 fun AddContent(
     groups: List<GroupCount>, search: String, found: List<Product>?, language: String,
-    onSearch: (String) -> Unit, onSpeak: () -> Unit, onBack: () -> Unit, open: (String) -> Unit, ready: List<StarterItem> = emptyList(),
+    onSearch: (String) -> Unit, onSpeak: () -> Unit, onBack: () -> Unit, open: (String) -> Unit, ready: List<StarterItem> = emptyList(), counter: List<Counter>? = null,
 ) = Page(stringResource(R.string.shelf_goods), onBack, Modifier.fillMaxSize()) {
     SearchBox(search, onSearch, onSpeak, stringResource(R.string.shelf_stock_search), Modifier.padding(horizontal = 14.dp), Ink.paper)
     if (search.isNotBlank()) Found(search.trim(), found, ready, language, open) else LazyVerticalGrid(
@@ -104,6 +105,7 @@ fun AddContent(
         item { Way(R.string.shelf_from_bill, Icons.Rounded.ReceiptLong) { open(Go.BILL) } }
         item { Way(R.string.shelf_by_scan, Icons.Rounded.QrCodeScanner) { open(Go.SCAN) } }
         item { Way(R.string.shelf_one_item, Icons.Rounded.Edit) { open(Go.edit()) } }
+        if (counter != null) item(span = { GridItemSpan(3) }) { CounterLine(counter) { open(Go.COUNTER) } }
         item(span = { GridItemSpan(3) }) { Text(stringResource(R.string.shelf_from_list), Modifier.padding(start = 4.dp, top = 8.dp), style = MaterialTheme.typography.titleMedium) }
         val have = groups.associate { it.name to it.items }
         items(Aisle.entries, { it.name }, contentType = { 1 }) { aisle -> GroupTile(aisle, stringResource(aisle.label), have[aisle.name]) { open(Go.pick(aisle.name)) } }
