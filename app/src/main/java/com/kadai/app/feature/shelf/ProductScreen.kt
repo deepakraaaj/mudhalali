@@ -115,10 +115,8 @@ import com.kadai.app.feature.setup.StarterItem
 import com.kadai.app.feature.setup.inOrder
 import com.kadai.app.feature.setup.itemOf
 import com.kadai.app.feature.setup.options
-import com.kadai.app.feature.setup.readBrands
-import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.readReady
 import com.kadai.app.feature.setup.sizeKey
-import com.kadai.app.feature.setup.withBrands
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
@@ -225,7 +223,7 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
     val app = kadai()
     val shop = app.shop
     val language = app.prefs.language
-    val model = viewModel { ProductViewModel(shop, { withBrands(app.readStarter(), app.readBrands()) }, id, packId) }
+    val model = viewModel { ProductViewModel(shop, { app.readReady() }, id, packId) }
     LifecycleResumeEffect(model) { model.refreshDay(); onPauseOrDispose { } }
     val loaded by model.info.collectAsStateWithLifecycle()
     val rawCart by model.cart.collectAsStateWithLifecycle()
@@ -317,7 +315,7 @@ fun ProductScreen(nav: NavController, id: Long, packId: Long) {
             DailySheet(Daily(new.product(), new), language) { paise -> adding = null; app.write(toasts, failed) { added = shop.setDaily(Daily(new.product(), new), paise) } }
         }
     }
-    if (otherBrand) OtherBrand(product, { otherBrand = false }) { added = it }
+    if (otherBrand) AddSteps(product, { otherBrand = false }) { added = it }
     LaunchedEffect(added) { added?.let(::open) }
 
     val asking = ask ?: return

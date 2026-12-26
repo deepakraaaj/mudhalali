@@ -5,7 +5,7 @@ import androidx.room.Query
 import com.kadai.app.data.Product
 import kotlinx.coroutines.flow.Flow
 
-data class ShelfName(val nameEn: String, val nameTa: String, val sizeLabel: String, val pricePaise: Long = 0, val id: Long = 0)
+data class ShelfName(val nameEn: String, val nameTa: String, val sizeLabel: String, val pricePaise: Long = 0, val id: Long = 0, val brand: String = "")
 
 /** What a shop holds, so the owner can recognise a backup before using it. */
 data class ShopCounts(val items: Int, val customers: Int, val customersOwePaise: Long, val suppliers: Int, val entries: Int) {
@@ -16,8 +16,8 @@ data class ShopCounts(val items: Int, val customers: Int, val customersOwePaise:
 @Dao
 interface SetupDao {
     @Query("SELECT * FROM product WHERE archived = 0 AND photoPath IS NULL AND (category = '' OR picture = '')") suspend fun unsorted(): List<Product>
-    @Query("SELECT nameEn, nameTa, sizeLabel, pricePaise, id FROM product WHERE archived = 0") fun watchNames(): Flow<List<ShelfName>>
-    @Query("SELECT nameEn, nameTa, sizeLabel, pricePaise, id FROM product WHERE archived = 0") suspend fun names(): List<ShelfName>
+    @Query("SELECT nameEn, nameTa, sizeLabel, pricePaise, id, brand FROM product WHERE archived = 0") fun watchNames(): Flow<List<ShelfName>>
+    @Query("SELECT nameEn, nameTa, sizeLabel, pricePaise, id, brand FROM product WHERE archived = 0") suspend fun names(): List<ShelfName>
 
     @Query("SELECT * FROM product WHERE archived = 0 AND pricePaise = 0 ORDER BY id") suspend fun unpriced(): List<Product>
     @Query("SELECT COUNT(*) FROM product WHERE archived = 0 AND pricePaise = 0") fun countUnpriced(): Flow<Int>

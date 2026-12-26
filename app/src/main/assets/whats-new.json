@@ -1,13 +1,15 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "en": [
-    "The app updates itself: when a new version is ready, tap once on the front page",
-    "Any item can have another brand or size, side by side, each with its own price and stock",
-    "Bajji flour comes in Aachi, Sakthi, Annapoorna, MTR and GRB"
+    "Adding goods goes step by step: the kind, the brand, the price, then the weight",
+    "Every group is sorted into kinds: soap opens bath, washing, dish and baby soap together",
+    "Brands to choose from for soap, shampoo, toothpaste, washing powder, tea, coffee, dal, salt, milk, pens, batteries and more",
+    "Any other brand or weight can be typed, for every item"
   ],
   "ta": [
-    "ஆப் தானே புதுசாகும்: புதிய பதிப்பு வந்தால் முதல் பக்கத்தில் ஒரு முறை தொட்டால் போதும்",
-    "எந்தப் பொருளுக்கும் வேறு பிராண்ட், அளவு சேர்க்கலாம். ஒவ்வொன்றுக்கும் தனி விலை, தனி இருப்பு",
-    "பஜ்ஜி மாவு ஆச்சி, சக்தி, அன்னபூர்ணா, எம்.டி.ஆர், ஜி.ஆர்.பி பிராண்டுகளில்"
+    "பொருள் சேர்ப்பது படிப்படியாக: வகை, பிராண்ட், விலை, பிறகு எடை",
+    "ஒவ்வொரு பிரிவும் வகை வகையாக: சோப்பு தொட்டால் குளியல், துணி, பாத்திரம், குழந்தை சோப்பு எல்லாம் ஒன்றாக",
+    "சோப்பு, ஷாம்பு, பேஸ்ட், துணி பவுடர், டீ, காபி, பருப்பு, உப்பு, பால், பேனா, பேட்டரி எல்லாவற்றுக்கும் பிராண்டுகள்",
+    "எந்தப் பொருளுக்கும் வேறு பிராண்ட், எடை நீங்களே எழுதலாம்"
   ]
 }

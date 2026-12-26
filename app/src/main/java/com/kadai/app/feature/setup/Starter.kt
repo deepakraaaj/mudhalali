@@ -46,6 +46,9 @@ data class StarterItem(
     /** What a packet sold by its price costs: 10 for "₹10", otherwise 0. */
     val rupees = size.substringAfter('₹', "0").toLong()
 
+    /** Vegetables, fruit and candy in jars have no brand or weight to ask for: a tap is enough. */
+    val ticked = aisle == Aisle.VEG || aisle == Aisle.FRUIT || aisle == Aisle.SWEET && unit == SellUnit.PIECE && size.isEmpty() && (shape == PackShape.JAR || shape == PackShape.BOX)
+
     /** What [shelf] says about it, or null when the shop does not have it. */
     fun <T> priceIn(shelf: Map<String, T>): T? = shelf[shelfKey(nameEn, size)] ?: shelf[shelfKey(nameTa, size)]
 

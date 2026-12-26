@@ -3,76 +3,68 @@ package com.kadai.app.feature.setup
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.Icon
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.kadai.app.feature.shelf.GoodsArt
-import com.kadai.app.R
+import com.kadai.app.feature.shelf.holder
 import com.kadai.app.data.PackKind
 import com.kadai.app.data.PackShape
 import com.kadai.app.data.Product
 import com.kadai.app.data.SellUnit
-import com.kadai.app.ui.BigButton
-import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Ink
-import com.kadai.app.ui.LineButton
-import com.kadai.app.ui.PriceTag
+import com.kadai.app.ui.priceStyle
 
 /** One item in every brand and size it is sold in. [rows] hold places in [ReadyList.all]; the first row is the one without a brand. */
 data class Family(val rows: List<BrandRow>) { val members = rows.flatMap { it.places } }
 data class BrandRow(val nameEn: String, val nameTa: String, val places: List<Int>)
 
+/** One kind of thing in a group, such as soap in bath goods. [items] are English names, and may come from other groups. */
+data class Section(val aisle: Aisle, val nameEn: String, val nameTa: String, val items: List<String>)
+
+fun Context.readSections(): List<Section> = assets.open("sections.tsv").bufferedReader().useLines { lines ->
+    lines.filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }.map { (aisle, en, ta, items) -> Section(Aisle.valueOf(aisle), en, ta, items.split(',')) }.toList()
+}
+
 /** The ready list with brands and sizes filled in. A family is shown once, at its key; its other members are [hidden]. */
-data class ReadyList(val all: List<StarterItem>, val families: Map<Int, Family> = emptyMap(), val hidden: Set<Int> = emptySet()) {
+data class ReadyList(val all: List<StarterItem>, val families: Map<Int, Family> = emptyMap(), val hidden: Set<Int> = emptySet(), val sections: List<Section> = emptyList()) {
     /** Lays and Kurkure are asked for by brand, so each one stands by itself in front of its family. Its place, and the family's. */
     val front: Map<Int, Int> = families.filterKeys { all[it].aisle == Aisle.SNACK }.flatMap { (key, f) ->
         f.rows.drop(1).map { row -> (row.places.firstOrNull { all[it].rupees == 10L } ?: row.places.first()) to key }
     }.toMap()
+
+    private val brands by lazy { families.values.flatMap { f -> f.rows.drop(1).flatMap { r -> r.places.flatMap { listOf(all[it].nameEn, all[it].nameTa) }.distinct().map { it.lowercase() to r.nameEn } } }.toMap() }
+    /** The brand an item is asked for by: Red Label, though Brooke Bond makes it. */
+    fun brandOf(name: String, brand: String) = brands[name.trim().lowercase()] ?: brand
 }
 
-/** [picture] is the photo of its packet, in every size. */
-class Brand(val nameEn: String, val nameTa: String, val sizes: List<String>, val picture: String = "")
+fun Context.readReady() = withBrands(readStarter(), readBrands()).copy(sections = readSections())
+
+/** [picture] is the photo of its packet, in every size. [known] is its name in the ready list, when that is not "Brand item". */
+class Brand(val nameEn: String, val nameTa: String, val sizes: List<String>, val picture: String = "", val known: String = "")
 class BrandChart(val group: String, val brands: List<Brand>)
 
 /** Which brands make an item, and in which sizes, by the item's English name. */
 fun parseBrands(lines: Sequence<String>): Map<String, BrandChart> = lines.filter { it.isNotBlank() && !it.startsWith("#") }.flatMap { line ->
     val (group, items, brands) = line.split('\t')
-    val chart = BrandChart(group, brands.split(',').map { Brand(it.substringBefore('='), it.substringAfter('=').substringBefore(':'), it.substringAfter(':').substringBefore('@').split('/'), it.substringAfter('@', "")) })
+    val chart = BrandChart(group, brands.split(',').map { Brand(it.substringBefore('='), it.substringAfter('=').substringBefore(':'), it.substringAfter(':').substringBefore('#').substringBefore('@').split('/'), it.substringBefore('#').substringAfter('@', ""), it.substringAfter('#', "")) })
     items.split(',').map { it to chart }
 }.toMap()
 
@@ -81,33 +73,41 @@ fun Context.readBrands() = assets.open("brands.tsv").bufferedReader().useLines {
 /** Small to big, with packets sold by their price first. A size the owner typed may have no number in it. */
 fun inOrder(size: String) = if (size.startsWith("₹")) (size.drop(1).toDoubleOrNull() ?: 0.0) / 1000 else (size.takeWhile { it.isDigit() || it == '.' }.toDoubleOrNull() ?: 0.0) * if (size.endsWith("kg") || size.endsWith("litre")) 1000 else 1
 
+/** Loose goods as they come in a packet. */
+private fun StarterItem.packet() = if (unit == SellUnit.PIECE) this else copy(unit = SellUnit.PIECE, shape = if (unit == SellUnit.LITRE) PackShape.BOTTLE else PackShape.BAG, packs = emptyList(), lowMilli = 5_000)
+
 /** Adds each brand and size after the plain items, so the places of the plain ones do not move. An item already in the list is used as it is. */
 fun withBrands(items: List<StarterItem>, charts: Map<String, BrandChart>): ReadyList {
     val all = items.toMutableList()
     val at = HashMap<String, Int>()
     fun key(name: String, size: String) = "${name.lowercase()}|$size"
     items.forEachIndexed { i, item -> at[key(item.nameEn, item.size)] = i; at[key(item.nameTa, item.size)] = i }
+    val named = items.indices.groupBy { items[it].nameEn.lowercase() }
     val families = HashMap<Int, Family>()
     val hidden = HashSet<Int>()
-    items.withIndex().filter { (_, i) -> i.nameEn in charts && i.brand.isEmpty() && i.unit == SellUnit.PIECE && i.size.isNotEmpty() }.groupBy { it.value.nameEn }.values.forEach { same ->
-        val chart = charts.getValue(same[0].value.nameEn)
-        val everySize = (same.map { it.value.size } + chart.brands.flatMap { it.sizes }).distinct().sortedBy(::inOrder)
-        fun row(brandEn: String, brandTa: String, sizes: List<String>, picture: String = ""): BrandRow {
-            val plain = same[0].value
-            val name = if (brandEn.isEmpty()) plain.nameEn else "$brandEn ${plain.nameEn.replaceFirstChar { it.lowercase() }}"
+    items.withIndex()
+        // Chips from the sack are not the packets on the hooks.
+        .filter { (_, i) -> i.brand.isEmpty() && !i.ticked && !(i.aisle == Aisle.SNACK && i.unit != SellUnit.PIECE) }
+        .groupBy { it.value.nameEn }.values.filter { it.size > 1 || it[0].value.nameEn in charts }.forEach { same ->
+        val brands = charts[same[0].value.nameEn]?.brands.orEmpty()
+        val everySize = (same.map { it.value.size } + brands.flatMap { it.sizes }).distinct().sortedBy(::inOrder)
+        val plain = (same.firstOrNull { it.value.unit == SellUnit.PIECE } ?: same[0]).value.packet()
+        fun row(brandEn: String, brandTa: String, sizes: List<String>, picture: String = "", called: String = ""): BrandRow {
+            val name = if (called.isNotEmpty()) called else if (brandEn.isEmpty()) plain.nameEn else "$brandEn ${plain.nameEn.replaceFirstChar { it.lowercase() }}"
             val nameTa = if (brandTa.isEmpty()) plain.nameTa else "$brandTa ${plain.nameTa}"
             // The list may know it by another English name: Aashirvaad atta is Aashirvaad wheat flour.
-            val known = sizes.firstNotNullOfOrNull { at[key(name, it)] ?: at[key(nameTa, it)] }?.let { all[it] }
-            return BrandRow(brandEn, brandTa, sizes.map { size ->
-                at[key(name, size)] ?: at.getOrPut(key(nameTa, size)) {
-                    all += plain.copy(nameEn = known?.nameEn ?: name, nameTa = nameTa, brand = brandEn, size = size, picture = known?.picture.orEmpty().ifEmpty { picture })
-                        // Small packets hang in strips.
-                        .let { if (it.rupees > 0 && it.shape != PackShape.SARAM) it.copy(shape = PackShape.SARAM, packs = listOf(PackKind.SARAM to 10_000L), lowMilli = 10_000) else it }
+            val known = (if (called.isNotEmpty()) named.getValue(called.lowercase()).first() else sizes.firstNotNullOfOrNull { at[key(name, it)] ?: at[key(nameTa, it)] })?.let { all[it] }
+            val own = named[(known?.nameEn ?: name).lowercase()].orEmpty().filter { brandEn.isNotEmpty() || it in same.map { s -> s.index } }
+            return BrandRow(brandEn, brandTa, (own + sizes.map { size ->
+                at[key(name, size)] ?: at.getOrPut(key(if (called.isNotEmpty()) known!!.nameTa else nameTa, size)) {
+                    all += plain.copy(nameEn = known?.nameEn ?: name, nameTa = if (called.isNotEmpty()) known!!.nameTa else nameTa, brand = known?.brand ?: brandEn, size = size, picture = known?.picture.orEmpty().ifEmpty { picture })
+                        // Small packets hang in strips. A ten rupee soap in its box does not.
+                        .let { if (it.rupees in 1..20 && it.shape != PackShape.SARAM && it.shape != PackShape.BOX) it.copy(shape = PackShape.SARAM, packs = listOf(PackKind.SARAM to 10_000L), lowMilli = 10_000) else it }
                     all.lastIndex
                 }
-            })
+            }).distinct().sortedBy { inOrder(all[it].size) })
         }
-        val family = Family(listOf(row("", "", everySize)) + chart.brands.map { row(it.nameEn, it.nameTa, it.sizes, it.picture) })
+        val family = Family(listOf(row("", "", everySize)) + brands.map { row(it.nameEn, it.nameTa, it.sizes, it.picture, it.known) })
         families[same[0].index] = family
         hidden += family.members - same[0].index
     }
@@ -149,7 +149,7 @@ fun sizeKey(size: String) = size.filterNot { it == ' ' }.lowercase()
 fun ReadyList.options(have: List<Product>, names: List<String>): List<Option> {
     val shelf = have.map { ShelfName(it.nameEn, it.nameTa, it.sizeLabel, it.pricePaise) }.shelfPrices()
     val more = all.filter { it.nameEn in names && (it.size.isNotEmpty() || it.unit != SellUnit.PIECE) && it.priceIn(shelf) == null }
-    return have.map { Option(it.sizeLabel, it.brand, it, null) } + more.sortedBy { it.brand.isEmpty() }.map { Option(it.size, it.brand, null, it) }
+    return have.map { Option(it.sizeLabel, brandOf(it.nameEn, it.brand), it, null) } + more.sortedBy { it.brand.isEmpty() }.map { Option(it.size, brandOf(it.nameEn, it.brand), null, it) }
 }
 
 /** A brand as a card with its picture, so brands stand side by side. [under] is its price, or how to add it. */
@@ -159,51 +159,18 @@ fun BrandCard(name: String, art: Product?, marked: Boolean, modifier: Modifier, 
         .border(if (marked) 2.dp else 1.dp, if (marked) Ink.brand else Ink.line, RoundedCornerShape(14.dp)).padding(horizontal = 6.dp, vertical = 8.dp),
     Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
 ) {
-    if (art == null) Icon(Icons.Rounded.Add, null, Modifier.size(56.dp).padding(12.dp), Ink.brand) else GoodsArt(art, Modifier.size(56.dp))
+    if (art == null) Icon(Icons.Rounded.Add, null, Modifier.size(56.dp).padding(12.dp), Ink.brand)
+    else if (art.brand.isNotEmpty() && art.picture.isEmpty() && art.photoPath == null && art.holder == null) BrandLetter(name) else GoodsArt(art, Modifier.size(56.dp))
     Text(name, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
     under()
 }
 
-/** The sizes on top, and under them every brand that comes in the open size, with its price once the shop has it. */
+private val LETTER_COLORS = listOf(0xFFB3261E, 0xFF1F5FA8, 0xFF2E7D43, 0xFF8A4B12, 0xFF6A3D9A, 0xFF0B7285, 0xFFAD1F63, 0xFF4B5563).map { Color(it) }
+
+/** A brand without a photo is told apart by its first letter, always in the same colour. */
 @Composable
-fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (Int) -> Unit, onOwned: (Int) -> Unit, onDone: () -> Unit, onOther: (Product) -> Unit = {}) = Column(Modifier.fillMaxWidth()) {
-    // The item as the ready list has it, in its usual size.
-    val plain = state.all[family.rows.first().places.min()]
-    val sizes = family.rows.first().places.map { state.all[it].size }
-    var size by rememberSaveable { mutableStateOf(plain.size) }
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
-        GoodsArt(plain.product(), Modifier.size(52.dp))
-        Text(if (language == "ta") plain.nameTa else plain.nameEn, style = MaterialTheme.typography.titleLarge)
-    }
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 10.dp), Arrangement.spacedBy(8.dp)) {
-        for (s in sizes) {
-            val chosen = family.members.count { it in state.chosen && state.all[it].size == s }
-            Choice(if (chosen > 0) "$s  ($chosen)" else s, s == size, { size = s }, Modifier.heightIn(min = 48.dp))
-        }
-    }
-    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
-        // Known brands first: that is what most packets are.
-        val here = (family.rows.drop(1) + family.rows.first()).mapNotNull { row -> row.places.firstOrNull { state.all[it].size == size }?.let { row to it } }
-        for (three in here.chunked(3)) Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
-            for ((row, i) in three) {
-                val have = i in state.onShelf
-                val chosen = i in state.chosen
-                BrandCard(
-                    if (row.nameEn.isEmpty()) stringResource(R.string.shelf_no_brand) else if (language == "ta") row.nameTa else row.nameEn, state.all[i].product(), chosen,
-                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).then(if (have) Modifier.clickable(role = Role.Button) { onOwned(i) } else Modifier.toggleable(chosen, role = Role.Checkbox, onValueChange = { onToggle(i) })),
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (have) PriceTag(state.prices[i] ?: 0)
-                        Icon(
-                            if (have) Icons.Rounded.Check else if (chosen) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked, null, Modifier.size(26.dp),
-                            if (have) Ink.greenText else if (chosen) Ink.brand else Ink.soft,
-                        )
-                    }
-                }
-            }
-            repeat(3 - three.size) { Spacer(Modifier.weight(1f)) }
-        }
-        LineButton(stringResource(R.string.shelf_other_brand), { onOther(plain.copy(size = size).product()) }, Modifier.fillMaxWidth(), Icons.Rounded.Add)
-    }
-    BigButton(stringResource(R.string.done), onDone, Modifier.padding(16.dp))
+private fun BrandLetter(name: String) = Box(Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)).background(LETTER_COLORS[name.lowercase().hashCode().mod(LETTER_COLORS.size)]), Alignment.Center) {
+    // A Tamil letter may be made of more than one character.
+    val letter = name.take(1) + name.drop(1).takeWhile { it.category.code.startsWith("M") }
+    Text(letter, style = priceStyle(28.sp, Color.White), maxLines = 1)
 }

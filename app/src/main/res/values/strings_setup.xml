@@ -126,4 +126,11 @@
     <string name="setup_have_some">You have %d</string>
     <string name="setup_count_why">Next: how many of each do you have?</string>
     <string name="setup_count_now">Say how many</string>
+    <string name="steps_price">Price</string>
+    <string name="steps_size">Weight</string>
+    <string name="steps_price_q">What is the price?</string>
+    <string name="steps_size_q">What weight or size?</string>
+    <string name="steps_no_size">No weight</string>
+    <string name="steps_loose">Loose, 1 %s</string>
+    <string name="setup_others">Others</string>
 </resources>

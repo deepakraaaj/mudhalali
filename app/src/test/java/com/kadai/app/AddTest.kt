@@ -90,7 +90,8 @@ class AddTest {
         phone.onNode(hasContentDescription("Sweets", substring = true)).performClick()
         seen(hasContentDescription("Orange candy", substring = true)); phone.onNodeWithText("More items").assertDoesNotExist()
         phone.onNode(hasContentDescription("More items")).performClick()
-        seen(hasText("In your shop", substring = true) or hasText("Orange candy")); phone.photos(); phone.shot("pick-sweets")
+        seen(hasText("Toffee")); phone.onNode(hasText("Toffee") and isSelectable()).performClick()
+        seen(hasText("Orange candy") and hasText("On your shelf")); phone.photos(); phone.shot("pick-sweets")
         phone.onNode(hasText("Orange candy")).performClick(); phone.waitForIdle()
         assertEquals(Go.PRODUCT, nav.currentDestination?.route)
     }

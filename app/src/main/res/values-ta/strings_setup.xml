@@ -126,4 +126,11 @@
     <string name="setup_have_some">%d இருக்கு</string>
     <string name="setup_count_why">அடுத்து: ஒவ்வொன்றும் எத்தனை இருக்கு?</string>
     <string name="setup_count_now">எத்தனை இருக்கு, சொல்லு</string>
+    <string name="steps_price">விலை</string>
+    <string name="steps_size">எடை</string>
+    <string name="steps_price_q">என்ன விலை?</string>
+    <string name="steps_size_q">எவ்வளவு எடை, அளவு?</string>
+    <string name="steps_no_size">எடை இல்லை</string>
+    <string name="steps_loose">சில்லறை, 1 %s</string>
+    <string name="setup_others">மற்றவை</string>
 </resources>

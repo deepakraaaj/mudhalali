@@ -1,0 +1,114 @@
+# group	section	in tamil	items, by their english names in starter.tsv. An item may stand in more than one, and come from another group. What is in none goes last, by itself.
+RICE	Boiled rice	புழுங்கல் அரிசி	Ponni boiled rice,Sona masoori boiled rice,IR 20 rice,IR 50 rice,BPT rice,Karnataka ponni rice,Kerala matta rice
+RICE	Raw rice	பச்சரிசி	Ponni raw rice,Sona masoori raw rice,Raw rice for flour
+RICE	Idli and tiffin	இட்லி, டிபன்	Idli rice,Broken rice,Flattened rice,Red flattened rice
+RICE	Biryani rice	பிரியாணி அரிசி	Basmati rice,Seeraga samba rice
+RICE	Country rice	பாரம்பரிய அரிசி	Red rice,Mappillai samba rice,Karuppu kavuni rice,Kichili samba rice,Thooyamalli rice,Poongar rice,Kattuyanam rice
+DAL	Dal	பருப்பு	Toor dal,Moong dal,Chana dal,Split urad dal,Whole urad dal,Masoor dal,Roasted gram
+DAL	Whole pulses	பயறு, கடலை	Green gram,Black urad,Black chickpeas,White chickpeas,Horse gram,White cowpea,Red cowpea,Dried green peas,White peas,Rajma,Dried field beans,Soya beans,Soya chunks
+DAL	Nuts and seeds	வேர்க்கடலை, எள்	Raw groundnut,White sesame,Black sesame,Flax seeds
+MILLET	Big millets	கேழ்வரகு, கம்பு, சோளம்	Ragi,Pearl millet,White sorghum,Red sorghum,Dried maize,Popcorn maize
+MILLET	Small millets	சிறுதானியம்	Foxtail millet,Little millet,Kodo millet,Barnyard millet,Proso millet
+MILLET	Oats and barley	ஓட்ஸ், பார்லி	Oats,Barley
+FLOUR	Wheat, maida, rava	கோதுமை, மைதா, ரவை	Wheat flour,Maida,Rava,Roasted rava,Wheat rava,Wheat,Sago
+FLOUR	Flour	மாவு	Gram flour,Rice flour,Idiyappam flour,Puttu flour,Ragi flour,Pearl millet flour,Corn flour,Urad flour,Health mix
+FLOUR	Ready flour	பஜ்ஜி, முறுக்கு மாவு	Bajji bonda flour,Murukku flour
+SUGAR	Sugar	சர்க்கரை	Sugar,Country sugar,Honey
+SUGAR	Jaggery	வெல்லம்	Jaggery blocks,Round jaggery,Jaggery powder,Palm jaggery
+SUGAR	Sugar candy	கற்கண்டு	Palm sugar candy,Sugar candy,Diamond sugar candy
+SUGAR	Salt	உப்பு	Powder salt,Crystal salt,Himalayan rock salt
+MASALA	Basic powders	மிளகாய், மல்லி, மஞ்சள்	Chilli powder,Coriander powder,Turmeric powder,Pepper powder,Cumin powder,Dry ginger powder
+MASALA	Sambar and rasam	சாம்பார், ரசம்	Sambar powder,Rasam powder,Kulambu chilli powder,Asafoetida powder,Asafoetida cake
+MASALA	Meat and fish	கறி, மீன், முட்டை	Chicken masala,Mutton masala,Fish curry masala,Fish fry masala,Chicken 65 masala,Egg curry masala
+MASALA	Biryani and kurma	பிரியாணி, குருமா	Garam masala,Biryani masala,Curry masala,Channa masala,Ginger garlic paste,Ginger garlic paste small packet,Kesari colour powder
+MASALA	Rice and idli podi	சாதப் பொடி, இட்லிப் பொடி	Idli podi,Dal powder,Curry leaf powder,Tamarind rice mix,Lemon rice mix
+MASALA	Small packets	சின்ன பாக்கெட்	Chilli powder small packet,Turmeric powder small packet,Sambar powder small packet,Chicken masala small packet,Garam masala small packet
+SPICE	For seasoning	தாளிக்க	Mustard seeds,Cumin seeds,Fennel seeds,Fenugreek seeds,Black pepper,Coriander seeds,Dried long chilli,Dried round chilli,Tamarind,Turmeric fingers
+SPICE	Whole spices	பட்டை, கிராம்பு, ஏலக்காய்	Cinnamon,Cloves,Cardamom,Star anise,Bay leaves,Kalpasi,Marathi mokku,Nutmeg,Mace,Mixed whole spices packet,Saffron
+SPICE	Home remedies	நாட்டு மருந்து	Ajwain,Black cumin,Poppy seeds,Dry ginger,Basil seeds
+SPICE	Baking	பேக்கிங்	Cooking soda,Baking powder,Yeast,Vanilla essence
+OIL	Cooking oil	சமையல் எண்ணெய்	Sunflower oil,Groundnut oil,Sesame oil,Coconut oil,Palm oil,Rice bran oil,Mustard oil,Vanaspati
+OIL	Wood pressed	மரச்செக்கு	Wood pressed groundnut oil,Wood pressed sesame oil,Wood pressed coconut oil
+OIL	Other oil	மற்ற எண்ணெய்	Castor oil,Neem oil,Lamp oil,Coconut hair oil
+DAIRY	Milk and curd	பால், தயிர், மோர்	Milk,Curd,Curd small packet,Buttermilk,Lassi,Flavoured milk
+DAIRY	Butter and ghee	வெண்ணெய், நெய்	Butter,Ghee,Ghee small packet,Paneer,Cheese slices
+DAIRY	Milk powder	பால் பவுடர்	Milk powder,Milk powder small packet,Condensed milk
+DAIRY	Eggs	முட்டை	Eggs,Country chicken eggs,Duck eggs,Quail eggs
+DAIRY	Batter and ice cream	மாவு, ஐஸ்கிரீம்	Idli dosa batter,Ice cream cup,Ice cream cone,Ice cream stick
+BAKERY	Bread and bun	பிரெட், பன்	Bread,Milk bread,Wheat bread,Small bread,Bun,Butter bun,Cream bun,Jam bun
+BAKERY	Rusk, cake, puff	ரஸ்க், கேக், பப்ஸ்	Rusk,Varkey,Tea cake,Cup cake,Plum cake,Vegetable puff,Egg puff,Butter biscuit,Salt biscuit
+BAKERY	Jam and sauce	ஜாம், சாஸ்	Mixed fruit jam,Tomato ketchup,Chilli sauce,Soy sauce,Vinegar,Mayonnaise,Peanut butter
+BISCUIT	Marie and glucose	மேரி, குளுக்கோஸ்	Parle-G,Tiger biscuit,Glucose biscuit,Marie Gold,Marie biscuit,Milk Bikis,Milk biscuit
+BISCUIT	Cream	கிரீம் பிஸ்கட்	Bourbon,Oreo,Dark Fantasy,Little Hearts,Chocolate cream biscuit,Orange cream biscuit,Pineapple cream biscuit,Wafer biscuit
+BISCUIT	Salt	உப்பு பிஸ்கட்	50-50,Monaco,KrackJack,Salt cracker biscuit,Jeera biscuit
+BISCUIT	Cookies	குக்கீஸ்	Good Day,Hide & Seek,Mom's Magic,Butter cookies,Cashew cookies,Coconut biscuit,Nice biscuit,Digestive biscuit,Ragi biscuit
+SNACK	Chips packets	சிப்ஸ் பாக்கெட்	Potato chips,Masala puffs,Ring chips packet,Popcorn packet
+SNACK	Mixture and murukku	மிக்சர், முறுக்கு	Mixture,Mixture packet,Murukku,Hand made murukku,Achu murukku,Thattai,Seedai,Kara sev,Sattur kara sev,Omapodi,Kara boondi,Ribbon pakoda
+SNACK	Banana and tapioca chips	வாழை, கப்பை சிப்ஸ்	Nendran banana chips,Raw banana chips,Tapioca chips
+SNACK	Groundnut and pori	கடலை, பொரி	Masala groundnut,Roasted groundnut,Salted groundnut,Groundnut packet,Fried peas,Puffed rice
+SWEET	Chocolate	சாக்லேட்	Dairy Milk,5 Star,Perk,Gems,Munch,KitKat,Milkybar,Chocolate bar
+SWEET	Toffee	மிட்டாய்	Eclairs,Alpenliebe,Melody,Mango Bite,Poppins,Kopiko,Pulse,Orange candy,Coffee candy,Lollipop,Jelly
+SWEET	Old time sweets	அந்தக் கால மிட்டாய்	Groundnut candy,Sesame balls,Puffed rice balls,Coconut candy,Honey candy,Elandhai vadai,Kamarkattu,Tamarind candy,Javvu mittai
+SWEET	Gum and mint	பபுள் கம், மின்ட்	Bubble gum,Boomer,Center Fresh,Polo,Mentos,Peppermint
+SWEET	Sweet box	இனிப்பு	Palkova,Mysore pak,Halwa,Laddu,Jangiri,Adhirasam,Soan papdi
+TEA	Tea	டீத்தூள்	Tea powder,Tea powder small packet,Green tea bags
+TEA	Coffee	காபித்தூள்	Filter coffee powder,Instant coffee,Coffee powder small packet,Dry ginger coffee powder
+TEA	Health drinks	ஹார்லிக்ஸ், பூஸ்ட்	Horlicks,Horlicks small packet,Boost,Boost small packet,Bournvita,Complan,Badam drink powder,Badam drink small packet,Cocoa powder
+DRINK	Water	தண்ணீர்	Water bottle,Water can
+DRINK	Cool drinks	கூல் டிரிங்ஸ்	Bovonto,Coca-Cola,Pepsi,Sprite,7UP,Fanta,Mirinda,Thums Up,Limca,Cola drink,Orange drink
+DRINK	Soda	சோடா	Plain soda,Goli soda,Paneer soda,Lemon soda,Ginger soda
+DRINK	Juice	ஜூஸ்	Maaza,Frooti,Slice,Appy Fizz,Mango juice,Mango juice small box,Grape juice,Tender coconut,Badam milk
+DRINK	Syrup and glucose	சர்பத், குளுக்கோஸ்	Nannari sarbath,Rose milk syrup,Lemon squash,Glucose powder
+NOODLE	Semiya	சேமியா	Semiya,Roasted semiya,Rice semiya,Ragi semiya
+NOODLE	Noodles and pasta	நூடுல்ஸ், பாஸ்தா	Instant noodles,Cup noodles,Hakka noodles,Macaroni,Pasta,Soup packet
+NOODLE	Tiffin mix	டிபன் மிக்ஸ்	Rava idli mix,Rava dosa mix,Vada mix,Adai mix,Upma mix,Pongal mix,Ready chapathi,Ready parotta,Cornflakes
+NOODLE	Sweet mix	இனிப்பு மிக்ஸ்	Gulab jamun mix,Payasam mix,Custard powder,China grass,Coconut milk powder
+PICKLE	Pickle	ஊறுகாய்	Mango pickle,Lime pickle,Garlic pickle,Citron pickle,Mixed pickle,Ginger pickle,Amla pickle,Tomato thokku,Tender mango pickle,Pickle small packet
+PICKLE	Appalam and vadam	அப்பளம், வடாம்	Appalam,Pepper appalam,Rice vadam,Koozh vadam,Sago vadam,Colour fryums,Onion vadagam,Seasoning vadagam
+PICKLE	Vathal	வத்தல்	Curd chilli,Turkey berry vathal,Manathakkali vathal,Cluster beans vathal
+PICKLE	Dried fish	கருவாடு	Dried anchovy,Dried fish
+DRYFRUIT	Nuts	முந்திரி, பாதாம்	Cashew nuts,Broken cashew,Almonds,Pistachios,Walnuts,Dried coconut
+DRYFRUIT	Raisins and dates	திராட்சை, பேரீச்சை	Raisins,Black raisins,Dates,Dates syrup,Dried figs,Red cherries,Tutti frutti
+DRYFRUIT	Seeds	விதைகள்	Pumpkin seeds,Sunflower seeds,Cucumber seeds
+VEG	Every day	தினமும்	Big onion,Small onion,Tomato,Country tomato,Potato,Green chilli,Ginger,Garlic,Hill garlic,Coconut,Lemon
+VEG	Vegetables	காய்கறி	Carrot,Beetroot,Beans,Cabbage,Cauliflower,Brinjal,Ladies finger,Drumstick,Cluster beans,Broad beans,Radish,Chow chow,Capsicum,Cucumber,Raw banana,Raw mango,Sweet corn,Mushroom,Banana flower,Banana stem
+VEG	Gourds	சுரை, பாகல், பூசணி	Bottle gourd,Snake gourd,Bitter gourd,Ridge gourd,Ivy gourd,Ash gourd,Yellow pumpkin
+VEG	Roots	கிழங்கு	Tapioca,Sweet potato,Elephant yam,Colocasia,Baby potato
+VEG	Greens and leaves	கீரை, இலை	Curry leaves,Coriander leaves,Mint leaves,Arai keerai,Mulai keerai,Siru keerai,Palak,Drumstick leaves,Manathakkali greens,Fenugreek leaves,Ponnanganni greens,Banana leaf
+FRUIT	Banana	வாழைப்பழம்	Poovan banana,Rasthali banana,Karpooravalli banana,Country banana,Elakki banana,Red banana,Green banana,Nendran banana,Hill banana
+FRUIT	Fruit	பழங்கள்	Apple,Orange,Sweet lime,Black grapes,Green grapes,Pomegranate,Papaya,Watermelon,Musk melon,Guava,Sapota,Pineapple
+FRUIT	In season	சீசன் பழம்	Mango,Jackfruit,Custard apple,Amla,Wood apple,Jamun
+BATH	Soap	சோப்பு	Bath soap,Sandal soap,Turmeric soap,Washing soap,Dishwash bar,Baby soap,Hand wash
+BATH	Shampoo	ஷாம்பு	Shampoo sachet,Shampoo bottle,Hair conditioner sachet,Shikakai powder,Shikakai powder small packet,Arappu powder,Baby shampoo
+BATH	Hair oil and dye	தலை எண்ணெய், டை	Coconut hair oil,Coconut hair oil small packet,Hair dye sachet,Henna powder,Comb,Hair band
+BATH	Teeth	பல் துலக்க	Toothpaste,Toothpaste small packet,Tooth powder,Toothbrush,Tongue cleaner
+BATH	Face and skin	முகம், சருமம்	Face powder,Fairness cream small packet,Cold cream,Body lotion,Bathing powder,Bath turmeric powder,Kasthuri turmeric,Eye kajal,Kumkum stickers,Nail polish
+BATH	Shaving	ஷேவிங்	Shaving cream,Razor,Razor blade
+WASH	Soap	சோப்பு	Washing soap,Yellow washing soap,Bath soap,Dishwash bar,Baby soap,Hand wash
+WASH	Washing powder	துணி பவுடர்	Washing powder,Washing powder sachet,Liquid detergent,Washing soda,Bleaching powder
+WASH	Blue and starch	நீலம், கஞ்சி	Fabric blue,Fabric conditioner sachet,Starch powder
+WASH	Brush and rope	பிரஷ், கயிறு	Washing brush,Clothes pegs,Clothes line rope
+CLEAN	Dishes	பாத்திரம்	Dishwash bar,Dishwash liquid,Dishwash powder,Steel scrubber,Green scrubber,Coir scrubber
+CLEAN	Floor and toilet	தரை, கழிப்பறை	Floor cleaner,Phenyl,White phenyl,Toilet cleaner,Bathroom acid,Glass cleaner,Room freshener,Naphthalene balls
+CLEAN	Broom and mop	துடைப்பம், மாப்	Broom,Coconut broom,Mop,Cleaning cloth,Dust pan,Toilet brush,Garbage bags
+CLEAN	Mosquito and insects	கொசு, பூச்சி	Mosquito coil,Mosquito liquid refill,Mosquito bat,Cockroach spray,Ant chalk,Rat glue pad
+CLEAN	Soap	சோப்பு	Dishwash bar,Bath soap,Washing soap,Baby soap,Hand wash
+POOJA	Incense and camphor	ஊதுபத்தி, கற்பூரம்	Incense sticks,Camphor,Camphor small packet,Sambrani,Cup sambrani,Dhoop sticks
+POOJA	Lamp	விளக்கு	Lamp oil,Lamp wicks,Clay lamp
+POOJA	Vibuthi and kumkum	விபூதி, குங்குமம்	Vibuthi,Kumkum,Sandal powder,Turmeric for pooja
+POOJA	Kolam	கோலம்	Kolam powder,Colour kolam powder
+POOJA	For pooja	பூஜைப் பொருள்	Areca nut,Betel leaves,Coconut for pooja,Rose water,Sacred thread,Yellow thread,Homam sticks,Mango leaf garland
+STATIONERY	Pen and pencil	பேனா, பென்சில்	Ball pen blue,Ball pen black,Ball pen red,Pencil,Eraser,Sharpener,Scale,Geometry box,Marker pen
+STATIONERY	Notebook and paper	நோட்டு, பேப்பர்	Ruled notebook,Unruled notebook,Four line notebook,Square line notebook,Long size notebook,Drawing book,Record note,Pocket notebook,Bill book,Chart paper,A4 paper,Brown cover,Name labels,Envelope
+STATIONERY	Colours	கலர்	Crayons,Colour pencils,Sketch pens,Water colours
+STATIONERY	Gum and tape	கோந்து, டேப்	Glue stick,Gum bottle,Fevicol,Fevikwik,Cello tape,Scissors,Stapler pins
+BABY	Diaper	டயப்பர்	Baby diaper small,Baby diaper medium,Baby diaper large,Adult diaper
+BABY	Baby care	குழந்தைக்கு	Baby soap,Baby powder,Baby oil,Baby shampoo,Baby wipes,Cotton buds
+BABY	Baby food	குழந்தை உணவு	Cerelac,Baby cereal,Feeding bottle,Feeding bottle nipple
+BABY	Pads	நாப்கின்	Sanitary pads,Sanitary pads extra large
+HOME	Match, candle, lighter	தீப்பெட்டி, மெழுகுவர்த்தி	Matchbox,Candle,Gas lighter
+HOME	Bulb and electric	பல்பு, மின்சாரம்	LED bulb,Night lamp bulb,Tube light,Plug top,Insulation tape,Extension box
+HOME	Battery and torch	பேட்டரி, டார்ச்	AA battery,AAA battery,D battery,Button cell,Torch light
+HOME	Kitchen	சமையலறை	Aluminium foil,Tissue paper,Areca leaf plate,Tea strainer,Coconut scraper,Peeler,Kitchen knife,Cloth bag
+HOME	Thread, rope, lock	நூல், கயிறு, பூட்டு	Thread reel,Needles,Jute twine,Coconut coir rope,Padlock
+HOME	Play	விளையாட்டு	Playing cards,Rubber ball,Balloon

@@ -20,17 +20,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
@@ -43,8 +46,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -52,7 +53,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -84,7 +84,7 @@ import com.kadai.app.KadaiApp
 import com.kadai.app.R
 import com.kadai.app.data.Product
 import com.kadai.app.data.SellUnit
-import com.kadai.app.feature.shelf.OtherBrand
+import com.kadai.app.feature.shelf.AddSteps
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
@@ -122,15 +122,40 @@ data class PickState(
     val prices: Map<Int, Long> = emptyMap(),
     /** The shop's own item for each one in [onShelf]. */
     val owned: Map<Int, Long> = emptyMap(), val front: Map<Int, Int> = emptyMap(),
+    val sections: List<Section> = emptyList(), /** The open section, by its English name. */ val section: String? = null,
+    /** How many the shop has of an item, in all brands and sizes. */
+    val have: Map<Int, Int> = emptyMap(),
 ) {
     // Above the list, which needs it while being made.
     private val brandOf: Map<Int, String> by lazy { families.values.flatMap { f -> f.rows.drop(1).flatMap { r -> r.places.map { it to "${r.nameEn} ${r.nameTa}".lowercase().replace(quotes, "") } } }.toMap() }
-    val visible: List<Int> = all.indices.filter { if (search.isBlank()) all[it].aisle == aisle && (it !in hidden || it in front) else all[it].matches(search.trim()) && (it !in hidden || it in front || asksFor(it)) }
-        .sortedWith(compareBy({ front[it] ?: it }, { it !in front }))
-    val choosable: List<Int> = visible.filter { it !in onShelf && it !in front }
+    /** What is on the page, section by section. A search has none, and neither has what is in no section. */
+    val shelves: List<Pair<Section?, List<Int>>> = if (search.isNotBlank()) {
+        // Every size of a brand is one thing to tap: the size is asked for later.
+        listOf(null to all.indices.filter { all[it].matches(search.trim()) && (it !in hidden || it in front || asksFor(it)) }.sortedWith(compareBy({ front[it] ?: it }, { it !in front })).distinctBy { all[it].nameEn to all[it].unit })
+    } else {
+        val here = sections.filter { it.aisle == aisle }
+        val names = here.flatMap { it.items }.toSet()
+        val shown = all.indices.filter { (all[it].aisle == aisle || all[it].nameEn in names) && (it !in hidden || it in front) }.sortedWith(compareBy({ front[it] ?: it }, { it !in front }))
+        val called = shown.groupBy { all[front[it] ?: it].nameEn }
+        val placed = here.flatMap { it.items }.flatMap { called[it].orEmpty() }.toSet()
+        (here.filter { section == null || it.nameEn == section }.map { s -> s to s.items.flatMap { called[it].orEmpty() } } + (null to if (section == null) shown.filter { it !in placed } else emptyList())).filter { it.second.isNotEmpty() }
+    }
+    val visible: List<Int> = shelves.flatMap { it.second }.distinct()
+    val choosable: List<Int> = visible.filter { it !in onShelf && it !in front && (have[it] ?: 0) == 0 && (search.isNotBlank() || all[it].aisle == aisle) }
 
     /** A brand's own packets show up in a search only when the brand was typed. */
     private fun asksFor(item: Int) = brandOf[item]?.let { brand -> search.trim().lowercase().replace(quotes, "").split(' ').any { w -> w.length > 1 && w in brand } } == true
+}
+
+private data class Shelf(val ready: ReadyList, val own: Map<Int, ShelfName>, val have: Map<Int, Int>)
+
+/** How many of [names] are each shown item, in any brand and size. */
+private fun ReadyList.countIn(names: List<ShelfName>): Map<Int, Int> {
+    val called = HashMap<String, MutableSet<Long>>()
+    for (n in names) for (name in listOf(n.nameEn, n.nameTa, n.nameEn.removePrefix("${n.brand} "))) if (name.isNotBlank()) called.getOrPut(name.trim().lowercase()) { mutableSetOf() } += n.id
+    return all.indices.filter { it !in hidden || it in front }.associateWith { i ->
+        (if (i in front) listOf(i) else families[i]?.members ?: listOf(i)).flatMap { listOf(all[it].nameEn, all[it].nameTa) }.distinct().flatMap { called[it.lowercase()].orEmpty() }.distinct().size
+    }.filterValues { it > 0 }
 }
 
 class PickVm(private val app: KadaiApp, private val saved: SavedStateHandle) : ViewModel() {
@@ -138,17 +163,18 @@ class PickVm(private val app: KadaiApp, private val saved: SavedStateHandle) : V
         chosen = saved.get<IntArray>("chosen")?.toSet().orEmpty(), aisle = Aisle.entries.firstOrNull { it.name == saved.get<String>("aisle") } ?: Aisle.RICE,
         search = saved.get<String>("search").orEmpty(),
     ))
-    private val items = flow { emit(withBrands(app.readStarter(), app.readBrands())) }.flowOn(Dispatchers.IO)
+    private val items = flow { emit(app.readReady()) }.flowOn(Dispatchers.IO)
     private val shelf = combine(items, app.db.setup().watchNames()) { ready, names ->
         val shelf = names.byKey()
-        ready to ready.all.indices.mapNotNull { i -> ready.all[i].priceIn(shelf)?.let { i to it } }.toMap()
+        Shelf(ready, ready.all.indices.mapNotNull { i -> ready.all[i].priceIn(shelf)?.let { i to it } }.toMap(), ready.countIn(names))
     }.flowOn(Dispatchers.Default)
 
-    val state = combine(local, shelf, app.db.setup().countUnpriced()) { s, (ready, own), unpriced ->
-        s.copy(all = ready.all, families = ready.families, hidden = ready.hidden, front = ready.front, onShelf = own.keys, prices = own.mapValues { it.value.pricePaise }, owned = own.mapValues { it.value.id }, chosen = s.chosen - own.keys, unpriced = unpriced)
+    val state = combine(local, shelf, app.db.setup().countUnpriced()) { s, (ready, own, have), unpriced ->
+        s.copy(all = ready.all, families = ready.families, hidden = ready.hidden, front = ready.front, sections = ready.sections, have = have, onShelf = own.keys, prices = own.mapValues { it.value.pricePaise }, owned = own.mapValues { it.value.id }, chosen = s.chosen - own.keys, unpriced = unpriced)
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PickState())
 
-    fun open(aisle: Aisle) { local.value = local.value.copy(aisle = aisle, search = "") }
+    fun open(aisle: Aisle) { local.value = local.value.copy(aisle = aisle, search = "", section = null) }
+    fun open(section: String?) { local.value = local.value.copy(section = section) }
     fun search(text: String) { local.value = local.value.copy(search = text) }
     fun toggle(item: Int) = choose(local.value.chosen.let { if (item in it) it - item else it + item })
 
@@ -197,7 +223,7 @@ fun PickRoute(nav: NavController) {
     val toasts = LocalToasts.current
     val failed = stringResource(R.string.setup_not_saved)
     val listen = rememberListen { heard -> vm.search(heard.firstOrNull { h -> state.all.any { it.matches(h) } } ?: heard.first()) }
-    var other by remember { mutableStateOf<Product?>(null) }
+    var steps by remember { mutableStateOf<Product?>(null) }
     val added = state.added
     if (added != null) {
         PickedScreen(
@@ -213,9 +239,9 @@ fun PickRoute(nav: NavController) {
     } else {
         PickScreen(
             state, app.prefs.language, onBack = { nav.popBackStack() }, onAisle = vm::open, onSearch = vm::search, onListen = listen,
-            onToggle = vm::toggle, onToggleAll = vm::toggleAll, onPrices = { nav.navigate(PRICES) }, onAdd = { vm.add { toasts.failed(failed) } }, onOwned = { i -> state.owned[i]?.let { nav.navigate(Go.product(it)) } }, onOther = { other = it },
+            onToggle = vm::toggle, onToggleAll = vm::toggleAll, onPrices = { nav.navigate(PRICES) }, onAdd = { vm.add { toasts.failed(failed) } }, onOwned = { i -> state.owned[i]?.let { nav.navigate(Go.product(it)) } }, onSteps = { steps = it }, onSection = vm::open,
         )
-        other?.let { item -> OtherBrand(item, { other = null }) { nav.navigate(Go.product(it)) } }
+        steps?.let { item -> AddSteps(item, { steps = null }) }
     }
 }
 
@@ -223,13 +249,15 @@ fun PickRoute(nav: NavController) {
 @Composable
 fun PickScreen(
     state: PickState, language: String, onBack: () -> Unit, onAisle: (Aisle) -> Unit, onSearch: (String) -> Unit, onListen: () -> Unit,
-    onToggle: (Int) -> Unit, onToggleAll: () -> Unit, onPrices: () -> Unit, onAdd: () -> Unit, onOwned: (Int) -> Unit = {}, onOther: (Product) -> Unit = {},
+    onToggle: (Int) -> Unit, onToggleAll: () -> Unit, onPrices: () -> Unit, onAdd: () -> Unit, onOwned: (Int) -> Unit = {}, onSteps: (Product) -> Unit = {}, onSection: (String?) -> Unit = {},
 ) = Page(stringResource(R.string.setup_pick_title), onBack, Modifier.fillMaxSize()) {
-    var open by rememberSaveable { mutableStateOf<Int?>(null) }
     SearchField(state.search, onSearch, onListen)
-    if (state.search.isBlank()) AisleRow(state, onAisle)
+    if (state.search.isBlank()) {
+        AisleRow(state, onAisle)
+        if (state.sections.any { it.aisle == state.aisle }) SectionRow(state, language, onSection)
+    }
     val list = rememberLazyListState()
-    LaunchedEffect(state.aisle, state.search) { list.scrollToItem(0) }
+    LaunchedEffect(state.aisle, state.section, state.search) { list.scrollToItem(0) }
     LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, PaddingValues(start = 12.dp, end = 12.dp, top = if (state.search.isBlank()) 0.dp else 12.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (state.search.isBlank() && (state.choosable.isNotEmpty() || state.unpriced > 0)) item(key = "all") {
             val all = state.chosen.containsAll(state.choosable)
@@ -238,24 +266,27 @@ fun PickScreen(
                 if (state.choosable.isNotEmpty()) QuietButton(stringResource(R.string.setup_take_all, state.choosable.size), onToggleAll, icon = if (all) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked)
             }
         }
-        items(state.visible.chunked(3), key = { it.first() }) { row ->
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
-                for (i in row) {
-                    val family = state.families[i]
-                    if (family == null) PickCell(state.all[i], i in state.chosen, i in state.onShelf, language, { if (i in state.onShelf) onOwned(i) else onToggle(i) }, Modifier.weight(1f).fillMaxHeight())
-                    else FamilyCell(state.all[i], family.rows.drop(1).take(2).joinToString(", ") { if (language == "ta") it.nameTa else it.nameEn } + if (family.rows.size > 3) "…" else "", family.members.count { it in state.chosen }, family.members.count { it in state.onShelf }, language, { open = i }, Modifier.weight(1f).fillMaxHeight())
+        for ((section, places) in state.shelves) {
+            val under = section?.nameEn.orEmpty()
+            if (state.section == null && state.shelves.size > 1) item(key = "title $under") {
+                Text(if (section == null) stringResource(R.string.setup_others) else if (language == "ta") section.nameTa else section.nameEn, Modifier.padding(start = 4.dp, top = 10.dp), style = MaterialTheme.typography.titleMedium)
+            }
+            items(places.chunked(3), key = { "$under ${it.first()}" }) { row ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
+                    for (i in row) {
+                        val item = state.all[i]
+                        val cell = Modifier.weight(1f).fillMaxHeight()
+                        if (item.ticked) PickCell(item, i in state.chosen, i in state.onShelf, language, { if (i in state.onShelf) onOwned(i) else onToggle(i) }, cell)
+                        else StepCell(item, state.families[i], i in state.chosen, state.have[i] ?: 0, language, { if (i in state.chosen) onToggle(i) else onSteps(item.product()) }, cell)
+                    }
+                    repeat(3 - row.size) { Box(Modifier.weight(1f)) }
                 }
-                repeat(3 - row.size) { Box(Modifier.weight(1f)) }
             }
         }
         if (state.all.isNotEmpty() && state.visible.isEmpty()) item { Empty(stringResource(R.string.setup_not_in_list)) }
     }
     if (state.chosen.isNotEmpty()) Box(Modifier.background(Ink.paper).padding(horizontal = 16.dp, vertical = 10.dp)) {
         BigButton(stringResource(if (state.working) R.string.setup_putting else R.string.setup_put, state.chosen.size), onAdd, enabled = !state.working)
-    }
-    val family = open?.let { state.families[it] }
-    if (family != null) ModalBottomSheet({ open = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Ink.paper) {
-        FamilySheet(state, family, language, onToggle, { open = null; onOwned(it) }, { open = null }) { open = null; onOther(it) }
     }
 }
 
@@ -285,20 +316,41 @@ private fun AisleRow(state: PickState, onAisle: (Aisle) -> Unit) {
     }
 }
 
-/** An item sold in many brands and sizes: a tap opens them instead of choosing one. */
+/** The kinds of things in the open group, each with a picture. A second tap shows them all again. */
 @Composable
-private fun FamilyCell(item: StarterItem, brands: String, chosen: Int, onShelf: Int, language: String, onOpen: () -> Unit, modifier: Modifier) = Box(
-    modifier.clip(RoundedCornerShape(16.dp)).background(if (chosen > 0) Ink.brandSoft else Ink.paper).clickable(role = Role.Button, onClick = onOpen).padding(8.dp),
+private fun SectionRow(state: PickState, language: String, onSection: (String?) -> Unit) {
+    val row = rememberLazyListState()
+    LaunchedEffect(state.aisle) { row.scrollToItem(0) }
+    LazyRow(Modifier.fillMaxWidth().padding(bottom = 10.dp), row, contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(state.sections.filter { it.aisle == state.aisle }, key = { it.nameEn }) { section ->
+            val open = section.nameEn == state.section
+            Column(
+                Modifier.width(92.dp).clip(RoundedCornerShape(14.dp)).background(if (open) Ink.brandSoft else Ink.paper).border(if (open) 2.dp else 1.dp, if (open) Ink.brand else Ink.line, RoundedCornerShape(14.dp))
+                    .selectable(open, role = Role.Tab) { onSection(if (open) null else section.nameEn) }.padding(6.dp),
+                Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
+            ) {
+                remember(state.all, section) { val items = section.items.toSet(); state.all.filter { it.nameEn in items }.let { all -> all.firstOrNull { it.picture.isNotEmpty() } ?: all.firstOrNull() } }?.let { GoodsArt(it.product(), Modifier.size(44.dp)) }
+                Text(if (language == "ta") section.nameTa else section.nameEn, style = MaterialTheme.typography.labelSmall, color = if (open) Ink.brand else Ink.dark, textAlign = TextAlign.Center, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+/** An item that comes in brands and weights: a tap asks for them. Chosen with all the others, a tap lets it go. */
+@Composable
+private fun StepCell(item: StarterItem, family: Family?, chosen: Boolean, have: Int, language: String, onClick: () -> Unit, modifier: Modifier) = Box(
+    modifier.clip(RoundedCornerShape(16.dp)).background(if (chosen) Ink.brandSoft else Ink.paper).clickable(role = Role.Button, onClick = onClick).padding(8.dp),
 ) {
+    val brands = family?.rows.orEmpty().drop(1)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(88.dp), Alignment.Center) { GoodsArt(item.product(), Modifier.size(if (item.picture.isEmpty() && item.product().holder == null) 56.dp else 88.dp)) }
         Text(if (language == "ta") item.nameTa else item.nameEn, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis)
-        Text(
-            if (onShelf > 0) stringResource(R.string.setup_have_some, onShelf) else brands,
-            style = MaterialTheme.typography.labelSmall, color = if (onShelf > 0) Ink.greenText else Ink.brand, textAlign = TextAlign.Center,
-        )
+        val under = if (have > 0) stringResource(R.string.setup_have_some, have) else brands.take(2).joinToString(", ") { if (language == "ta") it.nameTa else it.nameEn } + if (brands.size > 2) "…" else ""
+        if (under.isNotEmpty()) Text(under, style = MaterialTheme.typography.labelSmall, color = if (have > 0) Ink.greenText else Ink.brand, textAlign = TextAlign.Center)
     }
-    if (chosen > 0) Box(Modifier.align(Alignment.TopEnd).size(26.dp).background(Ink.brand, CircleShape), Alignment.Center) { Text("$chosen", style = priceStyle(15.sp, Color.White)) }
+    Box(Modifier.align(Alignment.TopEnd).size(26.dp).background(if (chosen) Ink.brand else Ink.brandSoft, CircleShape), Alignment.Center) {
+        Icon(if (chosen || have > 0) Icons.Rounded.Check else Icons.Rounded.Add, null, Modifier.size(18.dp), if (chosen) Color.White else if (have > 0) Ink.greenText else Ink.brand)
+    }
 }
 
 /** A chosen item keeps its look: its card turns pale green and a tick lands on the photo. */

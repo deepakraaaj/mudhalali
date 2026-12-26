@@ -50,10 +50,8 @@ import com.kadai.app.data.notCounted
 import com.kadai.app.feature.setup.Aisle
 import com.kadai.app.feature.setup.StarterItem
 import com.kadai.app.feature.setup.find
-import com.kadai.app.feature.setup.readBrands
-import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.readReady
 import com.kadai.app.feature.setup.shelfPrices
-import com.kadai.app.feature.setup.withBrands
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Go
@@ -74,7 +72,7 @@ import kotlinx.coroutines.withContext
 fun AddScreen(nav: NavController, start: String = "") {
     val app = kadai()
     val groups by remember { app.db.shelf().groups() }.collectAsStateWithLifecycle(emptyList())
-    val list = remember { lazy { withBrands(app.readStarter(), app.readBrands()) } }
+    val list = remember { lazy { app.readReady() } }
     var search by rememberSaveable { mutableStateOf(start) }
     // Null while looking, so "not found" does not flash.
     var found by remember { mutableStateOf<List<Product>?>(null) }

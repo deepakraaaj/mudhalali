@@ -1,4 +1,4 @@
-# group	items, by their english names in starter.tsv	brands, english=tamil:sizes; a size like ₹10 is a packet asked for by its price; after @ the photo of its packet
+# group	items, by their english names in starter.tsv	brands, english=tamil:sizes; a size like ₹10 is a packet asked for by its price; after @ the photo of its packet; after # the name it has in starter.tsv, when that is not "Brand item"
 MASALA	Sambar powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,MTR=எம்.டி.ஆர்:100 g/200 g/500 g,Everest=எவரெஸ்ட்:200 g,Annapoorna=அன்னபூர்ணா:50 g/100 g/200 g
 MASALA	Chilli powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:500 g
 MASALA	Turmeric powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:200 g
@@ -23,3 +23,66 @@ SNACK	Masala puffs	Kurkure=குர்குரே:₹5/₹10/₹20@kurkure,Bin
 NOODLE	Semiya	Anil=அனில்:180 g/450 g,Bambino=பாம்பினோ:200 g/400 g/850 g,Savorit=சேவரிட்:200 g/500 g/800 g
 PICKLE	Mango pickle	Aachi=ஆச்சி:200 g,Ruchi=ருசி:₹5/300 g,Priya=ப்ரியா:300 g/500 g
 PICKLE	Lime pickle,Garlic pickle,Citron pickle	Ruchi=ருசி:₹5
+RICE	Basmati rice	India Gate Super=இந்தியா கேட் சூப்பர்:1 kg/5 kg#India Gate Super basmati,India Gate Classic=இந்தியா கேட் கிளாசிக்:1 kg/5 kg#India Gate Classic basmati,Daawat=தாவத்:1 kg/5 kg,Fortune=ஃபார்ச்சூன்:1 kg/5 kg
+DAL	Toor dal	Tata Sampann=டாடா சம்பன்:500 g/1 kg,Udhaiyam=உதயம்:500 g/1 kg,Aashirvaad=ஆசீர்வாத்:1 kg#Aashirvaad organic toor dal
+DAL	Split urad dal	Udhaiyam=உதயம்:500 g/1 kg,Tata Sampann=டாடா சம்பன்:500 g/1 kg
+DAL	Moong dal	Tata Sampann=டாடா சம்பன்:500 g/1 kg,Udhaiyam=உதயம்:500 g
+DAL	Green gram	Tata Sampann=டாடா சம்பன்:500 g,Udhaiyam=உதயம்:500 g
+DAL	Chana dal	Tata Sampann=டாடா சம்பன்:500 g/1 kg,Udhaiyam=உதயம்:500 g
+SUGAR	Powder salt	Tata Salt=டாடா உப்பு:1 kg#Tata Salt,Tata Salt Lite=டாடா சால்ட் லைட்:1 kg#Tata Salt Lite,Aashirvaad=ஆசீர்வாத்:1 kg,Annapurna=அன்னபூர்ணா:1 kg
+SUGAR	Himalayan rock salt	Tata=டாடா:1 kg#Tata rock salt
+SUGAR	Honey	Dabur=டாபர்:₹10/50 g/100 g/250 g/500 g
+DAIRY	Milk	Aavin blue=ஆவின் நீலம்:500 ml#Aavin blue milk,Aavin Delite=ஆவின் டிலைட்:500 ml#Aavin Delite milk,Aavin green=ஆவின் பச்சை:500 ml#Aavin green milk,Aavin orange=ஆவின் ஆரஞ்சு:500 ml#Aavin orange milk,Arokya=ஆரோக்யா:500 ml/1 litre,Heritage=ஹெரிடேஜ்:500 ml
+DAIRY	Curd	Aavin=ஆவின்:200 g/500 g,Arokya=ஆரோக்யா:200 g/500 g,Hatsun=ஹட்சன்:200 g/500 g
+DAIRY	Butter	Aavin=ஆவின்:100 g/500 g,Amul=அமுல்:100 g/500 g
+DAIRY	Ghee	Aavin=ஆவின்:100 ml/200 ml/500 ml/1 litre,GRB=ஜி.ஆர்.பி:100 ml/200 ml/500 ml/1 litre,Udhayakrishna=உதயகிருஷ்ணா:100 ml/200 ml/500 ml/1 litre
+BAKERY	Mixed fruit jam	Kissan=கிசான்:₹10/200 g/500 g
+BAKERY	Tomato ketchup	Kissan=கிசான்:₹10/200 g/500 g/950 g,Maggi=மேகி:₹10/200 g/500 g/950 g
+TEA	Tea powder	3 Roses=3 ரோசஸ்:₹10/100 g/250 g/500 g#3 Roses,Red Label=ரெட் லேபிள்:₹10/100 g/250 g/500 g#Red Label,Chakra Gold=சக்ரா கோல்டு:₹10/100 g/250 g/500 g#Chakra Gold,AVT=ஏ.வி.டி:₹10/100 g/250 g/500 g#AVT tea,Taj Mahal=தாஜ்மஹால்:100 g/250 g/500 g
+TEA	Filter coffee powder	Narasus=நரசுஸ்:₹10/50 g/100 g/200 g/500 g#Narasus coffee,Leo=லியோ:100 g/200 g/500 g,Bru Green Label=ப்ரூ கிரீன் லேபிள்:100 g/200 g/500 g,Kumbakonam=கும்பகோணம்:100 g/200 g/500 g
+TEA	Instant coffee	Bru=ப்ரூ:₹2/₹5/₹10/50 g/100 g#Bru coffee,Nescafe=நெஸ்கஃபே:₹2/₹5/₹10/50 g/100 g,Sunrise=சன்ரைஸ்:₹2/₹5/₹10/50 g/100 g
+NOODLE	Instant noodles	Maggi=மேகி:₹5/₹10/70 g/140 g/280 g#Maggi,Yippee=யிப்பி:₹5/₹10/70 g/240 g#Yippee,Top Ramen=டாப் ராமன்:₹10/70 g/280 g
+NOODLE	Gulab jamun mix	Aachi=ஆச்சி:200 g/500 g,MTR=எம்.டி.ஆர்:200 g/500 g,GRB=ஜி.ஆர்.பி:200 g,Gits=கிட்ஸ்:200 g/500 g
+DRINK	Water bottle	Bisleri=பிஸ்லரி:250 ml/500 ml/1 litre/2 litre,Aquafina=அக்வாஃபினா:500 ml/1 litre/2 litre,Kinley=கின்லி:500 ml/1 litre/2 litre
+DRINK	Glucose powder	Glucon-D=குளுக்கான் டி:₹10/100 g/200 g/500 g,Dabur=டாபர்:100 g/200 g/500 g
+BATH	Bath soap	Hamam=ஹமாம்:₹10/100 g/150 g#Hamam,Lifebuoy=லைஃபாய்:₹10/100 g/125 g#Lifebuoy,Cinthol=சிந்தால்:₹10/100 g/150 g#Cinthol,Lux=லக்ஸ்:₹10/100 g/150 g#Lux,Santoor=சந்தூர்:₹10/100 g/125 g#Santoor,Medimix=மெடிமிக்ஸ்:₹10/75 g/125 g#Medimix,Mysore Sandal=மைசூர் சாண்டல்:75 g/125 g#Mysore Sandal,Dettol=டெட்டால்:₹10/75 g/125 g#Dettol soap,Rexona=ரெக்ஸோனா:₹10/100 g/150 g#Rexona,Pears=பியர்ஸ்:75 g/125 g#Pears,Dove=டவ்:50 g/100 g/125 g#Dove,Power=பவர்:₹10/100 g/125 g,Margo=மார்கோ:₹10/75 g/125 g,Chandrika=சந்திரிகா:₹10/75 g/125 g,Himalaya=ஹிமாலயா:75 g/125 g
+BATH	Shampoo sachet	Clinic Plus=கிளினிக் பிளஸ்:₹1/₹2/₹5#Clinic Plus sachet,Sunsilk=சன்சில்க்:₹1/₹2/₹5#Sunsilk sachet,Chik=சிக்:₹1/₹2/₹5#Chik sachet,Meera=மீரா:₹1/₹2/₹5#Meera sachet,Head & Shoulders=ஹெட் & ஷோல்டர்ஸ்:₹2/₹5/₹10#Head & Shoulders sachet,Dove=டவ்:₹2/₹5/₹10#Dove shampoo sachet,Karthika=கார்த்திகா:₹1/₹2/₹5,Pantene=பான்டீன்:₹2/₹5/₹10
+BATH	Shampoo bottle	Clinic Plus=கிளினிக் பிளஸ்:80 ml/175 ml/340 ml,Sunsilk=சன்சில்க்:80 ml/180 ml/340 ml,Chik=சிக்:80 ml/175 ml/340 ml,Meera=மீரா:80 ml/180 ml/340 ml,Head & Shoulders=ஹெட் & ஷோல்டர்ஸ்:72 ml/180 ml/340 ml,Dove=டவ்:80 ml/180 ml/340 ml,Himalaya=ஹிமாலயா:80 ml/200 ml/400 ml,Pantene=பான்டீன்:75 ml/180 ml/340 ml
+BATH	Coconut hair oil	Parachute=பாராசூட்:₹10/50 ml/100 ml/200 ml/500 ml,VVD Gold=வி.வி.டி கோல்டு:50 ml/100 ml/200 ml/500 ml
+BATH	Hair dye sachet	Godrej=கோத்ரெஜ்:₹10/₹15,Indica=இண்டிகா:₹10/₹20,Black Rose=பிளாக் ரோஸ்:₹10
+BATH	Toothpaste	Colgate=கோல்கேட்:₹10/50 g/100 g/200 g#Colgate,Close-Up=க்ளோஸ் அப்:₹10/80 g/150 g#Close-Up,Pepsodent=பெப்சோடென்ட்:₹10/100 g/150 g#Pepsodent,Dabur Red=டாபர் ரெட்:₹10/50 g/100 g/200 g#Dabur Red paste,Sensodyne=சென்சோடைன்:₹20/40 g/75 g/150 g,Himalaya=ஹிமாலயா:80 g/150 g,Vicco=விக்கோ:50 g/100 g/200 g
+BATH	Tooth powder	Gopal=கோபால்:₹5/₹10/50 g/100 g,Colgate=கோல்கேட்:₹10/50 g/100 g,Dabur=டாபர்:₹10/60 g/100 g
+BATH	Toothbrush	Colgate=கோல்கேட்:₹10/₹20/₹30,Oral-B=ஓரல் பி:₹10/₹20/₹40,Pepsodent=பெப்சோடென்ட்:₹10/₹20/₹30
+BATH	Face powder	Ponds=பாண்ட்ஸ்:₹10/50 g/100 g/200 g,Gokul Santol=கோகுல் சாண்டால்:₹10/50 g/100 g,Yardley=யார்ட்லி:100 g,Cinthol=சிந்தால்:50 g/100 g
+BATH	Fairness cream small packet	Glow & Lovely=க்ளோ & லவ்லி:₹10/₹20,Ponds=பாண்ட்ஸ்:₹10/₹20
+BATH	Hand wash	Dettol=டெட்டால்:₹10/200 ml/675 ml,Lifebuoy=லைஃபாய்:₹10/190 ml/750 ml,Santoor=சந்தூர்:200 ml/750 ml,Himalaya=ஹிமாலயா:250 ml
+BATH	Razor	Gillette=ஜில்லெட்:₹20/₹25/₹50
+BATH	Shaving cream	Gillette=ஜில்லெட்:30 g/60 g,Old Spice=ஓல்டு ஸ்பைஸ்:30 g/70 g,Godrej=கோத்ரெஜ்:20 g/60 g
+WASH	Washing soap	Rin=ரின்:₹5/₹10/140 g/250 g#Rin bar,Surf Excel=சர்ஃப் எக்ஸல்:₹10/150 g/250 g#Surf Excel bar,Tide=டைட்:₹5/₹10/75 g/150 g,Power=பவர்:₹10/200 g/250 g#Power soap,Arasan=அரசன்:₹10/200 g/250 g#Arasan soap,Ponvandu=பொன்வண்டு:₹10/150 g/200 g,Wheel=வீல்:₹5/₹10/190 g,Ghadi=கடி:₹10/145 g
+WASH	Washing powder	Surf Excel=சர்ஃப் எக்ஸல்:₹10/500 g/1 kg/2 kg#Surf Excel,Ariel=ஏரியல்:₹10/500 g/1 kg/2 kg#Ariel,Tide=டைட்:₹10/500 g/1 kg/2 kg#Tide,Rin=ரின்:₹10/500 g/1 kg/2 kg#Rin powder,Wheel=வீல்:₹10/500 g/1 kg#Wheel powder,Power=பவர்:₹10/500 g/1 kg,Ponvandu=பொன்வண்டு:₹10/500 g/1 kg,Ghadi=கடி:₹10/500 g/1 kg
+WASH	Liquid detergent	Surf Excel=சர்ஃப் எக்ஸல்:500 ml/1 litre/2 litre,Ariel=ஏரியல்:500 ml/1 litre/2 litre,Genteel=ஜென்டீல்:500 ml/1 litre
+WASH	Fabric blue	Ujala=உஜாலா:₹10/75 ml/125 ml/250 ml#Ujala
+WASH	Fabric conditioner sachet	Comfort=கம்ஃபர்ட்:₹2/₹4/₹5
+CLEAN	Dishwash bar	Vim=விம்:₹5/₹10/200 g/300 g/500 g#Vim bar,Exo=எக்ஸோ:₹5/₹10/200 g/300 g/500 g#Exo bar,Pril=ப்ரில்:₹10/200 g,Power=பவர்:₹10/200 g/500 g,Sabena=சபீனா:₹10/200 g/400 g
+CLEAN	Dishwash liquid	Vim=விம்:₹5/₹20/250 ml/500 ml/750 ml,Pril=ப்ரில்:₹20/225 ml/425 ml/750 ml,Exo=எக்ஸோ:₹10/250 ml/500 ml
+CLEAN	Dishwash powder	Sabena=சபீனா:500 g/1 kg,Vim=விம்:500 g/1 kg
+CLEAN	Floor cleaner	Lizol=லைசால்:₹10/200 ml/500 ml/975 ml#Lizol,Domex=டோமெக்ஸ்:500 ml/1 litre
+CLEAN	Toilet cleaner	Harpic=ஹார்பிக்:₹10/200 ml/500 ml/1 litre#Harpic,Domex=டோமெக்ஸ்:500 ml/1 litre
+CLEAN	Glass cleaner	Colin=காலின்:250 ml/500 ml
+CLEAN	Room freshener	Odonil=ஓடோனில்:₹10/50 g/75 g,Godrej Aer=கோத்ரெஜ் ஏர்:10 g/60 g
+CLEAN	Mosquito coil	Good Knight=குட் நைட்:₹10/₹35,Mortein=மார்ட்டின்:₹10/₹35,Maxo=மேக்ஸோ:₹10/₹35
+CLEAN	Mosquito liquid refill	Good Knight=குட் நைட்:45 ml#Good Knight refill,All Out=ஆல் அவுட்:45 ml,Mortein=மார்ட்டின்:45 ml,Maxo=மேக்ஸோ:45 ml
+CLEAN	Cockroach spray	Hit=ஹிட்:200 ml/400 ml,Mortein=மார்ட்டின்:225 ml/425 ml
+POOJA	Incense sticks	Cycle=சைக்கிள்:₹5/₹10/₹20/₹50#Cycle incense sticks,Mangaldeep=மங்கள்தீப்:₹5/₹10/₹20/₹50
+STATIONERY	Ball pen blue,Ball pen black	Cello=செல்லோ:₹5/₹10,Reynolds=ரெனால்ட்ஸ்:₹5/₹10,Hauser=ஹவுசர்:₹5/₹10,Flair=ஃபிளேர்:₹5/₹10
+STATIONERY	Pencil	Nataraj=நடராஜ்:₹5/₹10,Apsara=அப்சரா:₹5/₹10,Camlin=கேம்லின்:₹5/₹10
+STATIONERY	Eraser,Sharpener	Nataraj=நடராஜ்:₹2/₹5,Apsara=அப்சரா:₹2/₹5
+STATIONERY	Geometry box	Camlin=கேம்லின்:₹100/₹150,Nataraj=நடராஜ்:₹100/₹150
+STATIONERY	Ruled notebook,Unruled notebook,Long size notebook	Classmate=கிளாஸ்மேட்:₹30/₹45/₹60
+BABY	Baby soap,Baby powder	Johnson's=ஜான்சன்ஸ்:50 g/100 g/200 g,Himalaya=ஹிமாலயா:75 g/100 g/200 g
+BABY	Baby oil,Baby shampoo	Johnson's=ஜான்சன்ஸ்:50 ml/100 ml/200 ml,Himalaya=ஹிமாலயா:100 ml/200 ml
+BABY	Baby diaper small,Baby diaper medium,Baby diaper large	Pampers=பேம்பர்ஸ்:₹10/₹99,MamyPoko=மாமி போக்கோ:₹10/₹99,Huggies=ஹக்கீஸ்:₹10/₹99
+BABY	Sanitary pads	Whisper=விஸ்பர்:₹10/₹35/₹50#Whisper,Stayfree=ஸ்டேஃப்ரீ:₹10/₹35/₹50#Stayfree,Sofy=சோஃபி:₹10/₹35/₹50
+HOME	AA battery,AAA battery	Eveready=எவரெடி:₹10/₹20,Duracell=டியூராசெல்:₹40/₹80,Nippo=நிப்போ:₹10/₹20
+HOME	D battery	Eveready=எவரெடி:₹20/₹25,Nippo=நிப்போ:₹20/₹25
+HOME	LED bulb	Philips=பிலிப்ஸ்:9 W/12 W,Havells=ஹேவல்ஸ்:9 W/12 W,Bajaj=பஜாஜ்:9 W/12 W,Crompton=கிராம்ப்டன்:9 W/12 W
