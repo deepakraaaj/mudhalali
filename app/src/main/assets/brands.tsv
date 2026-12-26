@@ -1,0 +1,21 @@
+# group	items, by their english names in starter.tsv	brands, english=tamil:sizes; a size like ₹10 is a packet asked for by its price
+MASALA	Sambar powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,MTR=எம்.டி.ஆர்:100 g/200 g/500 g,Everest=எவரெஸ்ட்:200 g,Annapoorna=அன்னபூர்ணா:50 g/100 g/200 g
+MASALA	Chilli powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:500 g
+MASALA	Turmeric powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:200 g
+MASALA	Coriander powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g
+MASALA	Chicken masala	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g,Eastern=ஈஸ்டர்ன்:50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:50 g/100 g/200 g
+MASALA	Garam masala	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g,Eastern=ஈஸ்டர்ன்:200 g
+MASALA	Rasam powder,Kulambu chilli powder,Mutton masala,Fish curry masala,Fish fry masala,Chicken 65 masala,Biryani masala,Curry masala	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g
+MASALA	Asafoetida powder	Aachi=ஆச்சி:₹10,Udhaiyam=உதயம்:50 g
+FLOUR	Wheat flour	Aashirvaad=ஆசீர்வாத்:500 g/1 kg/2 kg/5 kg/10 kg,Naga=நாகா:1 kg
+FLOUR	Maida	Naga=நாகா:500 g/1 kg
+FLOUR	Rava	Naga=நாகா:1 kg,Aashirvaad=ஆசீர்வாத்:1 kg
+FLOUR	Wheat rava	Naga=நாகா:500 g
+FLOUR	Idiyappam flour	Anil=அனில்:500 g,Naga=நாகா:500 g
+FLOUR	Ragi flour	Anil=அனில்:500 g
+OIL	Sunflower oil	Gold Winner=கோல்டு வின்னர்:500 ml/1 litre/5 litre,Sunland=சன்லேண்ட்:500 ml/1 litre,Fortune=ஃபார்ச்சூன்:500 ml/1 litre/2 litre/5 litre
+OIL	Sesame oil	Idhayam=இதயம்:200 ml/500 ml/1 litre/2 litre/5 litre
+OIL	Groundnut oil	Mr. Gold=மிஸ்டர் கோல்டு:1 litre
+NOODLE	Semiya	Anil=அனில்:180 g/450 g,Bambino=பாம்பினோ:200 g/400 g/850 g,Savorit=சேவரிட்:200 g/500 g/800 g
+PICKLE	Mango pickle	Aachi=ஆச்சி:200 g,Ruchi=ருசி:₹5/300 g,Priya=ப்ரியா:300 g/500 g
+PICKLE	Lime pickle,Garlic pickle,Citron pickle	Ruchi=ருசி:₹5

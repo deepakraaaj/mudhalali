@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_title">சொல்லுங்க</string>
+    <string name="voice_tap">தொட்டுட்டு பேசுங்க</string>
+    <string name="voice_again">மறுபடி பேசு</string>
+    <string name="voice_type">இங்கே எழுதலாம்</string>
+    <string-array name="voice_examples">
+        <item>ரவி ரெண்டு பால் கடன்</item>
+        <item>அரை கிலோ சர்க்கரை</item>
+        <item>ரவி 500 கொடுத்தார்</item>
+        <item>சர்க்கரை விலை என்ன?</item>
+    </string-array>
+    <string name="voice_ok">சரி</string>
+    <string name="voice_change">மாற்று</string>
+    <string name="voice_lost">புரியல</string>
+    <string name="voice_lost_try">இப்படி சொல்லுங்க</string>
+    <string name="voice_one">ஒரு நேரத்தில் ஒரு பொருள் சொல்லுங்க</string>
+    <string name="voice_who">யாரு?</string>
+    <string name="voice_which">எந்த %s?</string>
+    <string name="voice_which_item">எந்த பொருள்?</string>
+    <string name="voice_no_item">%s கடை லிஸ்ட்ல இல்லை</string>
+    <string name="voice_no_person">%s கணக்குல இல்லை</string>
+    <string name="voice_add_person">%s - புதுசா சேர்</string>
+    <string name="voice_new">புது பெயர்</string>
+    <string name="voice_other_person">வேற ஆள்</string>
+    <string name="voice_other_item">வேற பொருள்</string>
+    <string name="voice_how_much">எவ்வளவு?</string>
+    <string name="voice_money">எத்தனை ரூபாய்?</string>
+    <string name="voice_direction">வாங்கினாரா, கொடுத்தாரா?</string>
+    <string name="voice_direction_supplier">தரணுமா, கொடுத்தாச்சா?</string>
+    <string name="voice_advance_of">முன்பணம் %s</string>
+    <string name="voice_took">கடன் வாங்கினார்</string>
+    <string name="voice_gave">பணம் கொடுத்தார்</string>
+    <string name="voice_we_owe">நாம தரணும்</string>
+    <string name="voice_we_paid">நாம கொடுத்தோம்</string>
+    <string name="voice_balance">கடன் %s</string>
+    <string name="voice_balance_after">கடன் %1$s → %2$s</string>
+    <string name="voice_supplier_balance">தர வேண்டியது %s</string>
+    <string name="voice_supplier_balance_after">தர வேண்டியது %1$s → %2$s</string>
+    <string name="voice_supplier">சப்ளையர்</string>
+    <string name="voice_over_limit">%s வரம்பை தாண்டுது</string>
+    <string name="voice_cost">வாங்கின விலை</string>
+    <string name="voice_cost_add">வாங்கின விலை சேர்</string>
+    <string name="voice_expense">செலவு</string>
+    <string name="voice_asked">கேட்ட பொருள்</string>
+    <string name="voice_do_credit">%s கடன் எழுது</string>
+    <string name="voice_do_sold">%s விற்றது</string>
+    <string name="voice_do_got">%s வரவு எழுது</string>
+    <string name="voice_do_bill">%s தரணும்னு எழுது</string>
+    <string name="voice_do_paid">%s கொடுத்தாச்சு</string>
+    <string name="voice_do_stock">%s சேர்</string>
+    <string name="voice_do_expense">%s செலவு எழுது</string>
+    <string name="voice_do_asked">குறிச்சு வை</string>
+    <string name="voice_saved">எழுதியாச்சு: %s</string>
+    <string name="voice_failed">சேமிக்க முடியல. மறுபடி முயலுங்க</string>
+    <string name="voice_in_stock">இருக்கு</string>
+    <string name="voice_finished">தீர்ந்துடுச்சு</string>
+    <string name="voice_unknown_stock">இன்னும் எண்ணல</string>
+    <string name="voice_left">இருப்பு %s</string>
+    <string name="voice_no_debt">கடன் இல்லை</string>
+    <string name="voice_we_no_debt">தர வேண்டியது இல்லை</string>
+    <string name="voice_advance">முன்பணம்</string>
+    <string name="voice_must_give">தர வேண்டிய கடன்</string>
+    <string name="voice_must_pay">நாம தர வேண்டியது</string>
+    <string name="voice_open_book">கணக்கை பார்</string>
+    <string name="voice_open_item">பொருளை பார்</string>
+    <string name="voice_add_item">இந்த பொருளை சேர்</string>
+    <string name="voice_note_ask">கேட்டதா குறிச்சு வை</string>
+    <string name="voice_today_sales">இன்னைக்கு வியாபாரம்</string>
+    <string name="voice_at_least">குறைந்தது</string>
+    <string name="voice_at_least_why">எழுதினது மட்டும். முழு கணக்குக்கு இன்றைய கணக்கை முடிக்கணும்.</string>
+    <string name="voice_stocked">சேர்த்தாச்சு</string>
+    <string name="voice_expiry_ask">பாக்கெட்டில் தேதி இருக்கா?</string>
+    <string name="voice_expiry">தேதியை படி</string>
+    <string name="voice_expiry_skip">தேதி இல்லை</string>
+    <string name="voice_per_kg">1 கிலோ</string>
+    <string name="voice_per_litre">1 லிட்டர்</string>
+    <string name="voice_say_price">%1$s, %2$s ரூபாய்</string>
+    <string name="voice_say_price_kg">%1$s ஒரு கிலோ, %2$s ரூபாய்</string>
+    <string name="voice_say_price_litre">%1$s ஒரு லிட்டர், %2$s ரூபாய்</string>
+    <string name="voice_say_no_price">%s, இன்னும் விலை போடல</string>
+    <string name="voice_say_stock">இருக்கு. %1$s, %2$s</string>
+    <string name="voice_say_finished">%s தீர்ந்துடுச்சு</string>
+    <string name="voice_say_unknown">%s எவ்வளவு இருக்குன்னு இன்னும் எண்ணல</string>
+    <string name="voice_say_owes">%1$s, %2$s ரூபாய் தரணும்</string>
+    <string name="voice_say_we_owe">%1$s, நாம %2$s ரூபாய் தரணும்</string>
+    <string name="voice_say_no_debt">%s, பாக்கி எதுவும் இல்லை</string>
+    <string name="voice_say_advance">%1$s, %2$s ரூபாய் முன்பணம் இருக்கு</string>
+    <string name="voice_say_today">இன்னைக்கு வியாபாரம் %s ரூபாய்</string>
+    <string name="voice_say_today_least">இன்னைக்கு குறைந்தது %s ரூபாய் வியாபாரம்</string>
+</resources>

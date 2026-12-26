@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared words only. Each feature keeps its own strings_<feature>.xml beside this file. -->
+<resources>
+    <string name="app_name">Mudhalali</string>
+    <string name="tab_shelf">Shelf</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_credit">Credit</string>
+    <string name="tab_money">Money</string>
+    <string name="scan">Scan</string>
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="undo">Undo</string>
+    <string name="done">Done</string>
+    <string name="delete">Delete</string>
+    <string name="search">Search</string>
+    <string name="cash">Cash</string>
+    <string name="upi">UPI</string>
+    <string name="credit">Credit</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="expired">Expired</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_litre">litre</string>
+    <string name="unit_piece">piece</string>
+    <string name="pack_packet">packet</string>
+    <string name="pack_saram">saram</string>
+    <string name="pack_bundle">bundle</string>
+    <string name="pack_dozen">dozen</string>
+    <string name="pack_tray">tray</string>
+    <string name="pack_box">box</string>
+    <string name="pack_sack">sack</string>
+    <string name="pack_tin">tin</string>
+    <plurals name="days"><item quantity="one">%d day</item><item quantity="other">%d days</item></plurals>
+    <plurals name="months"><item quantity="one">%d month</item><item quantity="other">%d months</item></plurals>
+    <string name="no_voice">Your phone has no voice typing</string>
+    <string name="pin_enter">Enter PIN</string>
+    <string name="pin_wrong">Wrong PIN, try again</string>
+    <string name="pin_wait">Wrong PIN too many times. Wait %s</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_point">Show the barcode</string>
+    <string name="scan_one">One item</string>
+    <string name="scan_many">Many items</string>
+    <string name="scan_type">Number</string>
+    <string name="scan_type_title">Number under the barcode</string>
+    <string name="scan_type_wrong">One digit is wrong. Check the number</string>
+    <string name="scan_by_name">Name</string>
+    <string name="scan_near">Closer</string>
+    <string name="scan_light_on">Light on</string>
+    <string name="scan_light_off">Light off</string>
+    <string name="scan_unknown">Not in your shop list yet</string>
+    <string name="scan_add">Add this item</string>
+    <string name="scan_again">Scan again</string>
+    <string name="scan_see_list">List (%d)</string>
+    <string name="scan_new_item">Add new item</string>
+    <string name="scan_more">Scan more</string>
+    <string name="scan_why">The camera is needed to read barcodes</string>
+    <string name="scan_allow">Allow camera</string>
+    <string name="scan_blocked">The camera is turned off for this app</string>
+    <string name="scan_settings">Phone settings</string>
+    <string name="scan_broken">The camera is not working</string>
+    <string name="scan_pack_date">Expiry on this pack: %s</string>
+    <string name="scan_failed">Could not search. Try again</string>
+    <string name="scan_date_title">Expiry date</string>
+    <string name="scan_date_point">Show the expiry date</string>
+    <string name="scan_date_why">The camera is needed to read the date</string>
+    <string name="scan_date_pick">Pick the date</string>
+    <string name="scan_date_choose">Choose year and month</string>
+    <string name="scan_date_change">Change</string>
+    <string name="scan_date_again">Read again</string>
+    <string name="scan_date_month_end">Month end</string>
+    <string name="scan_date_saved">Expiry date saved</string>
+    <string name="scan_date_failed">Could not save. Try again</string>
+    <plurals name="scan_items"><item quantity="one">%d item</item><item quantity="other">%d items</item></plurals>
+    <string name="scan_have">%s in shop</string>
+    <string name="scan_none_left">Finished</string>
+</resources>

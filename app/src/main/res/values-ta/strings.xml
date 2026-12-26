@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">முதலாளி</string>
+    <string name="tab_shelf">அலமாரி</string>
+    <string name="tab_today">இன்று</string>
+    <string name="tab_credit">கடன்</string>
+    <string name="tab_money">பணம்</string>
+    <string name="scan">ஸ்கேன்</string>
+    <string name="back">பின்செல்</string>
+    <string name="save">சேமி</string>
+    <string name="cancel">வேண்டாம்</string>
+    <string name="undo">ரத்து செய்</string>
+    <string name="done">முடிந்தது</string>
+    <string name="delete">நீக்கு</string>
+    <string name="search">தேடு</string>
+    <string name="cash">ரொக்கம்</string>
+    <string name="upi">UPI</string>
+    <string name="credit">கடன்</string>
+    <string name="today">இன்று</string>
+    <string name="tomorrow">நாளை</string>
+    <string name="expired">காலாவதி</string>
+    <string name="unit_kg">கிலோ</string>
+    <string name="unit_litre">லிட்டர்</string>
+    <string name="unit_piece">ஒன்று</string>
+    <string name="pack_packet">பாக்கெட்</string>
+    <string name="pack_saram">சரம்</string>
+    <string name="pack_bundle">கட்டு</string>
+    <string name="pack_dozen">டஜன்</string>
+    <string name="pack_tray">அட்டை</string>
+    <string name="pack_box">பெட்டி</string>
+    <string name="pack_sack">மூட்டை</string>
+    <string name="pack_tin">டின்</string>
+    <plurals name="days"><item quantity="one">%d நாள்</item><item quantity="other">%d நாட்கள்</item></plurals>
+    <plurals name="months"><item quantity="one">%d மாதம்</item><item quantity="other">%d மாதங்கள்</item></plurals>
+    <string name="no_voice">இந்த போனில் குரல் தட்டச்சு இல்லை</string>
+    <string name="pin_enter">PIN எண்ணை உள்ளிடவும்</string>
+    <string name="pin_wrong">தவறான PIN, மீண்டும் முயலவும்</string>
+    <string name="pin_wait">PIN பல முறை தவறு. %s நிமிடம் பொறுங்கள்</string>
+</resources>

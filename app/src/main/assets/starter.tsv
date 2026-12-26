@@ -1,0 +1,829 @@
+# category	english	tamil	brand	size	unit	shape	colour	bigger packs	expiry	low	photo
+RICE	Ponni boiled rice	பொன்னி புழுங்கல் அரிசி			K	SACK	8A6D3B	SACK:25	0	10	ponni_boiled
+RICE	Ponni raw rice	பொன்னி பச்சரிசி			K	SACK	A08652	SACK:25	0	10	raw_rice
+RICE	Sona masoori boiled rice	சோனா மசூரி புழுங்கல் அரிசி			K	SACK	77613A	SACK:25	0	10	ponni_boiled
+RICE	Sona masoori raw rice	சோனா மசூரி பச்சரிசி			K	SACK	9A7B45	SACK:25	0	10	raw_rice
+RICE	Karnataka ponni rice	கர்நாடகா பொன்னி அரிசி			K	SACK	6F5B3A	SACK:25	0	10	ponni_boiled
+RICE	Idli rice	இட்லி அரிசி			K	SACK	8A6D3B	SACK:25	0	10	
+RICE	IR 20 rice	ஐ.ஆர். 20 அரிசி			K	SACK	A08652	SACK:25	0	10	ponni_boiled
+RICE	IR 50 rice	ஐ.ஆர். 50 அரிசி			K	SACK	77613A	SACK:25	0	10	ponni_boiled
+RICE	BPT rice	பி.பி.டி. அரிசி			K	SACK	9A7B45	SACK:25	0	10	raw_rice
+RICE	Raw rice for flour	மாவு பச்சரிசி			K	SACK	6F5B3A	SACK:25	0	10	raw_rice
+RICE	Seeraga samba rice	சீரக சம்பா அரிசி			K	SACK	8A6D3B	SACK:25	0	5	
+RICE	Basmati rice	பாஸ்மதி அரிசி			K	SACK	A08652	SACK:25	0	5	basmati
+RICE	Kerala matta rice	கேரளா மட்டை அரிசி			K	SACK	8C4A38	SACK:25	0	5	
+RICE	Red rice	சிவப்பு அரிசி			K	SACK	8A3B2E	SACK:25	0	5	
+RICE	Mappillai samba rice	மாப்பிள்ளை சம்பா அரிசி			K	SACK	7E3A30	SACK:25	0	3	
+RICE	Karuppu kavuni rice	கருப்பு கவுனி அரிசி			K	SACK	33293A	SACK:25	0	3	
+RICE	Kichili samba rice	கிச்சிலி சம்பா அரிசி			K	SACK	A08652	SACK:25	0	3	
+RICE	Thooyamalli rice	தூயமல்லி அரிசி			K	SACK	77613A	SACK:25	0	3	
+RICE	Poongar rice	பூங்கார் அரிசி			K	SACK	8A4B3A	SACK:25	0	3	
+RICE	Kattuyanam rice	காட்டுயானம் அரிசி			K	SACK	7A4034	SACK:25	0	3	
+RICE	Broken rice	நொய் அரிசி			K	SACK	8A6D3B	SACK:25	0	5	
+RICE	Ponni boiled rice	பொன்னி புழுங்கல் அரிசி		5 kg	P	BAG	A08652		0	3	ponni_boiled
+RICE	Basmati rice	பாஸ்மதி அரிசி		1 kg	P	BAG	2E5A46		0	3	basmati
+RICE	India Gate Super basmati	இந்தியா கேட் சூப்பர் பாஸ்மதி	India Gate	1 kg	P	BAG	2E5A46		0	3	india_gate_super
+RICE	India Gate Classic basmati	இந்தியா கேட் கிளாசிக் பாஸ்மதி	India Gate	1 kg	P	BAG	2E5A46		0	3	india_gate_classic
+RICE	Seeraga samba rice	சீரக சம்பா அரிசி		1 kg	P	BAG	7A5A2A		0	3	
+RICE	Flattened rice	அவல்			K	SACK	6F5B3A		1	2	
+RICE	Red flattened rice	சிவப்பு அவல்			K	SACK	8A4B3A		1	2	
+DAL	Toor dal	துவரம் பருப்பு			K	SACK	C98A1B	SACK:50	1	5	toor_dal
+DAL	Whole urad dal	முழு உளுந்து			K	SACK	B9AF98	SACK:50	1	5	urad_whole
+DAL	Split urad dal	உடைத்த உளுந்து			K	SACK	B0A68E	SACK:50	1	5	urad_split
+DAL	Black urad	கருப்பு உளுந்து			K	SACK	3B3A3D	SACK:50	1	5	urad_black
+DAL	Moong dal	பாசிப் பருப்பு			K	SACK	C9A227	SACK:50	1	5	moong_dal
+DAL	Green gram	பச்சைப் பயறு			K	SACK	5F7A35	SACK:50	1	5	green_gram
+DAL	Chana dal	கடலைப் பருப்பு			K	SACK	C08A2A	SACK:50	1	5	chana_dal
+DAL	Roasted gram	பொட்டுக்கடலை			K	SACK	C2A05A		1	5	roasted_gram
+DAL	Black chickpeas	கருப்பு கொண்டைக்கடலை			K	SACK	6B4A2E	SACK:50	1	5	chickpea_black
+DAL	White chickpeas	வெள்ளைக் கொண்டைக்கடலை			K	SACK	B79B6B	SACK:50	1	5	chickpea_white
+DAL	Horse gram	கொள்ளு			K	SACK	7A4F34		1	5	horse_gram
+DAL	White cowpea	வெள்ளைக் காராமணி			K	SACK	B6A27C		1	5	
+DAL	Red cowpea	தட்டைப் பயறு			K	SACK	8C4B33		1	5	
+DAL	Dried green peas	காய்ந்த பச்சைப் பட்டாணி			K	SACK	6E8A45	SACK:50	1	5	
+DAL	White peas	வெள்ளைப் பட்டாணி			K	SACK	B8A878	SACK:50	1	5	
+DAL	Masoor dal	மைசூர் பருப்பு			K	SACK	C4683C		1	5	masoor_dal
+DAL	Rajma	ராஜ்மா			K	SACK	7A2E2A		1	2	rajma
+DAL	Dried field beans	மொச்சை			K	SACK	A58A62		1	2	
+DAL	Soya beans	சோயா பீன்ஸ்			K	SACK	B79C63		1	2	
+DAL	Soya chunks	மீல் மேக்கர்			K	SACK	B08D55		1	2	
+DAL	Raw groundnut	பச்சை வேர்க்கடலை			K	SACK	A8683F	SACK:50	1	5	
+DAL	White sesame	வெள்ளை எள்			K	SACK	B7A98A		1	1	
+DAL	Black sesame	கருப்பு எள்			K	SACK	36343A		1	1	
+DAL	Flax seeds	ஆளி விதை			K	SACK	6D4527		1	1	
+DAL	Toor dal	துவரம் பருப்பு		500 g	P	BAG	C98A1B		1	5	toor_dal
+DAL	Tata Sampann toor dal	டாடா சம்பன் துவரம் பருப்பு	Tata Sampann	500 g	P	BAG	C98A1B		1	5	tata_toor
+DAL	Toor dal	துவரம் பருப்பு		1 kg	P	BAG	C98A1B		1	5	toor_dal
+DAL	Udhaiyam toor dal	உதயம் துவரம் பருப்பு	Udhaiyam	1 kg	P	BAG	C98A1B		1	5	udhaiyam_toor
+DAL	Aashirvaad organic toor dal	ஆசீர்வாத் ஆர்கானிக் துவரம் பருப்பு	Aashirvaad	1 kg	P	BAG	C98A1B		1	5	aashirvaad_toor
+DAL	Whole urad dal	முழு உளுந்து		500 g	P	BAG	4B5D78		1	5	urad_whole
+DAL	Udhaiyam split urad dal	உதயம் உடைத்த உளுந்து	Udhaiyam	1 kg	P	BAG	4B5D78		1	5	udhaiyam_urad
+DAL	Moong dal	பாசிப் பருப்பு		500 g	P	BAG	C9A227		1	5	moong_dal
+DAL	Tata Sampann moong dal	டாடா சம்பன் பாசிப் பருப்பு	Tata Sampann	1 kg	P	BAG	C9A227		1	5	tata_moong
+DAL	Tata Sampann green gram	டாடா சம்பன் பச்சைப் பயறு	Tata Sampann	500 g	P	BAG	C9A227		1	5	tata_green_moong
+DAL	Chana dal	கடலைப் பருப்பு		500 g	P	BAG	C08A2A		1	5	chana_dal
+DAL	Tata Sampann chana dal	டாடா சம்பன் கடலைப் பருப்பு	Tata Sampann	500 g	P	BAG	C08A2A		1	5	tata_chana
+DAL	Roasted gram	பொட்டுக்கடலை		200 g	P	BAG	B7873B		1	5	roasted_gram
+DAL	Soya chunks	மீல் மேக்கர்		200 g	P	BAG	8A5A2B		1	5	
+MILLET	Ragi	கேழ்வரகு			K	SACK	7A3F32		1	3	
+MILLET	Pearl millet	கம்பு			K	SACK	7D7F62		1	3	
+MILLET	White sorghum	வெள்ளைச் சோளம்			K	SACK	B7A680		1	3	
+MILLET	Red sorghum	சிவப்புச் சோளம்			K	SACK	8E4A34		1	3	
+MILLET	Dried maize	மக்காச்சோளம்			K	SACK	C4902A		1	3	
+MILLET	Foxtail millet	தினை			K	SACK	C19A3B		1	3	
+MILLET	Little millet	சாமை			K	SACK	A39067		1	3	
+MILLET	Kodo millet	வரகு			K	SACK	8D6F4B		1	3	
+MILLET	Barnyard millet	குதிரைவாலி			K	SACK	A99B78		1	3	
+MILLET	Proso millet	பனிவரகு			K	SACK	B59A58		1	3	
+MILLET	Barley	பார்லி அரிசி			K	SACK	B29E77		1	1	
+MILLET	Popcorn maize	பாப்கார்ன் சோளம்			K	SACK	C98F22		1	1	
+MILLET	Oats	ஓட்ஸ்		500 g	P	BAG	3E6B8F		1	3	
+MILLET	Oats	ஓட்ஸ்		1 kg	P	BAG	3E6B8F		1	3	
+MILLET	Foxtail millet	தினை		500 g	P	BAG	B58A2E		1	3	
+MILLET	Little millet	சாமை		500 g	P	BAG	7B8A4A		1	3	
+MILLET	Kodo millet	வரகு		500 g	P	BAG	8A6440		1	3	
+MILLET	Barnyard millet	குதிரைவாலி		500 g	P	BAG	5F7B5A		1	3	
+FLOUR	Wheat flour	கோதுமை மாவு		500 g	P	BAG	A0672A		1	4	
+FLOUR	Wheat flour	கோதுமை மாவு		1 kg	P	BAG	A0672A		1	4	
+FLOUR	Aashirvaad atta	ஆசீர்வாத் கோதுமை மாவு	Aashirvaad	1 kg	P	BAG	A0672A		1	4	aashirvaad_atta
+FLOUR	Wheat flour	கோதுமை மாவு		5 kg	P	BAG	A0672A		1	2	
+FLOUR	Aashirvaad atta	ஆசீர்வாத் கோதுமை மாவு	Aashirvaad	5 kg	P	BAG	A0672A		1	2	aashirvaad_atta
+FLOUR	Wheat	கோதுமை			K	SACK	A9824A	SACK:50	1	5	
+FLOUR	Maida	மைதா மாவு			K	SACK	B9B0A0	SACK:50	1	5	
+FLOUR	Maida	மைதா மாவு		500 g	P	BAG	5B6F8C		1	4	
+FLOUR	Rava	ரவை			K	SACK	BFAE86	SACK:50	1	5	
+FLOUR	Rava	ரவை		500 g	P	BAG	B0812C		1	4	
+FLOUR	Roasted rava	வறுத்த ரவை		500 g	P	BAG	A3672A		1	4	
+FLOUR	Wheat rava	கோதுமை ரவை		500 g	P	BAG	8C5A2E		1	4	
+FLOUR	Gram flour	கடலை மாவு		500 g	P	BAG	C08F25		1	4	
+FLOUR	Gram flour	கடலை மாவு			K	SACK	C2A04E		1	3	
+FLOUR	Rice flour	அரிசி மாவு		500 g	P	BAG	55738A		1	4	
+FLOUR	Idiyappam flour	இடியாப்ப மாவு		500 g	P	BAG	4F7A63		1	4	
+FLOUR	Puttu flour	புட்டு மாவு		500 g	P	BAG	8A5A6A		1	4	
+FLOUR	Ragi flour	கேழ்வரகு மாவு		500 g	P	BAG	7A3F32		1	4	
+FLOUR	Pearl millet flour	கம்பு மாவு		500 g	P	BAG	6A6D4E		1	4	
+FLOUR	Corn flour	சோள மாவு		100 g	P	BOX	B8912E		1	4	
+FLOUR	Urad flour	உளுந்து மாவு		200 g	P	BAG	5C6070		1	4	
+FLOUR	Bajji bonda flour	பஜ்ஜி போண்டா மாவு		200 g	P	BAG	B5622B		1	4	
+FLOUR	Murukku flour	முறுக்கு மாவு		500 g	P	BAG	9A6B2C		1	4	
+FLOUR	Health mix	சத்து மாவு		500 g	P	BAG	4E7A4A		1	4	
+FLOUR	Sago	ஜவ்வரிசி			K	SACK	BDBBB2		1	2	
+FLOUR	Sago	ஜவ்வரிசி		200 g	P	BAG	5D7F92		1	4	
+SUGAR	Sugar	சர்க்கரை			K	SACK	B8BABA	SACK:50	0	10	sugar
+SUGAR	Sugar	சர்க்கரை		1 kg	P	BAG	3F6A94		0	5	sugar
+SUGAR	Country sugar	நாட்டுச் சர்க்கரை			K	SACK	9A6428		0	3	
+SUGAR	Country sugar	நாட்டுச் சர்க்கரை		500 g	P	BAG	9A6428		0	5	
+SUGAR	Jaggery blocks	அச்சு வெல்லம்			K	SACK	A8702A		0	3	jaggery
+SUGAR	Round jaggery	உருண்டை வெல்லம்			K	SACK	8F5722		0	3	
+SUGAR	Jaggery powder	வெல்லத் தூள்		500 g	P	BAG	A06A2C		0	5	
+SUGAR	Palm jaggery	கருப்பட்டி			K	SACK	4A2D20		0	2	
+SUGAR	Palm sugar candy	பனங்கற்கண்டு			K	SACK	A67B45		0	1	
+SUGAR	Sugar candy	கற்கண்டு			K	SACK	B5B9BC		0	1	
+SUGAR	Diamond sugar candy	டைமண்ட் கற்கண்டு		200 g	P	BAG	5F86A0		0	5	
+SUGAR	Crystal salt	கல் உப்பு		1 kg	P	BAG	4B6A86	SACK:25	0	10	
+SUGAR	Powder salt	தூள் உப்பு		1 kg	P	BAG	2F6E8C	SACK:25	0	10	
+SUGAR	Tata Salt	டாடா உப்பு	Tata	1 kg	P	BAG	2F6E8C	SACK:25	0	10	tata_salt
+SUGAR	Tata Salt Lite	டாடா சால்ட் லைட்	Tata	1 kg	P	BAG	2F6E8C	SACK:25	0	10	tata_salt_lite
+SUGAR	Himalayan rock salt	இந்துப்பு		1 kg	P	BAG	A8606A		0	3	
+SUGAR	Tata rock salt	டாடா இந்துப்பு	Tata	1 kg	P	BAG	A8606A		0	3	tata_rock_salt
+SUGAR	Honey	தேன்		100 g	P	BOTTLE	B87414		1	3	
+SUGAR	Honey	தேன்		250 g	P	JAR	B87414		1	3	
+SUGAR	Honey	தேன்		500 g	P	JAR	B87414		1	2	
+MASALA	Chilli powder	மிளகாய்த் தூள்		100 g	P	BAG	B0301F		1	5	
+MASALA	Chilli powder	மிளகாய்த் தூள்		500 g	P	BAG	B0301F		1	3	
+MASALA	Coriander powder	மல்லித் தூள்		100 g	P	BAG	7A6A2A		1	5	
+MASALA	Coriander powder	மல்லித் தூள்		500 g	P	BAG	7A6A2A		1	3	
+MASALA	Turmeric powder	மஞ்சள் தூள்		50 g	P	BAG	C4920F		1	5	
+MASALA	Turmeric powder	மஞ்சள் தூள்		100 g	P	BAG	C4920F		1	5	
+MASALA	Sambar powder	சாம்பார் பொடி		100 g	P	BAG	A8541C		1	5	
+MASALA	Aachi sambar powder	ஆச்சி சாம்பார் பொடி	Aachi	100 g	P	BAG	A8541C		1	5	aachi_sambar
+MASALA	Rasam powder	ரசப் பொடி		100 g	P	BAG	8E3B22		1	5	
+MASALA	Kulambu chilli powder	குழம்பு மிளகாய்த் தூள்		100 g	P	BAG	93351F		1	5	
+MASALA	Chicken masala	சிக்கன் மசாலா		50 g	P	BAG	A5341F		1	5	
+MASALA	Mutton masala	மட்டன் மசாலா		50 g	P	BAG	7A2A22		1	5	
+MASALA	Fish curry masala	மீன் குழம்பு மசாலா		50 g	P	BAG	2F6277		1	5	
+MASALA	Fish fry masala	மீன் வறுவல் மசாலா		50 g	P	BAG	A04A2A		1	5	
+MASALA	Chicken 65 masala	சிக்கன் 65 மசாலா		50 g	P	BAG	B23B1E		1	5	
+MASALA	Garam masala	கரம் மசாலா		50 g	P	BAG	5C3A26		1	5	
+MASALA	Biryani masala	பிரியாணி மசாலா		50 g	P	BAG	8A5A1C		1	5	
+MASALA	Curry masala	கறி மசாலா		50 g	P	BAG	7D4A23		1	5	
+MASALA	Channa masala	சென்னா மசாலா		50 g	P	BAG	86602A		1	5	
+MASALA	Egg curry masala	முட்டை குழம்பு மசாலா		50 g	P	BAG	9C6A22		1	5	
+MASALA	Pepper powder	மிளகுத் தூள்		50 g	P	BAG	3D3F42		1	5	
+MASALA	Cumin powder	சீரகத் தூள்		50 g	P	BAG	7A5B34		1	5	
+MASALA	Dry ginger powder	சுக்குத் தூள்		50 g	P	BAG	94713F		1	5	
+MASALA	Chilli powder small packet	மிளகாய்த் தூள் சின்ன பாக்கெட்			P	SARAM	B0301F	SARAM:10	1	10	
+MASALA	Turmeric powder small packet	மஞ்சள் தூள் சின்ன பாக்கெட்			P	SARAM	C4920F	SARAM:10	1	10	
+MASALA	Sambar powder small packet	சாம்பார் பொடி சின்ன பாக்கெட்			P	SARAM	A8541C	SARAM:10	1	10	
+MASALA	Chicken masala small packet	சிக்கன் மசாலா சின்ன பாக்கெட்			P	SARAM	A5341F	SARAM:10	1	10	
+MASALA	Garam masala small packet	கரம் மசாலா சின்ன பாக்கெட்			P	SARAM	5C3A26	SARAM:10	1	10	
+MASALA	Idli podi	இட்லிப் பொடி		100 g	P	BAG	9A4B24		1	5	
+MASALA	Dal powder	பருப்புப் பொடி		100 g	P	BAG	B07B22		1	5	
+MASALA	Curry leaf powder	கறிவேப்பிலைப் பொடி		100 g	P	BAG	3F6238		1	5	
+MASALA	Asafoetida powder	பெருங்காயத் தூள்		50 g	P	JAR	B98A1E	BOX:12	1	5	
+MASALA	Asafoetida cake	கட்டிப் பெருங்காயம்		50 g	P	BOX	8A4E1E		1	5	
+MASALA	Tamarind rice mix	புளியோதரை மிக்ஸ்		100 g	P	BAG	6E3A22		1	5	
+MASALA	Lemon rice mix	எலுமிச்சை சாத பொடி		100 g	P	BAG	B39A1E		1	5	
+MASALA	Ginger garlic paste	இஞ்சி பூண்டு விழுது		200 g	P	JAR	A58A4B		1	5	
+MASALA	Ginger garlic paste small packet	இஞ்சி பூண்டு விழுது சின்ன பாக்கெட்			P	SARAM	8C7A3A	SARAM:12	1	12	
+MASALA	Kesari colour powder	கேசரி கலர் பொடி			P	BOX	C2641C		1	2	
+SPICE	Dried long chilli	நீட்டு மிளகாய்			K	SACK	9C2A20	SACK:25	1	3	dried_long_chilli
+SPICE	Dried round chilli	குண்டு மிளகாய்			K	SACK	8A2420	SACK:25	1	2	dried_round_chilli
+SPICE	Coriander seeds	தனியா			K	SACK	9A8A4E	SACK:40	1	3	
+SPICE	Cumin seeds	சீரகம்			K	SACK	7E6440		1	1	
+SPICE	Fennel seeds	சோம்பு			K	SACK	7F8A50		1	1	
+SPICE	Black pepper	மிளகு			K	SACK	2F2E30		1	1	
+SPICE	Mustard seeds	கடுகு			K	SACK	4A3226		1	1	
+SPICE	Fenugreek seeds	வெந்தயம்			K	SACK	B08A2C		1	1	
+SPICE	Turmeric fingers	விரலி மஞ்சள்			K	SACK	B97F17		1	0.5	
+SPICE	Cinnamon	பட்டை			K	SACK	8A5230		1	0.25	
+SPICE	Cloves	கிராம்பு			K	SACK	4A2A1E		1	0.1	
+SPICE	Cardamom	ஏலக்காய்			K	SACK	6F8A4A		1	0.1	
+SPICE	Star anise	அன்னாசிப் பூ			K	SACK	7A3E22		1	0.1	
+SPICE	Bay leaves	பிரியாணி இலை			K	SACK	6B7A46		1	0.1	
+SPICE	Kalpasi	கல்பாசி			K	SACK	4B5049		1	0.1	
+SPICE	Marathi mokku	மராட்டி மொக்கு			K	SACK	5A3B28		1	0.1	
+SPICE	Nutmeg	ஜாதிக்காய்			K	SACK	7B5636		1	0.1	
+SPICE	Mace	ஜாதிபத்திரி			K	SACK	B2521F		1	0.1	
+SPICE	Ajwain	ஓமம்			K	SACK	7D6B43		1	0.25	
+SPICE	Black cumin	கருஞ்சீரகம்			K	SACK	2C2B2E		1	0.25	
+SPICE	Poppy seeds	கசகசா			K	SACK	9FA0A2		1	0.25	
+SPICE	Dry ginger	சுக்கு			K	SACK	B09566		1	0.25	
+SPICE	Basil seeds	சப்ஜா விதை			K	SACK	35363A		1	0.25	
+SPICE	Tamarind	புளி			K	SACK	5A2E1E		1	3	
+SPICE	Tamarind	புளி		500 g	P	BAG	5A2E1E		1	4	
+SPICE	Mustard seeds	கடுகு		100 g	P	BAG	B0902A		1	5	
+SPICE	Cumin seeds	சீரகம்		100 g	P	BAG	7E6440		1	5	
+SPICE	Black pepper	மிளகு		50 g	P	BAG	3A3C40		1	5	
+SPICE	Fenugreek seeds	வெந்தயம்		100 g	P	BAG	A37B22		1	5	
+SPICE	Fennel seeds	சோம்பு		100 g	P	BAG	5F7A3E		1	5	
+SPICE	Mixed whole spices packet	பட்டை கிராம்பு ஏலக்காய் பாக்கெட்			P	BAG	6B3F2A		1	10	
+SPICE	Saffron	குங்குமப்பூ		1 g	P	BOX	A8321E		1	2	
+SPICE	Cooking soda	சமையல் சோடா		100 g	P	BOX	4A7A9A		1	3	
+SPICE	Baking powder	பேக்கிங் பவுடர்		100 g	P	BOX	A33A3A		1	3	
+SPICE	Yeast	ஈஸ்ட்		25 g	P	BAG	8A6A3A		1	3	
+SPICE	Vanilla essence	வெண்ணிலா எசன்ஸ்		20 ml	P	BOTTLE	6A4424		1	3	
+OIL	Sunflower oil	சூரியகாந்தி எண்ணெய்			L	TIN	C48A12	TIN:15	1	5	
+OIL	Groundnut oil	கடலை எண்ணெய்			L	TIN	B5671C	TIN:15	1	5	
+OIL	Sesame oil	நல்லெண்ணெய்			L	TIN	8C5A14	TIN:15	1	3	
+OIL	Coconut oil	தேங்காய் எண்ணெய்			L	TIN	3F7F96	TIN:15	1	3	
+OIL	Palm oil	பாமாயில்			L	TIN	B5561C	TIN:15	1	5	
+OIL	Castor oil	விளக்கெண்ணெய்			L	TIN	7A8050	TIN:15	1	1	
+OIL	Sunflower oil	சூரியகாந்தி எண்ணெய்		1 litre	P	BAG	C48A12	BOX:10	1	10	
+OIL	Gold Winner sunflower oil	கோல்டு வின்னர் சூரியகாந்தி எண்ணெய்	Gold Winner	1 litre	P	BAG	C48A12	BOX:10	1	10	gold_winner
+OIL	Sunflower oil	சூரியகாந்தி எண்ணெய்		500 ml	P	BAG	C48A12	BOX:20	1	10	
+OIL	Gold Winner sunflower oil	கோல்டு வின்னர் சூரியகாந்தி எண்ணெய்	Gold Winner	500 ml	P	BAG	C48A12	BOX:20	1	10	gold_winner
+OIL	Sunflower oil	சூரியகாந்தி எண்ணெய்		5 litre	P	JAR	C48A12		1	2	
+OIL	Palm oil	பாமாயில்		1 litre	P	BAG	B5561C	BOX:10	1	10	
+OIL	Palm oil	பாமாயில்		500 ml	P	BAG	B5561C	BOX:20	1	10	
+OIL	Groundnut oil	கடலை எண்ணெய்		1 litre	P	BAG	A85A1A	BOX:10	1	5	
+OIL	Groundnut oil	கடலை எண்ணெய்		500 ml	P	BAG	A85A1A	BOX:20	1	5	
+OIL	Sesame oil	நல்லெண்ணெய்		1 litre	P	BOTTLE	8C5A14	BOX:10	1	5	
+OIL	Sesame oil	நல்லெண்ணெய்		500 ml	P	BOTTLE	8C5A14	BOX:20	1	5	
+OIL	Sesame oil	நல்லெண்ணெய்		200 ml	P	BOTTLE	8C5A14		1	5	
+OIL	Rice bran oil	தவிட்டு எண்ணெய்		1 litre	P	BAG	9A7B22	BOX:10	1	4	
+OIL	Mustard oil	கடுகு எண்ணெய்		500 ml	P	BOTTLE	A8861C		1	3	
+OIL	Castor oil	விளக்கெண்ணெய்		100 ml	P	BOTTLE	8A8A4A		1	3	
+OIL	Neem oil	வேப்பெண்ணெய்		100 ml	P	BOTTLE	4E6A35		1	3	
+OIL	Wood pressed groundnut oil	மரச்செக்கு கடலை எண்ணெய்		1 litre	P	BOTTLE	9A5A1E		1	3	
+OIL	Wood pressed sesame oil	மரச்செக்கு நல்லெண்ணெய்		1 litre	P	BOTTLE	6E431A		1	3	
+OIL	Wood pressed coconut oil	மரச்செக்கு தேங்காய் எண்ணெய்		1 litre	P	BOTTLE	4F7F88		1	3	
+OIL	Vanaspati	வனஸ்பதி		500 g	P	BAG	B99A3A		1	3	
+DAIRY	Milk	பால்		500 ml	P	BAG	3F78A8		1	10	
+DAIRY	Milk	பால்		1 litre	P	BAG	3F78A8		1	5	
+DAIRY	Aavin blue milk	ஆவின் நீல பாக்கெட் பால்	Aavin	500 ml	P	BAG	2F6EA8		1	10	aavin_nice
+DAIRY	Aavin Delite milk	ஆவின் டிலைட் பால்	Aavin	500 ml	P	BAG	2F6EA8		1	10	aavin_delite
+DAIRY	Aavin green milk	ஆவின் பச்சை பாக்கெட் பால்	Aavin	500 ml	P	BAG	3A8456		1	10	
+DAIRY	Aavin orange milk	ஆவின் ஆரஞ்சு பாக்கெட் பால்	Aavin	500 ml	P	BAG	C06A24		1	10	
+DAIRY	Curd	தயிர்		500 g	P	BAG	4F86A0		1	5	
+DAIRY	Curd	தயிர்		200 g	P	BAG	4F86A0		1	5	
+DAIRY	Curd small packet	தயிர் சின்ன பாக்கெட்			P	BAG	6A97AD		1	10	
+DAIRY	Buttermilk	மோர்		200 ml	P	BAG	6E9A7A		1	10	
+DAIRY	Butter	வெண்ணெய்		100 g	P	BOX	C2A02C		1	3	
+DAIRY	Butter	வெண்ணெய்		500 g	P	BOX	C2A02C		1	2	
+DAIRY	Ghee	நெய்		100 ml	P	JAR	C7921A		1	5	
+DAIRY	Ghee	நெய்		200 ml	P	JAR	C7921A		1	5	
+DAIRY	Ghee	நெய்		500 ml	P	JAR	C7921A		1	3	
+DAIRY	Ghee small packet	நெய் சின்ன பாக்கெட்			P	SARAM	C7921A	SARAM:10	1	10	
+DAIRY	Paneer	பன்னீர்		200 g	P	BAG	7F9A5A		1	3	
+DAIRY	Cheese slices	சீஸ் ஸ்லைஸ்			P	BOX	C4931E		1	2	
+DAIRY	Milk powder	பால் பவுடர்		200 g	P	BAG	5A7FA8		1	3	
+DAIRY	Milk powder small packet	பால் பவுடர் சின்ன பாக்கெட்			P	SARAM	5A7FA8	SARAM:12	1	12	
+DAIRY	Condensed milk	கண்டென்ஸ்டு மில்க்		400 g	P	TIN	6A8FB0		1	2	
+DAIRY	Flavoured milk	பிளேவர்டு மில்க்		200 ml	P	BOTTLE	A85A72		1	5	
+DAIRY	Lassi	லஸ்ஸி		200 ml	P	BAG	8AA0B0		1	5	
+DAIRY	Eggs	முட்டை			P	TRAY	8E8A83	TRAY:30,DOZEN:12	1	30	eggs
+DAIRY	Country chicken eggs	நாட்டுக்கோழி முட்டை			P	TRAY	9A7A5A	TRAY:30,DOZEN:12	1	12	eggs_brown
+DAIRY	Duck eggs	வாத்து முட்டை			P	TRAY	7F8F95	TRAY:30	1	6	
+DAIRY	Quail eggs	காடை முட்டை			P	TRAY	7A6A55	DOZEN:12	1	12	
+DAIRY	Idli dosa batter	இட்லி தோசை மாவு		1 kg	P	BAG	7A8F6A		1	5	
+DAIRY	Ice cream cup	கப் ஐஸ்கிரீம்			P	BOX	B07A8A		1	10	
+DAIRY	Ice cream cone	கோன் ஐஸ்கிரீம்			P	BOX	8A5A3A		1	6	
+DAIRY	Ice cream stick	குச்சி ஐஸ்			P	BOX	A8603A		1	10	
+BAKERY	Bread	பிரெட்		400 g	P	BAG	A5703A		1	4	
+BAKERY	Milk bread	மில்க் பிரெட்		400 g	P	BAG	6F8FB0		1	4	
+BAKERY	Wheat bread	கோதுமை பிரெட்		400 g	P	BAG	7E5228		1	4	
+BAKERY	Small bread	சின்ன பிரெட்		200 g	P	BAG	B08040		1	4	
+BAKERY	Bun	பன்			P	BAG	B07A3E		1	6	
+BAKERY	Butter bun	பட்டர் பன்			P	BAG	B8923E		1	6	
+BAKERY	Cream bun	கிரீம் பன்			P	BAG	A8687A		1	6	
+BAKERY	Jam bun	ஜாம் பன்			P	BAG	A23F3F		1	6	
+BAKERY	Rusk	ரஸ்க்		200 g	P	BAG	9A6430		1	4	
+BAKERY	Varkey	வர்க்கி		200 g	P	BAG	B58B4C		1	4	
+BAKERY	Tea cake	டீ கேக்			P	BAG	9A6A3A		1	6	
+BAKERY	Cup cake	கப் கேக்			P	BAG	7A4A2E		1	10	
+BAKERY	Plum cake	பிளம் கேக்		250 g	P	BOX	5E2F28		1	3	
+BAKERY	Vegetable puff	வெஜ் பப்ஸ்			P	BOX	B4853F		1	6	
+BAKERY	Egg puff	முட்டை பப்ஸ்			P	BOX	A8752F		1	6	
+BAKERY	Butter biscuit	பட்டர் பிஸ்கட்		200 g	P	BAG	B8903C		1	4	
+BAKERY	Salt biscuit	உப்பு பிஸ்கட்		200 g	P	BAG	7F8E98		1	4	
+BAKERY	Mixed fruit jam	மிக்ஸ்டு ஃப்ரூட் ஜாம்		200 g	P	JAR	A32E3A		1	3	
+BAKERY	Mixed fruit jam	மிக்ஸ்டு ஃப்ரூட் ஜாம்		500 g	P	JAR	A32E3A		1	2	
+BAKERY	Tomato ketchup	தக்காளி சாஸ்		200 g	P	BOTTLE	A82A20		1	3	
+BAKERY	Tomato ketchup	தக்காளி சாஸ்		500 g	P	BOTTLE	A82A20		1	3	
+BAKERY	Chilli sauce	சில்லி சாஸ்		200 g	P	BOTTLE	8E2A1E		1	2	
+BAKERY	Soy sauce	சோயா சாஸ்		200 g	P	BOTTLE	32231E		1	2	
+BAKERY	Vinegar	வினிகர்		500 ml	P	BOTTLE	6F8C98		1	2	
+BAKERY	Mayonnaise	மயோனைஸ்		250 g	P	JAR	B5A86A		1	2	
+BAKERY	Peanut butter	பீநட் பட்டர்		350 g	P	JAR	9A6230		1	2	
+BISCUIT	Marie biscuit	மேரி பிஸ்கட்			P	BAG	B0702A	BOX:24	1	6	
+BISCUIT	Glucose biscuit	குளுக்கோஸ் பிஸ்கட்			P	BAG	B8912C	BOX:24	1	6	
+BISCUIT	Coconut biscuit	தேங்காய் பிஸ்கட்			P	BAG	3F7A5A	BOX:24	1	6	
+BISCUIT	Milk biscuit	மில்க் பிஸ்கட்			P	BAG	4A78A8	BOX:24	1	6	
+BISCUIT	Butter cookies	பட்டர் குக்கீஸ்			P	BAG	B4872A	BOX:24	1	6	
+BISCUIT	Cashew cookies	முந்திரி குக்கீஸ்			P	BAG	9A6430	BOX:24	1	6	
+BISCUIT	Chocolate cream biscuit	சாக்லேட் கிரீம் பிஸ்கட்			P	BAG	4E2E22	BOX:24	1	6	
+BISCUIT	Orange cream biscuit	ஆரஞ்சு கிரீம் பிஸ்கட்			P	BAG	C06A1E	BOX:24	1	6	
+BISCUIT	Pineapple cream biscuit	பைனாப்பிள் கிரீம் பிஸ்கட்			P	BAG	B89A22	BOX:24	1	6	
+BISCUIT	Salt cracker biscuit	உப்பு கிராக்கர் பிஸ்கட்			P	BAG	7A8792	BOX:24	1	6	
+BISCUIT	Jeera biscuit	ஜீரா பிஸ்கட்			P	BAG	7A6A3A	BOX:24	1	6	
+BISCUIT	Nice biscuit	நைஸ் பிஸ்கட்			P	BAG	A8925A	BOX:24	1	6	
+BISCUIT	Digestive biscuit	டைஜெஸ்டிவ் பிஸ்கட்			P	BAG	6E5230	BOX:24	1	6	
+BISCUIT	Ragi biscuit	ராகி பிஸ்கட்			P	BAG	7A3F32	BOX:24	1	6	
+BISCUIT	Wafer biscuit	வேஃபர் பிஸ்கட்			P	BAG	A85A6E	BOX:24	1	6	
+BISCUIT	Parle-G	பார்லே-ஜி	Parle		P	BAG	B99A2E	BOX:24	1	12	
+BISCUIT	Milk Bikis	மில்க் பிக்கிஸ்	Britannia		P	BAG	3F78B0	BOX:24	1	12	
+BISCUIT	Good Day	குட் டே	Britannia		P	BAG	B87A1E	BOX:24	1	12	
+BISCUIT	Marie Gold	மேரி கோல்டு	Britannia		P	BAG	B8702A	BOX:24	1	12	
+BISCUIT	50-50	ஃபிஃப்டி ஃபிஃப்டி	Britannia		P	BAG	B0452A	BOX:24	1	6	
+BISCUIT	Little Hearts	லிட்டில் ஹார்ட்ஸ்	Britannia		P	BAG	A33A4A	BOX:24	1	6	
+BISCUIT	Bourbon	போர்பன்	Britannia		P	BAG	4A2A22	BOX:24	1	6	
+BISCUIT	Tiger biscuit	டைகர் பிஸ்கட்	Britannia		P	BAG	B5522A	BOX:24	1	6	
+BISCUIT	Monaco	மொனாக்கோ	Parle		P	BAG	A88A2A	BOX:24	1	6	
+BISCUIT	KrackJack	கிராக்ஜாக்	Parle		P	BAG	8A4A2A	BOX:24	1	6	
+BISCUIT	Hide & Seek	ஹைட் அண்ட் சீக்	Parle		P	BAG	3E2A24	BOX:24	1	6	
+BISCUIT	Oreo	ஓரியோ	Cadbury		P	BAG	2A4F8A	BOX:24	1	6	
+BISCUIT	Dark Fantasy	டார்க் ஃபேன்டசி	Sunfeast		P	BOX	4A1F26	BOX:24	1	6	
+BISCUIT	Mom's Magic	மாம்ஸ் மேஜிக்	Sunfeast		P	BAG	9A4A24	BOX:24	1	6	
+SNACK	Mixture	மிக்சர்			K	SACK	B8801E		1	2	
+SNACK	Murukku	முறுக்கு			K	SACK	A8752F		1	1	
+SNACK	Hand made murukku	கை முறுக்கு			P	BAG	9A6A2C		1	10	
+SNACK	Achu murukku	அச்சு முறுக்கு			P	BAG	B08A44		1	10	
+SNACK	Thattai	தட்டை			K	SACK	A5702E		1	1	
+SNACK	Seedai	சீடை			K	SACK	9A6A34		1	1	
+SNACK	Kara sev	காராசேவ்			K	SACK	B06A20		1	1	
+SNACK	Sattur kara sev	சாத்தூர் காராசேவ்			K	SACK	A2521E		1	1	
+SNACK	Omapodi	ஓமப்பொடி			K	SACK	C29A2C		1	1	
+SNACK	Kara boondi	காராபூந்தி			K	SACK	B8892A		1	1	
+SNACK	Ribbon pakoda	ரிப்பன் பக்கோடா			K	SACK	AC6A22		1	1	
+SNACK	Nendran banana chips	நேந்திரம் சிப்ஸ்			K	SACK	C29A24		1	1	
+SNACK	Raw banana chips	வாழைக்காய் சிப்ஸ்			K	SACK	B99A44		1	1	
+SNACK	Potato chips	உருளைக்கிழங்கு சிப்ஸ்			K	SACK	BE9A3A		1	1	
+SNACK	Tapioca chips	மரவள்ளிக்கிழங்கு சிப்ஸ்			K	SACK	B7A25E		1	1	
+SNACK	Masala groundnut	மசாலா கடலை			K	SACK	A84A26		1	1	
+SNACK	Roasted groundnut	வறுத்த கடலை			K	SACK	9A5F36		1	1	roasted_groundnut
+SNACK	Salted groundnut	உப்புக் கடலை			K	SACK	B0895E		1	1	roasted_groundnut
+SNACK	Fried peas	வறுத்த பட்டாணி			K	SACK	7C8A3E		1	1	
+SNACK	Puffed rice	பொரி			K	SACK	B9B7AC		1	1	
+SNACK	Mixture packet	மிக்சர் பாக்கெட்			P	SARAM	B8801E	SARAM:12	1	12	
+SNACK	Potato chips packet	உருளை சிப்ஸ் பாக்கெட்			P	SARAM	BE8A1E	SARAM:12	1	12	
+SNACK	Corn puffs packet	கார்ன் பஃப் பாக்கெட்			P	SARAM	B5642A	SARAM:12	1	12	
+SNACK	Ring chips packet	ரிங் சிப்ஸ் பாக்கெட்			P	SARAM	A84A3A	SARAM:12	1	12	
+SNACK	Groundnut packet	கடலை பாக்கெட்			P	SARAM	8A5A34	SARAM:12	1	12	
+SNACK	Popcorn packet	பாப்கார்ன் பாக்கெட்			P	BAG	A8322E		1	10	
+SNACK	Lay's	லேஸ்	Lay's		P	BAG	B8921A		1	12	
+SNACK	Kurkure	குர்குரே	Kurkure		P	BAG	B5481E		1	12	
+SNACK	Bingo	பிங்கோ	Bingo		P	BAG	9A2E3A		1	12	
+SWEET	Groundnut candy	கடலை மிட்டாய்			P	JAR	9A5F2C		1	20	
+SWEET	Sesame balls	எள்ளுருண்டை			P	JAR	4A3A34		1	20	
+SWEET	Puffed rice balls	பொரி உருண்டை			P	JAR	B0895A		1	10	
+SWEET	Coconut candy	தேங்காய் மிட்டாய்			P	JAR	A8707A		1	20	
+SWEET	Honey candy	தேன் மிட்டாய்			P	JAR	B8402A		1	20	
+SWEET	Elandhai vadai	இலந்தை வடை			P	JAR	6A3226		1	20	
+SWEET	Kamarkattu	கமர்கட்			P	JAR	4A2A1E		1	20	
+SWEET	Orange candy	ஆரஞ்சு மிட்டாய்			P	JAR	C06A1E		1	20	
+SWEET	Tamarind candy	புளி மிட்டாய்			P	JAR	6E3A22		1	20	
+SWEET	Javvu mittai	ஜவ்வு மிட்டாய்			P	JAR	B05A72		1	20	
+SWEET	Peppermint	பெப்பர்மிண்ட்			P	JAR	5F9088		1	20	
+SWEET	Coffee candy	காபி மிட்டாய்			P	JAR	5A3826		1	20	
+SWEET	Lollipop	லாலிபாப்			P	JAR	B03A4A		1	20	
+SWEET	Bubble gum	பபுள் கம்			P	JAR	B05A7E		1	20	
+SWEET	Jelly	ஜெல்லி			P	JAR	7A9A3A		1	20	
+SWEET	Palkova	பால்கோவா			K	BOX	B08A54		1	1	
+SWEET	Mysore pak	மைசூர் பாக்			K	BOX	C2962C		1	1	
+SWEET	Halwa	அல்வா			K	BOX	A3461E		1	1	
+SWEET	Laddu	லட்டு			K	BOX	C48A1E		1	1	
+SWEET	Jangiri	ஜாங்கிரி			K	BOX	B8571C		1	1	
+SWEET	Adhirasam	அதிரசம்			P	BOX	7A4522		1	10	
+SWEET	Soan papdi	சோன் பப்டி		250 g	P	BOX	B59A4A		1	4	
+SWEET	Chocolate bar	சாக்லேட்			P	BOX	4E2E2A		1	10	
+SWEET	Dairy Milk	டெய்ரி மில்க்	Cadbury		P	BOX	4A2F78		1	12	
+SWEET	5 Star	ஃபைவ் ஸ்டார்	Cadbury		P	BOX	A8821E		1	12	
+SWEET	Perk	பெர்க்	Cadbury		P	BOX	3F5FA0		1	12	
+SWEET	Gems	ஜெம்ஸ்	Cadbury		P	BOX	8A3A7A		1	10	
+SWEET	Munch	மஞ்ச்	Nestle		P	BOX	8A2A3A		1	12	
+SWEET	KitKat	கிட் கேட்	Nestle		P	BOX	A8282A		1	12	
+SWEET	Milkybar	மில்கி பார்	Nestle		P	BOX	B8A878		1	12	
+SWEET	Eclairs	எக்லேர்ஸ்	Cadbury		P	JAR	5A3A78		1	20	
+SWEET	Alpenliebe	ஆல்பென்லிபே	Alpenliebe		P	JAR	B0782A		1	20	
+SWEET	Melody	மெலடி	Parle		P	JAR	5E3020		1	20	
+SWEET	Mango Bite	மேங்கோ பைட்	Parle		P	JAR	C28A1C		1	20	
+SWEET	Poppins	பாப்பின்ஸ்	Parle		P	JAR	9A3A5A		1	20	
+SWEET	Kopiko	கோப்பிகோ	Kopiko		P	JAR	3E2A22		1	20	
+SWEET	Pulse	பல்ஸ்	Pulse		P	JAR	6E8A2A		1	20	
+SWEET	Polo	போலோ	Nestle		P	JAR	3A7A8A		1	20	
+SWEET	Center Fresh	சென்டர் ஃப்ரெஷ்	Center Fresh		P	JAR	3A6FA0		1	20	
+SWEET	Boomer	பூமர்	Boomer		P	JAR	B04A6A		1	20	
+SWEET	Mentos	மென்டோஸ்	Mentos		P	JAR	3F70A8		1	20	
+TEA	Tea powder	டீத்தூள்		50 g	P	BAG	8A3A20		1	10	
+TEA	Tea powder	டீத்தூள்		100 g	P	BAG	8A3A20		1	5	
+TEA	Tea powder	டீத்தூள்		250 g	P	BAG	8A3A20		1	5	
+TEA	Tea powder	டீத்தூள்		500 g	P	BAG	8A3A20		1	3	
+TEA	Tea powder small packet	டீத்தூள் சின்ன பாக்கெட்			P	SARAM	8A3A20	SARAM:12	1	12	
+TEA	Green tea bags	கிரீன் டீ			P	BOX	4E7A3E		1	3	
+TEA	Filter coffee powder	பில்டர் காபித்தூள்		100 g	P	BAG	4A2C20		1	5	
+TEA	Filter coffee powder	பில்டர் காபித்தூள்		200 g	P	BAG	4A2C20		1	5	
+TEA	Filter coffee powder	பில்டர் காபித்தூள்		500 g	P	BAG	4A2C20		1	3	
+TEA	Coffee powder small packet	காபித்தூள் சின்ன பாக்கெட்			P	SARAM	5A3420	SARAM:12	1	12	
+TEA	Instant coffee	இன்ஸ்டன்ட் காபி		50 g	P	JAR	5E3A24		1	3	
+TEA	Dry ginger coffee powder	சுக்கு காபித்தூள்		100 g	P	BAG	6A4A2A		1	5	
+TEA	Badam drink powder	பாதாம் மிக்ஸ்		200 g	P	JAR	B88A2E		1	3	
+TEA	Badam drink small packet	பாதாம் மிக்ஸ் சின்ன பாக்கெட்			P	SARAM	B88A2E	SARAM:12	1	12	
+TEA	Cocoa powder	கோகோ பவுடர்		50 g	P	BOX	4A2A20		1	2	
+TEA	3 Roses	3 ரோசஸ்	3 Roses	250 g	P	BAG	A32E2A		1	5	
+TEA	Red Label	ரெட் லேபிள்	Brooke Bond	250 g	P	BOX	A8281E		1	5	
+TEA	Chakra Gold	சக்ரா கோல்டு	Tata Tea	250 g	P	BAG	B8861E		1	5	
+TEA	AVT tea	ஏ.வி.டி. டீ	AVT	250 g	P	BAG	8E2A24		1	5	
+TEA	Bru coffee	புரூ காபி	Bru	50 g	P	BAG	4A6A2E		1	5	
+TEA	Bru coffee small packet	புரூ சின்ன பாக்கெட்	Bru		P	SARAM	4A6A2E	SARAM:12	1	24	
+TEA	Narasus coffee	நரசுஸ் காபி	Narasus	200 g	P	BAG	7A2A22		1	5	
+TEA	Nescafe small packet	நெஸ்கஃபே சின்ன பாக்கெட்	Nescafe		P	SARAM	8A2622	SARAM:12	1	12	
+TEA	Horlicks	ஹார்லிக்ஸ்	Horlicks	500 g	P	JAR	2F5F9A		1	3	
+TEA	Horlicks small packet	ஹார்லிக்ஸ் சின்ன பாக்கெட்	Horlicks		P	SARAM	2F5F9A	SARAM:12	1	12	
+TEA	Boost	பூஸ்ட்	Boost	500 g	P	JAR	A32A28		1	3	
+TEA	Boost small packet	பூஸ்ட் சின்ன பாக்கெட்	Boost		P	SARAM	A32A28	SARAM:12	1	12	
+TEA	Bournvita	போர்ன்விட்டா	Cadbury	500 g	P	JAR	B07A1E		1	3	
+TEA	Complan	காம்ப்ளான்	Complan	500 g	P	BOX	3F6FA0		1	2	
+DRINK	Water bottle	தண்ணீர் பாட்டில்		500 ml	P	BOTTLE	5F9AC0	BOX:24	1	12	
+DRINK	Water bottle	தண்ணீர் பாட்டில்		1 litre	P	BOTTLE	5F9AC0	BOX:12	1	12	
+DRINK	Water bottle	தண்ணீர் பாட்டில்		2 litre	P	BOTTLE	5F9AC0		1	6	
+DRINK	Water can	தண்ணீர் கேன்		20 litre	P	JAR	4F8AB5		1	3	
+DRINK	Plain soda	சோடா		300 ml	P	BOTTLE	7FA0B0	BOX:24	1	6	
+DRINK	Goli soda	கோலி சோடா			P	BOTTLE	5F9A8A		1	6	
+DRINK	Paneer soda	பன்னீர் சோடா			P	BOTTLE	B0687E		1	6	
+DRINK	Lemon soda	லெமன் சோடா			P	BOTTLE	8FA03A		1	6	
+DRINK	Ginger soda	இஞ்சி சோடா			P	BOTTLE	A88A3A		1	6	
+DRINK	Orange drink	ஆரஞ்சு கலர்		250 ml	P	BOTTLE	C06A1E		1	6	
+DRINK	Cola drink	கோலா		250 ml	P	BOTTLE	3A2320		1	6	
+DRINK	Mango juice small box	மாம்பழ ஜூஸ் சின்ன பாக்கெட்			P	BOX	C28A1C		1	12	
+DRINK	Mango juice	மாம்பழ ஜூஸ்		600 ml	P	BOTTLE	C28A1C		1	6	
+DRINK	Grape juice	திராட்சை ஜூஸ்		200 ml	P	BOTTLE	4E2F5A		1	6	
+DRINK	Badam milk	பாதாம் பால்		200 ml	P	BOTTLE	C09A3A		1	6	
+DRINK	Nannari sarbath	நன்னாரி சர்பத்		700 ml	P	BOTTLE	6A3322		1	3	
+DRINK	Rose milk syrup	ரோஸ் மில்க் சிரப்		700 ml	P	BOTTLE	B04A6A		1	3	
+DRINK	Lemon squash	எலுமிச்சை ஸ்குவாஷ்		700 ml	P	BOTTLE	A8A02E		1	2	
+DRINK	Glucose powder	குளுக்கோஸ் பவுடர்		100 g	P	BOX	4A8A5A		1	6	
+DRINK	Tender coconut	இளநீர்			P	JAR	5E7A3A		1	6	
+DRINK	Bovonto	பொவோன்டோ	Kalimark	250 ml	P	BOTTLE	4E1F2A		1	6	
+DRINK	Bovonto	பொவோன்டோ	Kalimark	2 litre	P	BOTTLE	4E1F2A		1	3	
+DRINK	Coca-Cola	கோக்	Coca-Cola	250 ml	P	BOTTLE	A3201E		1	6	
+DRINK	Coca-Cola	கோக்	Coca-Cola	2 litre	P	BOTTLE	A3201E		1	3	
+DRINK	Pepsi	பெப்சி	Pepsi	250 ml	P	BOTTLE	23509A		1	6	
+DRINK	Pepsi	பெப்சி	Pepsi	2 litre	P	BOTTLE	23509A		1	3	
+DRINK	Sprite	ஸ்பிரைட்	Sprite	250 ml	P	BOTTLE	2F8A4E		1	6	
+DRINK	7UP	செவன் அப்	7UP	250 ml	P	BOTTLE	3A8A3E		1	6	
+DRINK	Fanta	ஃபேன்டா	Fanta	250 ml	P	BOTTLE	C2641A		1	6	
+DRINK	Mirinda	மிரிண்டா	Mirinda	250 ml	P	BOTTLE	B8561C		1	6	
+DRINK	Thums Up	தம்ஸ் அப்	Thums Up	250 ml	P	BOTTLE	2A2F5A		1	6	
+DRINK	Limca	லிம்கா	Limca	250 ml	P	BOTTLE	7A9A3A		1	6	
+DRINK	Maaza	மாசா	Maaza	250 ml	P	BOTTLE	C2801A		1	6	
+DRINK	Frooti	ஃப்ரூட்டி	Frooti		P	BOX	BE8A1A		1	12	
+DRINK	Slice	ஸ்லைஸ்	Slice	250 ml	P	BOTTLE	B8741A		1	6	
+DRINK	Appy Fizz	ஆப்பி ஃபிஸ்	Appy	250 ml	P	BOTTLE	8A2A2A		1	6	
+NOODLE	Semiya	சேமியா		200 g	P	BAG	B8922E		1	10	
+NOODLE	Semiya	சேமியா		500 g	P	BAG	B8922E		1	5	
+NOODLE	Roasted semiya	வறுத்த சேமியா		200 g	P	BAG	9A6428		1	5	
+NOODLE	Rice semiya	அரிசி சேமியா		200 g	P	BAG	5F7F98		1	5	
+NOODLE	Ragi semiya	ராகி சேமியா		200 g	P	BAG	7A3F32		1	5	
+NOODLE	Instant noodles	நூடுல்ஸ்			P	BAG	B07A1E		1	12	
+NOODLE	Cup noodles	கப் நூடுல்ஸ்			P	JAR	A3402A		1	5	
+NOODLE	Hakka noodles	ஹக்கா நூடுல்ஸ்		150 g	P	BAG	A83A2A		1	5	
+NOODLE	Maggi	மேகி	Maggi		P	BAG	B8961A		1	12	
+NOODLE	Yippee	யிப்பி	Yippee		P	BAG	B56A1E		1	10	
+NOODLE	Macaroni	மக்ரோனி		200 g	P	BAG	B07A2A		1	5	
+NOODLE	Pasta	பாஸ்தா		200 g	P	BAG	9A4A2A		1	5	
+NOODLE	Gulab jamun mix	குலாப் ஜாமுன் மிக்ஸ்		200 g	P	BOX	8A2A3A		1	5	
+NOODLE	Payasam mix	பாயசம் மிக்ஸ்		200 g	P	BOX	A8823A		1	3	
+NOODLE	Rava idli mix	ரவா இட்லி மிக்ஸ்		200 g	P	BOX	4F7A5A		1	3	
+NOODLE	Rava dosa mix	ரவா தோசை மிக்ஸ்		200 g	P	BOX	9A5F24		1	3	
+NOODLE	Vada mix	வடை மிக்ஸ்		200 g	P	BOX	A3602A		1	3	
+NOODLE	Adai mix	அடை மிக்ஸ்		200 g	P	BOX	7E5A2A		1	3	
+NOODLE	Upma mix	உப்புமா மிக்ஸ்		200 g	P	BOX	5F6F8A		1	3	
+NOODLE	Pongal mix	பொங்கல் மிக்ஸ்		200 g	P	BOX	B8922A		1	3	
+NOODLE	Soup packet	சூப் பாக்கெட்			P	BAG	A8442A		1	6	
+NOODLE	China grass	கடல் பாசி		10 g	P	BAG	7F9AA8		1	3	
+NOODLE	Custard powder	கஸ்டர்ட் பவுடர்		100 g	P	BOX	C09A2A		1	2	
+NOODLE	Cornflakes	கார்ன் ஃப்ளேக்ஸ்		250 g	P	BOX	B5641E		1	3	
+NOODLE	Coconut milk powder	தேங்காய்ப் பால் பவுடர்		100 g	P	BAG	4A7A8A		1	2	
+NOODLE	Ready chapathi	ரெடி சப்பாத்தி			P	BAG	A5763A		1	4	
+NOODLE	Ready parotta	ரெடி பரோட்டா			P	BAG	B08A4A		1	4	
+PICKLE	Mango pickle	மாங்காய் ஊறுகாய்		200 g	P	JAR	9A5A1C		1	3	
+PICKLE	Lime pickle	எலுமிச்சை ஊறுகாய்		200 g	P	JAR	A08A1E		1	3	
+PICKLE	Garlic pickle	பூண்டு ஊறுகாய்		200 g	P	JAR	9A4A22		1	3	
+PICKLE	Citron pickle	நார்த்தங்காய் ஊறுகாய்		200 g	P	JAR	6E6A2A		1	3	
+PICKLE	Mixed pickle	மிக்ஸ்டு ஊறுகாய்		200 g	P	JAR	8E4A24		1	3	
+PICKLE	Ginger pickle	இஞ்சி ஊறுகாய்		200 g	P	JAR	8A5A2E		1	3	
+PICKLE	Amla pickle	நெல்லிக்காய் ஊறுகாய்		200 g	P	JAR	6A7A2E		1	3	
+PICKLE	Tomato thokku	தக்காளி தொக்கு		200 g	P	JAR	A3301E		1	3	
+PICKLE	Tender mango pickle	மாவடு		200 g	P	JAR	5F6E2E		1	3	
+PICKLE	Pickle small packet	ஊறுகாய் சின்ன பாக்கெட்			P	SARAM	A3481E	SARAM:12	1	12	
+PICKLE	Appalam	அப்பளம்		100 g	P	BAG	B79A5E		1	10	
+PICKLE	Appalam	அப்பளம்		200 g	P	BAG	B79A5E		1	6	
+PICKLE	Pepper appalam	மிளகு அப்பளம்		100 g	P	BAG	7E7458		1	4	
+PICKLE	Rice vadam	அரிசி வடாம்		200 g	P	BAG	A8A28E		1	3	
+PICKLE	Koozh vadam	கூழ் வடாம்		200 g	P	BAG	9A8E6E		1	3	
+PICKLE	Sago vadam	ஜவ்வரிசி வடாம்		200 g	P	BAG	8FA0A8		1	3	
+PICKLE	Onion vadagam	வெங்காய வடகம்		100 g	P	BAG	7A4A3A		1	3	
+PICKLE	Seasoning vadagam	தாளிப்பு வடகம்		100 g	P	BAG	5E4026		1	3	
+PICKLE	Colour fryums	கலர் வத்தல்			K	SACK	B06A4A		1	1	
+PICKLE	Curd chilli	மோர் மிளகாய்		100 g	P	BAG	8A7A4A		1	3	
+PICKLE	Turkey berry vathal	சுண்டக்காய் வத்தல்		100 g	P	BAG	4E5A32		1	3	
+PICKLE	Manathakkali vathal	மணத்தக்காளி வத்தல்		100 g	P	BAG	3E3A2E		1	3	
+PICKLE	Cluster beans vathal	கொத்தவரங்காய் வத்தல்		100 g	P	BAG	62703A		1	3	
+PICKLE	Dried anchovy	நெத்திலி கருவாடு			K	SACK	7F8790		1	1	
+PICKLE	Dried fish	கருவாடு			K	SACK	6A6258		1	1	
+DRYFRUIT	Cashew nuts	முந்திரிப் பருப்பு			K	SACK	BBA27C	TIN:10	1	1	
+DRYFRUIT	Broken cashew	உடைந்த முந்திரி			K	SACK	B0966E		1	1	
+DRYFRUIT	Cashew nuts	முந்திரிப் பருப்பு		50 g	P	BAG	A8824A		1	5	
+DRYFRUIT	Raisins	உலர் திராட்சை			K	SACK	9A7A2E		1	1	
+DRYFRUIT	Raisins	உலர் திராட்சை		50 g	P	BAG	8A6A2A		1	5	
+DRYFRUIT	Black raisins	கருப்பு உலர் திராட்சை			K	SACK	3A2A34		1	0.5	
+DRYFRUIT	Almonds	பாதாம் பருப்பு			K	SACK	8A5A34		1	0.5	
+DRYFRUIT	Pistachios	பிஸ்தா			K	SACK	7F8E52		1	0.25	
+DRYFRUIT	Walnuts	வால்நட்			K	SACK	9A7448		1	0.25	
+DRYFRUIT	Dates	பேரீச்சம்பழம்			K	SACK	5A2E1E		1	1	
+DRYFRUIT	Dates	பேரீச்சம்பழம்		500 g	P	BOX	5A2E1E		1	4	
+DRYFRUIT	Dates syrup	பேரீச்சம்பழ சிரப்		250 g	P	BOTTLE	3E2018		1	2	
+DRYFRUIT	Dried figs	உலர் அத்திப்பழம்			K	SACK	8E6238		1	0.25	
+DRYFRUIT	Pumpkin seeds	பூசணி விதை			K	SACK	5E7446		1	0.25	
+DRYFRUIT	Sunflower seeds	சூரியகாந்தி விதை			K	SACK	6F6A5E		1	0.25	
+DRYFRUIT	Cucumber seeds	வெள்ளரி விதை			K	SACK	B5B08E		1	0.25	
+DRYFRUIT	Tutti frutti	டூட்டி ஃப்ரூட்டி		100 g	P	BAG	A8423A		1	3	
+DRYFRUIT	Red cherries	செர்ரி பழம்		100 g	P	JAR	A3242E		1	2	
+DRYFRUIT	Dried coconut	கொப்பரைத் தேங்காய்			K	SACK	7A5236		1	1	
+VEG	Big onion	பெரிய வெங்காயம்			K	SACK	8E3F52	SACK:50	0	10	onion
+VEG	Small onion	சின்ன வெங்காயம்			K	SACK	8A3648	SACK:50	0	5	small_onion
+VEG	Tomato	தக்காளி			K	SACK	B0301E	BOX:25	0	5	tomato
+VEG	Country tomato	நாட்டுத் தக்காளி			K	SACK	B8472A	BOX:25	0	5	tomato
+VEG	Potato	உருளைக்கிழங்கு			K	SACK	A58252	SACK:50	0	10	potato
+VEG	Garlic	பூண்டு			K	SACK	B5AEA6		0	2	
+VEG	Hill garlic	மலைப் பூண்டு			K	SACK	9E8E92		0	1	
+VEG	Ginger	இஞ்சி			K	SACK	A9885A		0	1	
+VEG	Green chilli	பச்சை மிளகாய்			K	SACK	4A7A2E		0	1	
+VEG	Carrot	கேரட்			K	SACK	C2641E		0	2	
+VEG	Beetroot	பீட்ரூட்			K	SACK	6E2440		0	2	
+VEG	Beans	பீன்ஸ்			K	SACK	55803A		0	2	
+VEG	Cabbage	முட்டைக்கோஸ்			K	SACK	7F9A5E		0	2	
+VEG	Cauliflower	காலிஃப்ளவர்			P	SACK	A8A884		0	3	
+VEG	Brinjal	கத்திரிக்காய்			K	SACK	4A2A54		0	2	
+VEG	Ladies finger	வெண்டைக்காய்			K	SACK	4F7A34		0	2	
+VEG	Drumstick	முருங்கைக்காய்			P	SACK	4A6A34		0	10	
+VEG	Bottle gourd	சுரைக்காய்			P	SACK	84A060		0	3	
+VEG	Snake gourd	புடலங்காய்			K	SACK	7E9A6A		0	2	
+VEG	Bitter gourd	பாகற்காய்			K	SACK	47752F		0	2	
+VEG	Ridge gourd	பீர்க்கங்காய்			K	SACK	557A3C		0	2	
+VEG	Cluster beans	கொத்தவரங்காய்			K	SACK	5E7E40		0	2	
+VEG	Broad beans	அவரைக்காய்			K	SACK	6C8A4A		0	2	
+VEG	Ivy gourd	கோவைக்காய்			K	SACK	4C7E3A		0	2	
+VEG	Ash gourd	வெள்ளைப் பூசணி			K	SACK	8FA58A		0	2	
+VEG	Yellow pumpkin	மஞ்சள் பூசணி			K	SACK	C08024		0	2	
+VEG	Radish	முள்ளங்கி			K	SACK	A8A79A		0	2	
+VEG	Chow chow	சௌசௌ			K	SACK	87A566		0	2	
+VEG	Capsicum	குடைமிளகாய்			K	SACK	2F7A3A		0	1	
+VEG	Cucumber	வெள்ளரிக்காய்			K	SACK	4E7A44		0	2	
+VEG	Raw banana	வாழைக்காய்			P	SACK	5A7E3A		0	5	
+VEG	Banana flower	வாழைப்பூ			P	SACK	6E2E44		0	2	
+VEG	Banana stem	வாழைத்தண்டு			P	SACK	9AA884		0	2	
+VEG	Raw mango	மாங்காய்			K	SACK	5C8238		0	2	
+VEG	Tapioca	மரவள்ளிக்கிழங்கு			K	SACK	7A5A40		0	2	
+VEG	Sweet potato	சர்க்கரைவள்ளிக்கிழங்கு			K	SACK	8E3F4A		0	2	
+VEG	Elephant yam	சேனைக்கிழங்கு			K	SACK	7E5A44		0	2	
+VEG	Colocasia	சேப்பங்கிழங்கு			K	SACK	6E5440		0	2	
+VEG	Baby potato	சின்ன உருளைக்கிழங்கு			K	SACK	AC8A58		0	2	
+VEG	Sweet corn	ஸ்வீட் கார்ன்			P	SACK	BE9A2A		0	5	
+VEG	Mushroom	காளான்		200 g	P	BOX	8F8A80		1	3	
+VEG	Coconut	தேங்காய்			P	SACK	6A4A30	SACK:100	0	10	
+VEG	Lemon	எலுமிச்சம்பழம்			P	SACK	BCA81E		0	20	
+VEG	Curry leaves	கறிவேப்பிலை			P	SACK	2F5E2E		0	5	
+VEG	Coriander leaves	கொத்தமல்லித் தழை			P	SACK	3F7A34		0	5	
+VEG	Mint leaves	புதினா			P	SACK	2F6E3E		0	5	
+VEG	Arai keerai	அரைக்கீரை			P	SACK	3A6E30		0	3	
+VEG	Mulai keerai	முளைக்கீரை			P	SACK	4A7A34		0	3	
+VEG	Siru keerai	சிறுகீரை			P	SACK	437236		0	3	
+VEG	Palak	பாலக்கீரை			P	SACK	2E6632		0	3	
+VEG	Drumstick leaves	முருங்கைக்கீரை			P	SACK	4C7440		0	3	
+VEG	Manathakkali greens	மணத்தக்காளிக்கீரை			P	SACK	35602F		0	3	
+VEG	Fenugreek leaves	வெந்தயக்கீரை			P	SACK	567E36		0	3	
+VEG	Ponnanganni greens	பொன்னாங்கண்ணிக்கீரை			P	SACK	5E4A3E		0	3	
+VEG	Banana leaf	வாழை இலை			P	SACK	3E7A3A		0	10	
+FRUIT	Poovan banana	பூவன் பழம்			P	SACK	C2A02A	DOZEN:12	0	12	
+FRUIT	Rasthali banana	ரஸ்தாளிப் பழம்			P	SACK	BC9A34	DOZEN:12	0	12	
+FRUIT	Karpooravalli banana	கற்பூரவள்ளிப் பழம்			P	SACK	A88E44	DOZEN:12	0	12	
+FRUIT	Country banana	நாட்டுப் பழம்			P	SACK	C0A440	DOZEN:12	0	12	
+FRUIT	Elakki banana	ஏலக்கிப் பழம்			P	SACK	C4A22E	DOZEN:12	0	12	
+FRUIT	Red banana	செவ்வாழைப் பழம்			P	SACK	8E3A2E	DOZEN:12	0	6	
+FRUIT	Green banana	பச்சை வாழைப்பழம்			P	SACK	6E9040	DOZEN:12	0	12	
+FRUIT	Nendran banana	நேந்திரம் பழம்			P	SACK	B8841E	DOZEN:12	0	6	
+FRUIT	Hill banana	மலை வாழைப்பழம்			P	SACK	A8924A	DOZEN:12	0	6	
+FRUIT	Apple	ஆப்பிள்			K	SACK	A8282A	BOX:20	0	2	
+FRUIT	Orange	ஆரஞ்சு			K	SACK	C46A18		0	2	
+FRUIT	Sweet lime	சாத்துக்குடி			K	SACK	9AA03A		0	2	
+FRUIT	Black grapes	கருப்பு திராட்சை			K	SACK	3E2348		0	2	
+FRUIT	Green grapes	பச்சை திராட்சை			K	SACK	86A048		0	2	
+FRUIT	Pomegranate	மாதுளை			K	SACK	962A3A		0	2	
+FRUIT	Papaya	பப்பாளி			K	SACK	C0702A		0	2	
+FRUIT	Watermelon	தர்பூசணி			K	SACK	2F6A38		0	5	
+FRUIT	Musk melon	கிர்ணி பழம்			K	SACK	B09256		0	2	
+FRUIT	Guava	கொய்யா			K	SACK	7E9E4C		0	2	
+FRUIT	Sapota	சப்போட்டா			K	SACK	84603C		0	2	
+FRUIT	Pineapple	அன்னாசிப்பழம்			P	SACK	A8862E		0	2	
+FRUIT	Mango	மாம்பழம்			K	SACK	C48A20		0	2	
+FRUIT	Jackfruit	பலாப்பழம்			K	SACK	8E8A3A		0	2	
+FRUIT	Custard apple	சீத்தாப்பழம்			K	SACK	7A9468		0	2	
+FRUIT	Amla	நெல்லிக்காய்			K	SACK	8FA848		0	1	
+FRUIT	Wood apple	விளாம்பழம்			P	SACK	7E6E58		0	3	
+FRUIT	Jamun	நாவல் பழம்			K	SACK	36223E		0	1	
+BATH	Bath soap	குளியல் சோப்பு			P	BOX	4F8A6A		0	6	
+BATH	Sandal soap	சந்தன சோப்பு			P	BOX	B08A4A		0	6	
+BATH	Turmeric soap	மஞ்சள் சோப்பு			P	BOX	C2962A		0	6	
+BATH	Hamam	ஹமாம்	Hamam		P	BOX	3F7A4A		0	6	
+BATH	Lifebuoy	லைஃப்பாய்	Lifebuoy		P	BOX	A32E32		0	6	
+BATH	Cinthol	சிந்தால்	Cinthol		P	BOX	8A2A34		0	6	
+BATH	Lux	லக்ஸ்	Lux		P	BOX	B0607E		0	6	
+BATH	Santoor	சந்தூர்	Santoor		P	BOX	B8782A		0	6	
+BATH	Medimix	மெடிமிக்ஸ்	Medimix		P	BOX	2F6A42		0	6	
+BATH	Mysore Sandal	மைசூர் சாண்டல்	Mysore Sandal		P	BOX	9A3A32		0	6	
+BATH	Dettol soap	டெட்டால் சோப்பு	Dettol		P	BOX	2F7F5A		0	6	
+BATH	Rexona	ரெக்சோனா	Rexona		P	BOX	3A8A8A		0	6	
+BATH	Pears	பியர்ஸ்	Pears		P	BOX	B0641E		0	3	
+BATH	Dove	டவ்	Dove		P	BOX	5F82A8		0	3	
+BATH	Shampoo sachet	ஷாம்பு பாக்கெட்			P	SARAM	5E4A8A	SARAM:16	0	16	
+BATH	Clinic Plus sachet	கிளினிக் பிளஸ் பாக்கெட்	Clinic Plus		P	SARAM	2F5AA0	SARAM:16	0	16	
+BATH	Sunsilk sachet	சன்சில்க் பாக்கெட்	Sunsilk		P	SARAM	A84A78	SARAM:16	0	16	
+BATH	Chik sachet	சிக் ஷாம்பு பாக்கெட்	Chik		P	SARAM	3A3A42	SARAM:16	0	16	
+BATH	Meera sachet	மீரா ஷாம்பு பாக்கெட்	Meera		P	SARAM	3F6E3A	SARAM:16	0	16	
+BATH	Head & Shoulders sachet	ஹெட் அண்ட் ஷோல்டர்ஸ் பாக்கெட்	Head & Shoulders		P	SARAM	2A6A9A	SARAM:16	0	16	
+BATH	Dove shampoo sachet	டவ் ஷாம்பு பாக்கெட்	Dove		P	SARAM	6A88A8	SARAM:16	0	16	
+BATH	Shampoo bottle	ஷாம்பு பாட்டில்			P	BOTTLE	5E4A8A		0	3	
+BATH	Hair conditioner sachet	கண்டிஷனர் பாக்கெட்			P	SARAM	8A5A7A	SARAM:16	0	16	
+BATH	Shikakai powder	சீயக்காய்த் தூள்		100 g	P	BAG	5F4A2A		0	4	
+BATH	Shikakai powder small packet	சீயக்காய்த் தூள் சின்ன பாக்கெட்			P	SARAM	5F4A2A	SARAM:10	0	10	
+BATH	Arappu powder	அரப்புத் தூள்		100 g	P	BAG	4E6A3A		0	3	
+BATH	Coconut hair oil	தலைக்கு தேங்காய் எண்ணெய்		100 ml	P	BOTTLE	2F7AA0		0	6	
+BATH	Coconut hair oil small packet	தேங்காய் எண்ணெய் சின்ன பாக்கெட்			P	SARAM	2F7AA0	SARAM:10	0	10	
+BATH	Hair dye sachet	ஹேர் டை பாக்கெட்			P	SARAM	2A2629	SARAM:10	1	10	
+BATH	Henna powder	மருதாணிப் பொடி		100 g	P	BAG	4A6E2E		0	3	
+BATH	Bath turmeric powder	பூசு மஞ்சள் தூள்		50 g	P	BAG	C2921A		0	5	
+BATH	Kasthuri turmeric	கஸ்தூரி மஞ்சள்		50 g	P	BAG	B8861E		0	3	
+BATH	Bathing powder	குளியல் பொடி		100 g	P	BAG	7A7A3A		0	3	
+BATH	Face powder	முகப் பவுடர்			P	BOTTLE	A8687E		0	4	
+BATH	Fairness cream small packet	ஃபேஸ் கிரீம் சின்ன பாக்கெட்			P	SARAM	B07A8A	SARAM:12	1	12	
+BATH	Cold cream	கோல்டு கிரீம்			P	JAR	4F7FA8		1	3	
+BATH	Body lotion	பாடி லோஷன்		100 ml	P	BOTTLE	7FA0B8		1	3	
+BATH	Hand wash	ஹேண்ட் வாஷ்		200 ml	P	BOTTLE	3A8A5E		0	3	
+BATH	Toothpaste	டூத் பேஸ்ட்		100 g	P	BOX	A32A2E		1	5	
+BATH	Toothpaste	டூத் பேஸ்ட்		200 g	P	BOX	A32A2E		1	3	
+BATH	Colgate	கோல்கேட்	Colgate	100 g	P	BOX	A8262C		1	6	
+BATH	Close-Up	குளோஸ்-அப்	Close-Up		P	BOX	9A2430		1	4	
+BATH	Pepsodent	பெப்சோடென்ட்	Pepsodent		P	BOX	2F5F9E		1	4	
+BATH	Dabur Red paste	டாபர் ரெட் பேஸ்ட்	Dabur		P	BOX	8E2A22		1	4	
+BATH	Toothpaste small packet	டூத் பேஸ்ட் சின்ன பாக்கெட்			P	SARAM	A32A2E	SARAM:12	1	12	
+BATH	Tooth powder	பல்பொடி		100 g	P	BOTTLE	A85A6A		0	3	
+BATH	Toothbrush	டூத் பிரஷ்			P	BOX	3A7A9A	DOZEN:12	0	6	
+BATH	Tongue cleaner	நாக்கு வழிப்பான்			P	BOX	7F8E98	DOZEN:12	0	4	
+BATH	Shaving cream	ஷேவிங் கிரீம்			P	BOX	2F6A6E		1	3	
+BATH	Razor	ஷேவிங் ரேசர்			P	SARAM	3F5F8A	SARAM:12	0	12	
+BATH	Razor blade	பிளேடு			P	BOX	3A5A7A	PACKET:5	0	10	
+BATH	Comb	சீப்பு			P	BOX	4A3A34		0	5	
+BATH	Hair band	ரப்பர் பேண்ட்			P	BAG	4E4A5A		0	10	
+BATH	Safety pins	சேஃப்டி பின்			P	BAG	6F7B85		0	5	
+BATH	Kumkum stickers	ஸ்டிக்கர் பொட்டு			P	BAG	9A2A44		0	10	
+BATH	Nail polish	நெயில் பாலிஷ்			P	BOTTLE	A32A4E		0	3	
+BATH	Eye kajal	கண் மை			P	BOX	26242A		1	3	
+BATH	Bath scrubber	குளியல் நார்			P	BAG	8A9A6A		0	4	
+BATH	Cotton	பஞ்சு			P	BAG	7FA0B5		0	4	
+WASH	Washing soap	துணி சோப்பு			P	BOX	2F6FA0		0	10	
+WASH	Yellow washing soap	மஞ்சள் பார் சோப்பு			P	BOX	B8962A		0	6	
+WASH	Washing powder	துணி பவுடர்		500 g	P	BAG	2F6A9A		0	6	
+WASH	Washing powder	துணி பவுடர்		1 kg	P	BAG	2F6A9A		0	6	
+WASH	Washing powder sachet	துணி பவுடர் சின்ன பாக்கெட்			P	SARAM	2F6A9A	SARAM:12	0	12	
+WASH	Surf Excel	சர்ஃப் எக்செல்	Surf Excel	500 g	P	BAG	2F4F9A		0	4	
+WASH	Surf Excel sachet	சர்ஃப் எக்செல் சின்ன பாக்கெட்	Surf Excel		P	SARAM	2F4F9A	SARAM:12	0	12	
+WASH	Surf Excel bar	சர்ஃப் எக்செல் சோப்பு	Surf Excel		P	BOX	2F4F9A		0	6	
+WASH	Rin bar	ரின் சோப்பு	Rin		P	BOX	2A7AA8		0	6	
+WASH	Rin powder	ரின் பவுடர்	Rin	500 g	P	BAG	2A7AA8		0	4	
+WASH	Ariel	ஏரியல்	Ariel	500 g	P	BAG	3A7A4A		0	3	
+WASH	Tide	டைட்	Tide	500 g	P	BAG	C0681E		0	3	
+WASH	Power soap	பவர் சோப்பு	Power		P	BOX	2A5A9A		0	6	
+WASH	Arasan soap	அரசன் சோப்பு	Arasan		P	BOX	B07A1E		0	6	
+WASH	Wheel powder	வீல் பவுடர்	Wheel	500 g	P	BAG	3A8A4E		0	4	
+WASH	Liquid detergent	லிக்விட் டிடர்ஜென்ட்		500 ml	P	BOTTLE	3F6FB0		0	3	
+WASH	Washing soda	சலவை சோடா		500 g	P	BAG	7F95A5		0	3	
+WASH	Bleaching powder	பிளீச்சிங் பவுடர்		500 g	P	BAG	4A8A92		0	3	
+WASH	Fabric blue	சொட்டு நீலம்			P	BOTTLE	23409A		0	4	
+WASH	Ujala	உஜாலா	Ujala		P	BOTTLE	4A3A9A		0	4	
+WASH	Fabric conditioner sachet	கம்ஃபோர்ட் பாக்கெட்	Comfort		P	SARAM	4F86B5	SARAM:12	0	12	
+WASH	Starch powder	கஞ்சிப் பவுடர்		200 g	P	BAG	8A9AA5		0	3	
+WASH	Washing brush	துணி பிரஷ்			P	BOX	2F6A8E		0	3	
+WASH	Clothes pegs	துணி கிளிப்			P	BAG	A34A4A	DOZEN:12	0	12	
+WASH	Clothes line rope	கொடிக் கயிறு			P	BAG	4A7A5A		0	3	
+CLEAN	Dishwash bar	பாத்திரம் கழுவும் சோப்பு			P	BOX	3A8A4A		0	10	
+CLEAN	Vim bar	விம் சோப்பு	Vim		P	BOX	4A8A2A		0	10	
+CLEAN	Exo bar	எக்ஸோ சோப்பு	Exo		P	BOX	2F7A5A		0	4	
+CLEAN	Dishwash liquid	பாத்திரம் கழுவும் லிக்விட்		250 ml	P	BOTTLE	8A9A22		0	4	
+CLEAN	Dishwash powder	பாத்திரம் தேய்க்கும் பவுடர்		500 g	P	BAG	3F7A5A		0	4	
+CLEAN	Steel scrubber	ஸ்டீல் நார்			P	BAG	7A858E		0	10	
+CLEAN	Green scrubber	பச்சை ஸ்க்ரப்பர்			P	BAG	2F7A42		0	10	
+CLEAN	Coir scrubber	தேங்காய் நார்			P	BAG	8A5F34		0	5	
+CLEAN	Phenyl	பினாயில்		500 ml	P	BOTTLE	2A2A30		0	4	
+CLEAN	White phenyl	வெள்ளை பினாயில்		1 litre	P	BOTTLE	9FB0B8		0	4	
+CLEAN	Floor cleaner	தரை துடைக்கும் லிக்விட்		500 ml	P	BOTTLE	A84A6E		0	4	
+CLEAN	Lizol	லைசால்	Lizol	500 ml	P	BOTTLE	B8861E		0	4	
+CLEAN	Toilet cleaner	டாய்லெட் கிளீனர்		500 ml	P	BOTTLE	2F4F92		0	4	
+CLEAN	Harpic	ஹார்பிக்	Harpic	500 ml	P	BOTTLE	23479A		0	4	
+CLEAN	Bathroom acid	பாத்ரூம் ஆசிட்		500 ml	P	BOTTLE	9A6A1E		0	4	
+CLEAN	Glass cleaner	கண்ணாடி கிளீனர்		500 ml	P	BOTTLE	3A8AB5		0	2	
+CLEAN	Room freshener	ரூம் ஃப்ரெஷ்னர்			P	BOTTLE	7A5A9A		0	2	
+CLEAN	Naphthalene balls	அந்து உருண்டை		100 g	P	BAG	8E9BA5		0	4	
+CLEAN	Toilet brush	டாய்லெட் பிரஷ்			P	BOX	4A6A9A		0	2	
+CLEAN	Broom	விளக்குமாறு			P	BOX	8E7240	BUNDLE:10	0	5	
+CLEAN	Coconut broom	தென்னந் துடைப்பம்			P	BOX	6E5230	BUNDLE:10	0	5	
+CLEAN	Mop	மாப்			P	BOX	3F7A92		0	2	
+CLEAN	Cleaning cloth	துடைக்கும் துணி			P	BAG	A8783A		0	4	
+CLEAN	Dust pan	குப்பை முறம்			P	BOX	9A3A3A		0	2	
+CLEAN	Garbage bags	குப்பைப் பை			P	BAG	2E3238		0	4	
+CLEAN	Mosquito coil	கொசுவர்த்திச் சுருள்			P	BOX	3A7A3A		0	10	
+CLEAN	Mosquito liquid refill	கொசு லிக்விட் ரீஃபில்			P	BOTTLE	A33A2A		0	5	
+CLEAN	Good Knight refill	குட் நைட் ரீஃபில்	Good Knight		P	BOTTLE	A32A2E		0	5	
+CLEAN	Mosquito bat	கொசு பேட்			P	BOX	A8562A		0	2	
+CLEAN	Cockroach spray	கரப்பான் ஸ்பிரே			P	BOTTLE	8E2A22		0	2	
+CLEAN	Ant chalk	எறும்பு சாக்பீஸ்			P	BOX	B5A55A		0	5	
+CLEAN	Rat glue pad	எலி அட்டை			P	BOX	6A5A3E		0	3	
+POOJA	Incense sticks	ஊதுபத்தி			P	BOX	8A2E4A	DOZEN:12	0	12	
+POOJA	Cycle incense sticks	சைக்கிள் ஊதுபத்தி	Cycle		P	BOX	2F5F8A	DOZEN:12	0	12	
+POOJA	Camphor	சூடம்		25 g	P	BOX	7FA5B8		0	6	
+POOJA	Camphor small packet	சூடம் சின்ன பாக்கெட்			P	BAG	7FA5B8		0	20	
+POOJA	Sambrani	சாம்பிராணி		50 g	P	BOX	6A5240		0	4	
+POOJA	Cup sambrani	கப் சாம்பிராணி			P	BOX	5A4236	PACKET:12	0	12	
+POOJA	Dhoop sticks	தூபம்			P	BOX	4A3630		0	5	
+POOJA	Lamp wicks	விளக்குத் திரி			P	BAG	B5B0A2		0	10	
+POOJA	Lamp oil	விளக்கு எண்ணெய்		500 ml	P	BOTTLE	B07A1A		0	5	
+POOJA	Vibuthi	விபூதி			P	BAG	9A9EA2		0	10	
+POOJA	Kumkum	குங்குமம்			P	BAG	A81F2A		0	10	
+POOJA	Sandal powder	சந்தனப் பொடி			P	BAG	B08A5A		0	5	
+POOJA	Turmeric for pooja	பூஜை மஞ்சள்			P	BAG	C2921A		0	10	
+POOJA	Areca nut	கொட்டைப் பாக்கு			P	BAG	7A4A30		0	10	
+POOJA	Betel leaves	வெற்றிலை			P	BAG	2F6A34	BUNDLE:100	0	50	
+POOJA	Coconut for pooja	பூஜைத் தேங்காய்			P	SACK	6A4A30		0	5	
+POOJA	Rose water	பன்னீர்		100 ml	P	BOTTLE	B0607A		0	3	
+POOJA	Clay lamp	அகல் விளக்கு			P	BOX	9A4A2A	DOZEN:12	0	24	
+POOJA	Sacred thread	பூணூல்			P	BAG	B5A56A		0	5	
+POOJA	Yellow thread	மஞ்சள் கயிறு			P	BAG	C09A22		0	10	
+POOJA	Kolam powder	கோலப் பொடி		1 kg	P	BAG	A5A9AD		0	5	
+POOJA	Colour kolam powder	கலர் கோலப் பொடி			P	BAG	A33A6A		0	10	
+POOJA	Homam sticks	ஹோம குச்சி			P	BAG	6E4A2A		0	3	
+POOJA	Mango leaf garland	மாவிலைத் தோரணம்			P	BAG	3A6E34		0	2	
+STATIONERY	Ball pen blue	நீல பேனா			P	BOX	234F9A	BOX:20	0	10	
+STATIONERY	Ball pen black	கருப்பு பேனா			P	BOX	2A2C32	BOX:20	0	10	
+STATIONERY	Ball pen red	சிவப்பு பேனா			P	BOX	A3262A	BOX:20	0	5	
+STATIONERY	Pencil	பென்சில்			P	BOX	B0842A	BOX:10	0	10	
+STATIONERY	Eraser	ரப்பர்			P	BOX	A5B0B8	BOX:20	0	10	
+STATIONERY	Sharpener	ஷார்ப்னர்			P	BOX	3A7A8E	BOX:20	0	10	
+STATIONERY	Scale	ஸ்கேல்		15 cm	P	BOX	8A9AA5		0	5	
+STATIONERY	Scale	ஸ்கேல்		30 cm	P	BOX	8A9AA5		0	5	
+STATIONERY	Geometry box	ஜியோமெட்ரி பாக்ஸ்			P	BOX	2F5A8E		0	2	
+STATIONERY	Ruled notebook	கோடு போட்ட நோட்டு			P	BOX	2F5F92	DOZEN:12	0	6	
+STATIONERY	Unruled notebook	கோடு போடாத நோட்டு			P	BOX	4A7A5A	DOZEN:12	0	6	
+STATIONERY	Four line notebook	நாலு கோடு நோட்டு			P	BOX	A3602A	DOZEN:12	0	6	
+STATIONERY	Square line notebook	கட்டம் போட்ட நோட்டு			P	BOX	8A3A4A	DOZEN:12	0	6	
+STATIONERY	Long size notebook	லாங் சைஸ் நோட்டு			P	BOX	5A4A8A	DOZEN:12	0	6	
+STATIONERY	Drawing book	டிராயிங் நோட்டு			P	BOX	B0642A		0	3	
+STATIONERY	Record note	ரெக்கார்டு நோட்டு			P	BOX	5E3A2E		0	3	
+STATIONERY	Pocket notebook	பாக்கெட் நோட்டு			P	BOX	7A2A2E		0	5	
+STATIONERY	Bill book	பில் புக்			P	BOX	7E8A92		0	3	
+STATIONERY	Crayons	கிரேயான்ஸ்			P	BOX	A8462A		0	4	
+STATIONERY	Colour pencils	கலர் பென்சில்			P	BOX	3A7A4A		0	4	
+STATIONERY	Sketch pens	ஸ்கெட்ச் பென்			P	BOX	8A3A7A		0	4	
+STATIONERY	Water colours	வாட்டர் கலர்			P	BOX	2F7A9A		0	2	
+STATIONERY	Chart paper	சார்ட் பேப்பர்			P	BOX	B5892A		0	10	
+STATIONERY	A4 paper	ஏ4 பேப்பர்			P	BOX	A8B2BA	PACKET:500	0	100	
+STATIONERY	Brown cover	பிரவுன் கவர்			P	BOX	8A623A		0	5	
+STATIONERY	Name labels	லேபிள்			P	BAG	A34A5A		0	5	
+STATIONERY	Glue stick	குளூ ஸ்டிக்			P	BOX	B0A02A		1	4	
+STATIONERY	Gum bottle	கம் பாட்டில்			P	BOTTLE	A8742A		1	4	
+STATIONERY	Fevicol	ஃபெவிகால்	Fevicol		P	BOTTLE	23509A		1	3	
+STATIONERY	Fevikwik	ஃபெவிக்விக்	Fevikwik		P	SARAM	B8961E	SARAM:10	1	10	
+STATIONERY	Cello tape	செல்லோ டேப்			P	BOX	A5925A		0	5	
+STATIONERY	Scissors	கத்தரிக்கோல்			P	BOX	3E464E		0	2	
+STATIONERY	Stapler pins	ஸ்டேப்ளர் பின்			P	BOX	6F7C88		0	4	
+STATIONERY	Marker pen	மார்க்கர் பென்			P	BOX	2A2A30	BOX:10	0	4	
+STATIONERY	Envelope	தபால் கவர்			P	BAG	B09A6A		0	20	
+BABY	Baby diaper small	குழந்தை டயப்பர் (சிறியது)			P	BAG	4F9AA8		0	10	
+BABY	Baby diaper medium	குழந்தை டயப்பர் (நடுத்தரம்)			P	BAG	4F8AB5		0	10	
+BABY	Baby diaper large	குழந்தை டயப்பர் (பெரியது)			P	BAG	5F74B0		0	10	
+BABY	Baby soap	குழந்தை சோப்பு			P	BOX	A8748A		1	3	
+BABY	Baby powder	குழந்தை பவுடர்		100 g	P	BOTTLE	7FA8C0		1	3	
+BABY	Baby oil	குழந்தை எண்ணெய்		100 ml	P	BOTTLE	B5984A		1	3	
+BABY	Baby shampoo	குழந்தை ஷாம்பு		100 ml	P	BOTTLE	B8982E		1	3	
+BABY	Baby wipes	குழந்தை வைப்ஸ்			P	BAG	5FA090		1	3	
+BABY	Baby cereal	குழந்தை உணவு		300 g	P	BOX	5A8A4A		1	3	
+BABY	Cerelac	செரிலாக்	Cerelac	300 g	P	BOX	2F6A9A		1	3	
+BABY	Feeding bottle	பால் பாட்டில்			P	BOTTLE	6A9AC0		0	2	
+BABY	Feeding bottle nipple	பால் பாட்டில் நிப்பிள்			P	BOX	B5906A		0	3	
+BABY	Sanitary pads	நாப்கின்			P	BAG	7A4A8A		0	6	
+BABY	Sanitary pads extra large	நாப்கின் (XL)			P	BAG	4A3A7A		0	6	
+BABY	Whisper	விஸ்பர்	Whisper		P	BAG	3F6A4A		0	6	
+BABY	Stayfree	ஸ்டேஃப்ரீ	Stayfree		P	BAG	2F6FA0		0	6	
+BABY	Adult diaper	பெரியவர்கள் டயப்பர்			P	BAG	4A6A7A		0	2	
+BABY	Cotton buds	காது குடையும் பஞ்சு			P	JAR	8AA5B5		0	3	
+HOME	Matchbox	தீப்பெட்டி			P	BOX	A8421E	BUNDLE:10	0	20	
+HOME	Candle	மெழுகுவர்த்தி			P	BOX	A8A290	PACKET:6	0	12	
+HOME	Gas lighter	கேஸ் லைட்டர்			P	BOX	3A4A5A		0	3	
+HOME	AA battery	பென்சில் பேட்டரி (AA)			P	BOX	2A3A6A	BOX:10	1	10	
+HOME	AAA battery	சின்ன பென்சில் பேட்டரி (AAA)			P	BOX	7A2A2A	BOX:10	1	10	
+HOME	D battery	பெரிய டார்ச் பேட்டரி			P	BOX	A3301E		1	6	
+HOME	Button cell	பட்டன் செல்			P	BOX	8A949C		1	5	
+HOME	LED bulb	எல்.இ.டி. பல்பு		9 W	P	BOX	4F86A8		0	4	
+HOME	LED bulb	எல்.இ.டி. பல்பு		12 W	P	BOX	4F86A8		0	3	
+HOME	Night lamp bulb	நைட் லேம்ப் பல்பு			P	BOX	8A5A9A		0	3	
+HOME	Tube light	டியூப் லைட்			P	BOX	7F95A2		0	2	
+HOME	Plug top	பிளக்			P	BOX	4A4E54		0	3	
+HOME	Insulation tape	இன்சுலேஷன் டேப்			P	BOX	26282C		0	3	
+HOME	Extension box	எக்ஸ்டென்ஷன் பாக்ஸ்			P	BOX	6E7A84		0	1	
+HOME	Torch light	டார்ச் லைட்			P	BOX	3A3E46		0	2	
+HOME	Padlock	பூட்டு			P	BOX	8E7A3A		0	2	
+HOME	Thread reel	நூல் கண்டு			P	BOX	7A3A5A		0	5	
+HOME	Needles	ஊசி			P	BAG	7F8C96		0	5	
+HOME	Jute twine	சணல்			P	BOX	9A7A4A		0	3	
+HOME	Coconut coir rope	தேங்காய் நார் கயிறு			P	BOX	7A5A34		0	3	
+HOME	Aluminium foil	அலுமினியம் ஃபாயில்			P	BOX	8A969E		0	3	
+HOME	Tissue paper	டிஷ்யூ பேப்பர்			P	BOX	8AAABB		0	4	
+HOME	Areca leaf plate	பாக்கு மட்டைத் தட்டு			P	BOX	A88456	PACKET:25	0	25	
+HOME	Cloth bag	துணிப் பை			P	BAG	A5814A		0	10	
+HOME	Tea strainer	டீ வடிகட்டி			P	BOX	6F7E88		0	3	
+HOME	Coconut scraper	தேங்காய் துருவி			P	BOX	5E666E		0	2	
+HOME	Peeler	தோல் சீவி			P	BOX	8A3A2E		0	3	
+HOME	Kitchen knife	கத்தி			P	BOX	4A545C		0	3	
+HOME	Playing cards	சீட்டுக் கட்டு			P	BOX	8A2A2E		0	2	
+HOME	Rubber ball	ரப்பர் பந்து			P	BOX	A83A2A		0	4	
+HOME	Balloon	பலூன்			P	BAG	A8465A	PACKET:50	0	20	

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_title">Say it</string>
+    <string name="voice_tap">Tap and speak</string>
+    <string name="voice_again">Speak again</string>
+    <string name="voice_type">Or type here</string>
+    <string-array name="voice_examples">
+        <item>Ravi 2 milk credit</item>
+        <item>half kilo sugar</item>
+        <item>Ravi gave 500</item>
+        <item>sugar price?</item>
+    </string-array>
+    <string name="voice_ok">OK</string>
+    <string name="voice_change">Change</string>
+    <string name="voice_lost">I did not understand</string>
+    <string name="voice_lost_try">Say it like this</string>
+    <string name="voice_one">Say one item at a time</string>
+    <string name="voice_who">Who is it?</string>
+    <string name="voice_which">Which %s?</string>
+    <string name="voice_which_item">Which item?</string>
+    <string name="voice_no_item">%s is not in the shop list</string>
+    <string name="voice_no_person">%s is not in the book</string>
+    <string name="voice_add_person">Add %s</string>
+    <string name="voice_new">New name</string>
+    <string name="voice_other_person">Someone else</string>
+    <string name="voice_other_item">Another item</string>
+    <string name="voice_how_much">How much?</string>
+    <string name="voice_money">How many rupees?</string>
+    <string name="voice_direction">Took or gave?</string>
+    <string name="voice_direction_supplier">To pay, or paid?</string>
+    <string name="voice_advance_of">advance %s</string>
+    <string name="voice_took">Took on credit</string>
+    <string name="voice_gave">Gave money</string>
+    <string name="voice_we_owe">We must pay</string>
+    <string name="voice_we_paid">We paid</string>
+    <string name="voice_balance">Owes %s</string>
+    <string name="voice_balance_after">Owes %1$s → %2$s</string>
+    <string name="voice_supplier_balance">We owe %s</string>
+    <string name="voice_supplier_balance_after">We owe %1$s → %2$s</string>
+    <string name="voice_supplier">Supplier</string>
+    <string name="voice_over_limit">Over the limit of %s</string>
+    <string name="voice_cost">Bought for</string>
+    <string name="voice_cost_add">Add buying price</string>
+    <string name="voice_expense">Expense</string>
+    <string name="voice_asked">Customers asked for</string>
+    <string name="voice_do_credit">Write credit %s</string>
+    <string name="voice_do_sold">Sold %s</string>
+    <string name="voice_do_got">Got %s</string>
+    <string name="voice_do_bill">Write %s to pay</string>
+    <string name="voice_do_paid">Paid %s</string>
+    <string name="voice_do_stock">Add %s</string>
+    <string name="voice_do_expense">Write expense %s</string>
+    <string name="voice_do_asked">Note it down</string>
+    <string name="voice_saved">Saved: %s</string>
+    <string name="voice_failed">Could not save. Try again</string>
+    <string name="voice_in_stock">In stock</string>
+    <string name="voice_finished">Finished</string>
+    <string name="voice_unknown_stock">Not counted yet</string>
+    <string name="voice_left">Stock %s</string>
+    <string name="voice_no_debt">Owes nothing</string>
+    <string name="voice_we_no_debt">We owe nothing</string>
+    <string name="voice_advance">Advance</string>
+    <string name="voice_must_give">Must give</string>
+    <string name="voice_must_pay">We must pay</string>
+    <string name="voice_open_book">Open the book</string>
+    <string name="voice_open_item">Open the item</string>
+    <string name="voice_add_item">Add this item</string>
+    <string name="voice_note_ask">Note as asked for</string>
+    <string name="voice_today_sales">Sales today</string>
+    <string name="voice_at_least">At least</string>
+    <string name="voice_at_least_why">Only what was entered. Close the day for the real total.</string>
+    <string name="voice_stocked">Added</string>
+    <string name="voice_expiry_ask">Is there a date on the pack?</string>
+    <string name="voice_expiry">Read the date</string>
+    <string name="voice_expiry_skip">No date</string>
+    <string name="voice_per_kg">1 kg</string>
+    <string name="voice_per_litre">1 litre</string>
+    <string name="voice_say_price">%1$s, %2$s rupees</string>
+    <string name="voice_say_price_kg">%1$s, %2$s rupees a kilo</string>
+    <string name="voice_say_price_litre">%1$s, %2$s rupees a litre</string>
+    <string name="voice_say_no_price">%s has no price yet</string>
+    <string name="voice_say_stock">Yes. %1$s, %2$s</string>
+    <string name="voice_say_finished">%s is finished</string>
+    <string name="voice_say_unknown">%s is not counted yet</string>
+    <string name="voice_say_owes">%1$s owes %2$s rupees</string>
+    <string name="voice_say_we_owe">We owe %1$s %2$s rupees</string>
+    <string name="voice_say_no_debt">Nothing to settle with %s</string>
+    <string name="voice_say_advance">%1$s has %2$s rupees advance</string>
+    <string name="voice_say_today">Sales today, %s rupees</string>
+    <string name="voice_say_today_least">Sales today, at least %s rupees</string>
+</resources>

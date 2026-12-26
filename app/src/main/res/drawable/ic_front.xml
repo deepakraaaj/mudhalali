@@ -1,0 +1,8 @@
+<!-- The mudhalali's hair, eyes and moustache in one colour, for phones that tint their icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="1080" android:viewportHeight="1080">
+    <path android:fillColor="#FFFFFF" android:pathData="M290,540C262,330 380,232 560,232C730,232 812,340 790,540C772,520 764,470 752,440C640,446 500,424 440,366C420,430 340,440 326,470C314,496 306,520 290,540Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M446,524a40,40 0,1 0,0.1 0zM634,524a40,40 0,1 0,0.1 0z" />
+    <group android:translateX="540" android:translateY="722" android:scaleX="1.1" android:scaleY="1.1">
+        <path android:fillColor="#FFFFFF" android:pathData="M0,-22C-30,-58 -92,-52 -118,-14C-134,8 -158,10 -176,-6C-170,46 -118,66 -72,56C-36,50 -10,34 0,14C10,34 36,50 72,56C118,66 170,46 176,-6C158,10 134,8 118,-14C92,-52 30,-58 0,-22Z" />
+    </group>
+</vector>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#17212B</color>
+    <color name="logo">#FFC91F</color>
+    <color name="wall">#EEF1F4</color>
+    <style name="Theme.Kadai" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/wall</item>
+        <item name="android:colorAccent">@color/ink</item>
+    </style>
+</resources>
