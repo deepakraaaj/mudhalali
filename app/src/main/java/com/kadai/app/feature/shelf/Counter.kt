@@ -165,9 +165,16 @@ fun CounterScreen(nav: NavController) {
 }
 
 @Composable
-fun CounterContent(items: List<Counter>?, language: String, onBack: () -> Unit, open: (String) -> Unit, onItem: (Counter) -> Unit) = Page(stringResource(R.string.counter_title), onBack, Modifier.fillMaxSize()) {
+fun CounterContent(items: List<Counter>?, language: String, onBack: () -> Unit, open: (String) -> Unit, onItem: (Counter) -> Unit) = Page(
+    stringResource(R.string.counter_title), onBack, Modifier.fillMaxSize(),
+    { IconButton({ open(Go.pick(Aisle.SWEET.name)) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Add, stringResource(R.string.shelf_add_goods), Modifier.size(30.dp)) } },
+) {
     if (items == null) return@Page
-    if (items.isEmpty()) return@Page Empty(stringResource(R.string.counter_none), pose = Pose.POINT, action = stringResource(R.string.shelf_from_list)) { open(Go.pick(Aisle.SNACK.name)) }
+    if (items.isEmpty()) return@Page Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(12.dp)) {
+        Empty(stringResource(R.string.counter_none), pose = Pose.POINT)
+        BigButton(stringResource(R.string.counter_add_candy), { open(Go.pick(Aisle.SWEET.name)) }, icon = Icons.Rounded.Add)
+        LineButton(stringResource(R.string.counter_add_chips), { open(Go.pick(search = "chips")) }, Modifier.fillMaxWidth(), Icons.Rounded.Add)
+    }
     LazyVerticalGrid(
         GridCells.Fixed(3), Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -206,6 +213,7 @@ fun CounterLine(items: List<Counter>, onClick: () -> Unit) = Row(
     CounterArt(PackShape.JAR, .6f, Color(0xFFC06A1E), Modifier.size(52.dp))
     Text(stringResource(R.string.counter_title), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
     Column(horizontalAlignment = Alignment.End) {
+        if (items.isEmpty()) Text("+ " + stringResource(R.string.shelf_add_brand), style = MaterialTheme.typography.titleSmall, color = Ink.brand)
         val fill = items.count { it.need == Need.FILL }
         val buy = items.count { it.need == Need.BUY }
         if (fill > 0) Text(stringResource(R.string.counter_to_fill, fill), style = MaterialTheme.typography.titleSmall, color = Ink.amberText)

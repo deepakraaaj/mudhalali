@@ -48,10 +48,17 @@ import com.kadai.app.R
 import com.kadai.app.data.Product
 import com.kadai.app.data.notCounted
 import com.kadai.app.feature.setup.Aisle
+import com.kadai.app.feature.setup.StarterItem
+import com.kadai.app.feature.setup.find
+import com.kadai.app.feature.setup.readBrands
+import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.shelfPrices
+import com.kadai.app.feature.setup.withBrands
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
+import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.Page
@@ -59,31 +66,38 @@ import com.kadai.app.ui.Pose
 import com.kadai.app.ui.names
 import com.kadai.app.ui.rememberListen
 import com.kadai.app.ui.stockText
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /** Where goods come into the shop: stock for what it has, and new items from a bill, a packet or the ready list. */
 @Composable
-fun AddScreen(nav: NavController) {
+fun AddScreen(nav: NavController, start: String = "") {
     val app = kadai()
     val groups by remember { app.db.shelf().groups() }.collectAsStateWithLifecycle(emptyList())
-    var search by rememberSaveable { mutableStateOf("") }
+    var search by rememberSaveable { mutableStateOf(start) }
     // Null while looking, so "not found" does not flash.
     var found by remember { mutableStateOf<List<Product>?>(null) }
+    var ready by remember { mutableStateOf(emptyList<StarterItem>()) }
     LaunchedEffect(search) {
         found = null
-        if (search.isNotBlank()) { delay(200); found = app.shop.find(search, 30) }
+        if (search.isNotBlank()) {
+            delay(200)
+            ready = withContext(Dispatchers.IO) { withBrands(app.readStarter(), app.readBrands()).find(search, app.db.setup().names().shelfPrices()).take(40) }
+            found = app.shop.find(search, 30)
+        }
     }
     val listen = rememberListen { search = it.first() }
-    AddContent(groups, search, found, app.prefs.language, { search = it }, listen, { nav.popBackStack() }) { nav.navigate(it) }
+    AddContent(groups, search, found, app.prefs.language, { search = it }, listen, { nav.popBackStack() }, { nav.navigate(it) }, ready)
 }
 
 @Composable
 fun AddContent(
     groups: List<GroupCount>, search: String, found: List<Product>?, language: String,
-    onSearch: (String) -> Unit, onSpeak: () -> Unit, onBack: () -> Unit, open: (String) -> Unit,
+    onSearch: (String) -> Unit, onSpeak: () -> Unit, onBack: () -> Unit, open: (String) -> Unit, ready: List<StarterItem> = emptyList(),
 ) = Page(stringResource(R.string.shelf_goods), onBack, Modifier.fillMaxSize()) {
     SearchBox(search, onSearch, onSpeak, stringResource(R.string.shelf_stock_search), Modifier.padding(horizontal = 14.dp), Ink.paper)
-    if (search.isNotBlank()) Found(search.trim(), found, language, open) else LazyVerticalGrid(
+    if (search.isNotBlank()) Found(search.trim(), found, ready, language, open) else LazyVerticalGrid(
         GridCells.Fixed(3), Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -105,29 +119,41 @@ private fun Way(label: Int, icon: ImageVector, onClick: () -> Unit) = Column(
     Text(stringResource(label), style = MaterialTheme.typography.labelMedium, color = Ink.brand, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
 }
 
-/** The shop's own items. A tap goes to where stock is typed in. */
+/** The shop's own items first: a tap goes to where stock is typed in. Then what the ready list has, to put on the shelf. */
 @Composable
-private fun Found(search: String, found: List<Product>?, language: String, open: (String) -> Unit) = LazyColumn(
+private fun Found(search: String, found: List<Product>?, ready: List<StarterItem>, language: String, open: (String) -> Unit) = LazyColumn(
     Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
 ) {
     items(found.orEmpty(), { it.id }) { p ->
-        Row(
-            Modifier.clip(RoundedCornerShape(16.dp)).background(Ink.paper).clickable(onClickLabel = stringResource(R.string.shelf_add_stock), role = Role.Button) { open(Go.addStock(p.id)) }.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 8.dp),
-            Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-        ) {
-            PackArt(p, Modifier.size(52.dp))
-            Column(Modifier.weight(1f)) {
-                Text(listOf(p.names(language).first, p.sizeLabel).filter { it.isNotBlank() }.joinToString("  "), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(if (p.notCounted) stringResource(R.string.voice_unknown_stock) else stringResource(R.string.shelf_have, stockText(p)), style = MaterialTheme.typography.bodySmall, color = Ink.soft)
-            }
-            Icon(Icons.Rounded.Add, null, Modifier.size(28.dp), Ink.brand)
-        }
+        FoundRow(
+            p, listOf(p.names(language).first, p.sizeLabel).filter { it.isNotBlank() }.joinToString("  "),
+            if (p.notCounted) stringResource(R.string.voice_unknown_stock) else stringResource(R.string.shelf_have, stockText(p)), stringResource(R.string.shelf_add_stock),
+        ) { open(Go.addStock(p.id)) }
     }
-    if (found?.isEmpty() == true) item {
+    if (found != null && ready.isNotEmpty()) {
+        item { Text(stringResource(R.string.shelf_from_list), Modifier.padding(start = 4.dp, top = 6.dp), style = MaterialTheme.typography.titleMedium) }
+        items(ready, { "ready ${it.nameEn}" }) { i ->
+            FoundRow(i.product(), if (language == "ta") i.nameTa else i.nameEn, stringResource(i.aisle.label), stringResource(R.string.shelf_add_it)) { open(Go.pick(i.aisle.name, i.nameEn)) }
+        }
+        item { LineButton(stringResource(R.string.shelf_one_item), { open(Go.edit(name = search)) }, Modifier.fillMaxWidth(), Icons.Rounded.Edit) }
+    } else if (found?.isEmpty() == true) item {
         Column(Modifier.padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
             Mudhalali(Pose.ILLA)
             Text(stringResource(R.string.shelf_not_found, search), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
             BigButton(stringResource(R.string.shelf_add_it), { open(Go.edit(name = search)) }, icon = Icons.Rounded.Add)
         }
     }
+}
+
+@Composable
+private fun FoundRow(art: Product, name: String, under: String, does: String, onClick: () -> Unit) = Row(
+    Modifier.clip(RoundedCornerShape(16.dp)).background(Ink.paper).clickable(onClickLabel = does, role = Role.Button, onClick = onClick).fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+    Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+) {
+    PackArt(art, Modifier.size(52.dp))
+    Column(Modifier.weight(1f)) {
+        Text(name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(under, style = MaterialTheme.typography.bodySmall, color = Ink.soft)
+    }
+    Icon(Icons.Rounded.Add, null, Modifier.size(28.dp), Ink.brand)
 }

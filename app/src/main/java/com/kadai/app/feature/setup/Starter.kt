@@ -31,7 +31,14 @@ data class StarterItem(
     val aisle: Aisle, val nameEn: String, val nameTa: String, val brand: String, val size: String, val unit: SellUnit,
     val shape: PackShape, val color: Int, val packs: List<Pair<PackKind, Long>>, val trackExpiry: Boolean, val lowMilli: Long, val picture: String = "",
 ) {
-    private val words = "$nameEn $nameTa $brand $size".lowercase()
+    /** What people call the kind of thing, so "candy" finds Eclairs too. */
+    private val kind = when {
+        aisle == Aisle.SWEET && shape == PackShape.JAR -> "candy toffee mittai மிட்டாய்"
+        aisle == Aisle.SWEET && shape == PackShape.BOX && unit == SellUnit.PIECE -> "candy chocolate சாக்லேட்"
+        aisle == Aisle.SNACK && shape == PackShape.SARAM -> "chips சிப்ஸ்"
+        else -> ""
+    }
+    private val words = "$nameEn $nameTa $brand $size $kind".lowercase()
     fun matches(search: String) = rupeeSize(search).lowercase().split(' ').all { it in words }
     fun isIn(shelf: Set<String>) = shelfKey(nameEn, size) in shelf || shelfKey(nameTa, size) in shelf
 

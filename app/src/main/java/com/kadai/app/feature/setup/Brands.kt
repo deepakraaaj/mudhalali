@@ -114,6 +114,11 @@ fun ReadyList.itemOf(product: Product): Pair<String, List<String>> {
     return item to at?.value.orEmpty() + item + product.nameEn
 }
 
+/** What [search] finds in the ready list, each name once, leaving out what is on the [shelf]. Names that begin with it come first. */
+fun ReadyList.find(search: String, shelf: Map<String, Long>): List<StarterItem> = PickState(all, search = search, families = families, hidden = hidden).visible.map { all[it] }
+    .filter { it.priceIn(shelf) == null }.distinctBy { it.nameEn }
+    .sortedBy { item -> listOf(item.nameEn, item.nameTa).none { name -> name.lowercase().split(' ').any { it.startsWith(search.trim().lowercase().substringBefore(' ')) } } }
+
 /** One brand in one size: [product] when the shop has it, otherwise [starter], ready to add. */
 class Option(val size: String, val brand: String, val product: Product?, val starter: StarterItem?) {
     val key = sizeKey(size)

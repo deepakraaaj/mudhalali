@@ -18,7 +18,8 @@ object Go {
     fun findPhoto(id: Long) = "findPhoto/$id"
     const val COUNT = "count"
     /** Where stock and new items come in. */
-    const val ADD = "add"
+    const val ADD = "add?search={search}"
+    fun add(search: String = "") = "add?search=${Uri.encode(search)}"
     const val ASKS = "asks"
     /** Jars and boxes on the counter and strips on hooks: what to fill, what to buy. */
     const val COUNTER = "counter"
@@ -52,7 +53,7 @@ object Go {
     // Setup
     const val WELCOME = "welcome"
     /** The ready list of Tamil Nadu items to tap. */
-    const val PICK = "pick?aisle={aisle}"
-    fun pick(aisle: String = "") = "pick?aisle=$aisle"
+    const val PICK = "pick?aisle={aisle}&search={search}"
+    fun pick(aisle: String = "", search: String = "") = "pick?aisle=$aisle&search=${Uri.encode(search)}"
     const val SETTINGS = "settings"
 }

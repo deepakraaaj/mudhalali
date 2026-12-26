@@ -9,7 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.kadai.app.data.*
 import com.kadai.app.feature.edit.editScreens
-import com.kadai.app.feature.setup.setupScreens
+import com.kadai.app.feature.setup.*
 import com.kadai.app.feature.shelf.*
 import com.kadai.app.ui.Go
 import kotlinx.coroutines.runBlocking
@@ -61,6 +61,33 @@ class AddTest {
         // Back on the same page, ready for the next item.
         seen(hasText("Items and stock"))
         assertEquals(7_000L, runBlocking { app.db.products().get(id)!!.stockMilli })
+    }
+
+    @Test fun `typing can finds candy in the ready list, from both searches`() {
+        open(Go.SHELF)
+        seen(hasText("Jars and hanging packets") and hasText("+ Add"))
+        phone.onNode(hasSetTextAction()).performTextInput("can")
+        seen(hasText("Add it")); phone.onNodeWithText("Add it").performClick()
+        seen(hasText("Orange candy")); phone.photos(); phone.shot("add-candy")
+        phone.onNodeWithText("Orange candy").performClick()
+        seen(hasText("Orange candy") and isToggleable()); phone.photos(); phone.shot("add-candy-pick")
+        phone.onNode(hasText("Orange candy") and isToggleable()).performClick()
+        seen(hasText("Put on shelf (1)")); phone.onNodeWithText("Put on shelf (1)").performClick()
+        phone.waitUntil(5_000) { runBlocking { app.shop.find("orange candy") }.size == 1 }
+    }
+
+    @Test fun `candy, chocolate and chips find the brands too`() {
+        val ready = withBrands(app.readStarter(), app.readBrands())
+        fun found(text: String) = ready.find(text, emptyMap()).map { it.nameEn }
+        assertTrue(found("candy").containsAll(listOf("Orange candy", "Eclairs", "Pulse"))); assertEquals("candy", found("candy").first().substringAfterLast(' '))
+        assertTrue("Dairy Milk" in found("choco")); assertTrue(found("மிட்டாய்").size > 10)
+        assertTrue(found("chips").containsAll(listOf("Potato chips", "Masala puffs"))); assertTrue("Lays potato chips" in found("lays")); assertTrue("Kurkure masala puffs" in found("kurkure"))
+    }
+
+    @Test fun `the jars page leads to candy and chips when the shop has none`() {
+        open(Go.COUNTER); seen(hasText("Candy and chocolate")); phone.shot("counter-none")
+        phone.onNodeWithText("Lays, chips, Kurkure").performClick()
+        seen(hasText("Potato chips") and hasText("Lays, Bingo…")); seen(hasText("Kurkure", substring = true)); phone.photos(); phone.shot("counter-chips")
     }
 
     @Test fun `an item the shop does not have can be added from the search`() {

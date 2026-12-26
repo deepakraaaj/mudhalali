@@ -123,6 +123,5 @@
     <plurals name="setup_added"><item quantity="one">பொருள் அலமாரியில்</item><item quantity="other">பொருட்கள் அலமாரியில்</item></plurals>
     <plurals name="setup_backup_days"><item quantity="one">கடைசி பேக்கப்: %d நாள் முன்பு</item><item quantity="other">கடைசி பேக்கப்: %d நாள் முன்பு</item></plurals>
     <string name="setup_restore_here">இந்த போன்</string>
-    <string name="setup_brand_sizes">அளவு, பிராண்ட்</string>
     <string name="setup_have_some">%d இருக்கு</string>
 </resources>

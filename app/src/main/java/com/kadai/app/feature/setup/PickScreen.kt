@@ -127,6 +127,7 @@ data class PickState(
 class PickVm(private val app: KadaiApp, private val saved: SavedStateHandle) : ViewModel() {
     private val local = MutableStateFlow(PickState(
         chosen = saved.get<IntArray>("chosen")?.toSet().orEmpty(), aisle = Aisle.entries.firstOrNull { it.name == saved.get<String>("aisle") } ?: Aisle.RICE,
+        search = saved.get<String>("search").orEmpty(),
     ))
     private val items = flow { emit(withBrands(app.readStarter(), app.readBrands())) }.flowOn(Dispatchers.IO)
     private val shelf = combine(items, app.db.setup().watchNames()) { ready, names ->
@@ -226,7 +227,7 @@ fun PickScreen(
                 for (i in row) {
                     val family = state.families[i]
                     if (family == null) PickCell(state.all[i], i in state.chosen, i in state.onShelf, language, { onToggle(i) }, Modifier.weight(1f).fillMaxHeight())
-                    else FamilyCell(state.all[i], family.members.count { it in state.chosen }, family.members.count { it in state.onShelf }, language, { open = i }, Modifier.weight(1f).fillMaxHeight())
+                    else FamilyCell(state.all[i], family.rows.drop(1).take(2).joinToString(", ") { if (language == "ta") it.nameTa else it.nameEn } + if (family.rows.size > 3) "…" else "", family.members.count { it in state.chosen }, family.members.count { it in state.onShelf }, language, { open = i }, Modifier.weight(1f).fillMaxHeight())
                 }
                 repeat(3 - row.size) { Box(Modifier.weight(1f)) }
             }
@@ -267,14 +268,14 @@ private fun AisleRow(state: PickState, onAisle: (Aisle) -> Unit) {
 
 /** An item sold in many brands and sizes: a tap opens them instead of choosing one. */
 @Composable
-private fun FamilyCell(item: StarterItem, chosen: Int, onShelf: Int, language: String, onOpen: () -> Unit, modifier: Modifier) = Box(
+private fun FamilyCell(item: StarterItem, brands: String, chosen: Int, onShelf: Int, language: String, onOpen: () -> Unit, modifier: Modifier) = Box(
     modifier.clip(RoundedCornerShape(16.dp)).background(if (chosen > 0) Ink.brandSoft else Ink.paper).clickable(role = Role.Button, onClick = onOpen).padding(8.dp),
 ) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(88.dp), Alignment.Center) { PackArt(item.product(), Modifier.size(if (item.picture.isEmpty()) 56.dp else 88.dp)) }
         Text(if (language == "ta") item.nameTa else item.nameEn, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis)
         Text(
-            if (onShelf > 0) stringResource(R.string.setup_have_some, onShelf) else stringResource(R.string.setup_brand_sizes),
+            if (onShelf > 0) stringResource(R.string.setup_have_some, onShelf) else brands,
             style = MaterialTheme.typography.labelSmall, color = if (onShelf > 0) Ink.greenText else Ink.brand, textAlign = TextAlign.Center,
         )
     }

@@ -165,7 +165,7 @@ data class ShelfItem(val key: String, val product: Product)
 
 data class ShelfInfo(
     val today: Long, val counts: Map<ShelfFilter, Int> = emptyMap(), val offers: Map<Long, Long> = emptyMap(), val groups: List<GroupCount> = emptyList(),
-    val daily: List<Daily> = emptyList(), val counter: List<Counter> = emptyList(),
+    val daily: List<Daily> = emptyList(), val counter: List<Counter>? = null,
 )
 
 /** Where the owner is standing: one group (one brand of it), or everything a filter lets through. Null is the front, with all groups. */
@@ -275,7 +275,7 @@ fun ShelfContent(
                 else -> stringResource(place.filter.word())
             }
             Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            IconButton({ open(Go.ADD) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Add, stringResource(R.string.shelf_goods), Modifier.size(30.dp), Color.White) }
+            IconButton({ open(Go.add()) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Add, stringResource(R.string.shelf_goods), Modifier.size(30.dp), Color.White) }
             IconButton({ open(Go.SETTINGS) }, Modifier.size(48.dp)) { Icon(Icons.Rounded.Settings, stringResource(R.string.shelf_settings), Modifier.size(25.dp), Color.White) }
         }
         SearchBox(search, onSearch, onSpeak, stringResource(R.string.search), Modifier.padding(horizontal = 14.dp), Ink.paper)
@@ -293,7 +293,7 @@ fun ShelfContent(
     when {
         place == null && search.isBlank() -> Groups(info, language, onPlace, onPrice, open)
         items.itemCount > 0 || !loaded -> Items(items, info, search, place, language, open)
-        search.isNotBlank() -> NotFound(search.trim(), { open(Go.edit(name = search.trim())) }, onAsked)
+        search.isNotBlank() -> NotFound(search.trim(), { open(Go.add(search.trim())) }, onAsked)
         filter == ShelfFilter.SELL_FIRST -> Empty(stringResource(R.string.shelf_none_soon), pose = Pose.THUMB)
         filter == ShelfFilter.LOW -> Empty(stringResource(R.string.shelf_none_low), pose = Pose.THUMB)
         filter == ShelfFilter.FINISHED -> Empty(stringResource(R.string.shelf_none_finished), pose = Pose.THUMB)
@@ -355,12 +355,12 @@ private fun Groups(info: ShelfInfo, language: String, onPlace: (Place) -> Unit, 
             for (f in ShelfFilter.entries) FilterTile(f, info.counts[f], Modifier.weight(if (f == ShelfFilter.SELL_FIRST) 1.5f else 1f)) { onPlace(Place(filter = f)) }
         }
     }
-    if (info.counter.isNotEmpty()) item(span = { GridItemSpan(3) }) { CounterLine(info.counter) { open(Go.COUNTER) } }
+    if (info.counter != null) item(span = { GridItemSpan(3) }) { CounterLine(info.counter) { open(Go.COUNTER) } }
     val have = info.groups.associate { it.name to it.items }
     items(Aisle.entries.filter { it.name in have }, { it.name }, contentType = { 1 }) { aisle -> GroupTile(aisle, stringResource(aisle.label), have[aisle.name]) { onPlace(Place(aisle.name)) } }
     val other = info.groups.filter { g -> Aisle.entries.none { it.name == g.name } }
     items(other, { "other ${it.name}" }, contentType = { 1 }) { g -> GroupTile(null, stringResource(R.string.shelf_other_group), g.items) { onPlace(Place(g.name)) } }
-    item(span = { GridItemSpan(3) }) { LineButton(stringResource(R.string.shelf_add_goods), { open(Go.ADD) }, Modifier.fillMaxWidth(), Icons.Rounded.Add) }
+    item(span = { GridItemSpan(3) }) { LineButton(stringResource(R.string.shelf_add_goods), { open(Go.add()) }, Modifier.fillMaxWidth(), Icons.Rounded.Add) }
 }
 
 @Composable

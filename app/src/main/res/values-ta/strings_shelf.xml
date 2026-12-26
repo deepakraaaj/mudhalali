@@ -100,6 +100,8 @@
     <string name="shelf_daily_done">இன்றைய விலை எல்லாம் போட்டாச்சு</string>
     <string name="counter_title">டப்பா, தொங்கும் பாக்கெட்</string>
     <string name="counter_none">மிட்டாய் டப்பா, சாக்லேட் பெட்டி, தொங்கும் பாக்கெட் இங்கே வரும்</string>
+    <string name="counter_add_candy">மிட்டாய், சாக்லேட்</string>
+    <string name="counter_add_chips">லேஸ், சிப்ஸ், குர்குரே</string>
     <string name="counter_buy">வாங்கணும்</string>
     <string name="counter_fill">நிரப்புங்க</string>
     <string name="counter_ask">எவ்வளவு இருக்கு?</string>
