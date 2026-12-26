@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
@@ -171,16 +172,30 @@ fun CounterArt(counter: Counter, modifier: Modifier = Modifier, small: Boolean =
     }
 }
 
-/** The glass is two pictures, its inside and its front with the lid, and the toffees lie between them. Until it is [counted] a few lie at the bottom. */
+/** Sweets that are not wrapped look like themselves in the jar. Everything else is a wrapped toffee. */
+private fun Product.sweet(): String? {
+    val name = "$nameEn $nameTa".lowercase()
+    fun has(vararg words: String) = words.any { it in name }
+    return when {
+        has("groundnut candy", "peanut candy", "chikki", "கடலை மிட்டாய்") -> "nut"
+        has("sesame ball", "எள்ளுருண்டை", "எள் உருண்டை") -> "sesame"
+        has("puffed rice ball", "பொரி உருண்டை") -> "pori"
+        else -> null
+    }
+}
+
+/** The glass is two pictures, its inside and its front with the lid, and the sweets lie between them. Until it is [counted] a few lie at the bottom. */
 @Composable
 private fun Jars(product: Product, level: Float, behind: Int, counted: Boolean, modifier: Modifier) {
     val glass = picture("jar"); val front = picture("jar_front"); val floor = picture("shade_floor"); val edge = picture("shade_packet")
     val step = ceil(level * 8).toInt()
-    val pile = if (!counted) picture("jar_candy_2") else if (step > 0) picture("jar_candy_$step") else null
-    val whole = if (behind > 0) picture("jar_candy_8") else null
+    val sweet = product.sweet()
+    val inside = "jar_${sweet ?: "candy"}"
+    val pile = if (!counted) picture("${inside}_2") else if (step > 0) picture("${inside}_$step") else null
+    val whole = if (behind > 0) picture("${inside}_8") else null
     val own = product.photoPath ?: product.picture.ifEmpty { null }
     val label = own?.let { picture(it) }
-    val candy = tones(product)
+    val candy = if (sweet == null) tones(product) else null
     Canvas(modifier) {
         if (glass == null || front == null) return@Canvas
         val tall = minOf(size.height, size.width * glass.height / glass.width)
@@ -191,10 +206,22 @@ private fun Jars(product: Product, level: Float, behind: Int, counted: Boolean, 
             image(glass, at, box)
             if (inside != null) {
                 image(inside, at, box, filter = candy)
-                image(inside, at, box, filter = GLINT, blend = BlendMode.Plus)
+                if (candy != null) image(inside, at, box, filter = GLINT, blend = BlendMode.Plus)
             }
             image(front, at, box)
-            if (label != null) {
+            if (label != null && !label.hasAlpha) {
+                // A photo with its background still on it is a round sticker; as a square it looks like a broken picture.
+                val on = Offset(at.x + box.width * .53f, at.y + box.height * .69f); val round = box.width * .27f
+                drawCircle(Color.Black.copy(alpha = .22f), round * 1.03f, on + Offset(0f, box.height * .008f))
+                drawCircle(Color.White, round, on)
+                val r = round * .91f; val side = minOf(label.width, label.height)
+                clipPath(Path().apply { addOval(Rect(on, r)) }) {
+                    drawImage(
+                        label, IntOffset((label.width - side) / 2, (label.height - side) / 2), IntSize(side, side),
+                        IntOffset((on.x - r).toInt(), (on.y - r).toInt()), IntSize(ceil(r * 2).toInt() + 1, ceil(r * 2).toInt() + 1), filterQuality = FilterQuality.High,
+                    )
+                }
+            } else if (label != null) {
                 val fit = minOf(box.width * (if (label.width > label.height) .56f else .46f) / label.width, box.height * .29f / label.height)
                 val s = Size(label.width * fit, label.height * fit)
                 val on = Offset(at.x + box.width * .53f - s.width / 2, at.y + box.height * .69f - s.height / 2)

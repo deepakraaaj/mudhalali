@@ -196,9 +196,23 @@ class CounterTest {
     }
 
     private fun rack(name: String, wait: String) {
-        open(Go.group(name)); phone.photos(); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription(wait, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        open(Go.group(name.substringBefore("-"))); phone.photos(); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription(wait, substring = true)).fetchSemanticsNodes().isNotEmpty() }
         phone.photos(); phone.shot("rack-$name-${app.prefs.language}")
         phone.onAllNodes(hasScrollToIndexAction()).onLast().performTouchInput { swipeUp() }; phone.photos(); phone.shot("rack-$name-${app.prefs.language}-2")
+    }
+
+    @Test fun `sweets that are not wrapped look like themselves, and the owner's photo is a sticker`() {
+        add("Groundnut candy", PackShape.JAR, 100, 200, 0x9A5F2C, ta = "கடலை மிட்டாய்"); add("Sesame balls", PackShape.JAR, 100, 100, 0x4A3A34, ta = "எள்ளுருண்டை"); add("Puffed rice balls", PackShape.JAR, 50, 30, 0xB0895A, ta = "பொரி உருண்டை")
+        add("Orange candy", PackShape.JAR, 100, 80); add("Kamarkattu", PackShape.JAR, null, null, 0x5A3826)
+        val photo = java.io.File(app.cacheDir, "own.jpg").apply {
+            val b = android.graphics.Bitmap.createBitmap(600, 800, android.graphics.Bitmap.Config.ARGB_8888)
+            android.graphics.Canvas(b).apply { drawColor(0xFFF2EFE6.toInt()); drawCircle(300f, 400f, 190f, android.graphics.Paint().apply { color = 0xFF9A3B1E.toInt() }) }
+            outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
+        }
+        val nut = all().single { it.product.nameEn == "Groundnut candy" }.product
+        runBlocking { shop.saveProduct(nut.copy(photoPath = photo.path), shop.packs(nut.id).first()) }
+        rack("SWEET-real", "Groundnut candy")
+        open("product/${nut.id}?pack=0"); phone.photos(); phone.shot("jars-item-nut")
     }
 
     @Test fun `boxes and small ones in pictures`() {
