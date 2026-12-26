@@ -33,9 +33,9 @@ class CounterTest {
 
     @Before fun english() { app.prefs.language = "en" }
 
-    private fun add(name: String, shape: PackShape, full: Int?, pieces: Int?, color: Int = 0xC06A1E, category: String = "SWEET", size: String = "") = runBlocking {
+    private fun add(name: String, shape: PackShape, full: Int?, pieces: Int?, color: Int = 0xC06A1E, category: String = "SWEET", size: String = "", picture: String = "", brand: String = "") = runBlocking {
         val packs = listOfNotNull(full?.let { Pack(0, 0, PackKind.valueOf(shape.name), it * 1000L) })
-        shop.saveProduct(Product(nameEn = name, lowMilli = full?.let { it * 250L } ?: 20_000, shape = shape, category = category, sizeLabel = size, pricePaise = 1_00, color = color), packs).also { id -> if (pieces != null) shop.setCount(id, pieces * 1000L) }
+        shop.saveProduct(Product(nameEn = name, lowMilli = full?.let { it * 250L } ?: 20_000, shape = shape, category = category, sizeLabel = size, pricePaise = if (size.startsWith("₹")) size.drop(1).toLong() * 100 else 1_00, color = color, picture = picture, brand = brand), packs).also { id -> if (pieces != null) shop.setCount(id, pieces * 1000L) }
     }
     private fun all() = runBlocking { shop.counter().first() }
     private fun one(id: Long) = all().single { it.product.id == id }
@@ -154,4 +154,51 @@ class CounterTest {
             phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), lang, {}, {}) {} }; phone.waitForIdle(); phone.shot("jars-sheet-$lang")
         }
     }
+
+    @Test fun `one more strip hangs beside the first, and a new brand gets its own place`() {
+        fun rows() = rackRows(all()).map { row -> row.items.map { it.product.nameEn } }
+        val lays = add("Lays", PackShape.SARAM, 12, 12, category = "SNACK"); add("Orange candy", PackShape.JAR, 100, 50); add("Perk", PackShape.BOX, 12, 5)
+        assertEquals(listOf(listOf("Lays"), listOf("Orange candy", "Perk")), rows())
+        add("Bingo", PackShape.SARAM, 12, 24, category = "SNACK"); add("Kurkure", PackShape.SARAM, 12, 0, category = "SNACK")
+        assertEquals(listOf(listOf("Bingo", "Kurkure", "Lays"), listOf("Orange candy", "Perk")), rows())
+        runBlocking { shop.addStock(lays, 24_000) }
+        assertEquals("three strips need two places", listOf(listOf("Bingo", "Kurkure"), listOf("Lays"), listOf("Orange candy", "Perk")), rows())
+        runBlocking { shop.addStock(lays, 1200_000) }
+        assertEquals("never wider than the rod", listOf("Lays"), rows()[1])
+    }
+
+    @Test fun `on the rack each one is there once, and opens its page`() {
+        add("Lays", PackShape.SARAM, 12, 29, category = "SNACK", size = "₹10", brand = "Lays"); add("Bingo", PackShape.SARAM, 12, null, category = "SNACK", size = "₹10", brand = "Bingo")
+        add("Murukku", PackShape.BAG, null, 5, category = "SNACK")
+        open(Go.group("SNACK"))
+        fun cells(name: String) = phone.onAllNodes(hasContentDescription(name, substring = true)).fetchSemanticsNodes().size
+        phone.waitUntil(5_000) { cells("Murukku") == 1 && cells("Lays") == 1 && cells("Bingo") == 1 }
+        phone.onNode(hasContentDescription("2 saram", substring = true)).assertExists()
+        phone.onNodeWithText("Bingo").performClick(); phone.waitUntil(5_000) { cells("Lays") == 0 && cells("Bingo") == 1 }
+        phone.onNode(hasContentDescription("Bingo", substring = true)).performClick(); seen("Count")
+    }
+
+    private fun strips() {
+        add("Lays potato chips", PackShape.SARAM, 12, 29, 0xBE8A1E, "SNACK", "₹10", "lays", "Lays"); add("Bingo potato chips", PackShape.SARAM, 12, 12, 0xBE8A1E, "SNACK", "₹10", "bingo", "Bingo")
+        add("Kurkure masala puffs", PackShape.SARAM, 12, 20, 0xB5642A, "SNACK", "₹10", "kurkure", "Kurkure"); add("Too Yumm potato chips", PackShape.SARAM, 12, 5, 0xBE8A1E, "SNACK", "₹20", "too_yumm", "Too Yumm")
+        add("Bingo Mad Angles", PackShape.SARAM, 12, null, 0xB5642A, "SNACK", "₹5", "mad_angles", "Bingo"); add("Groundnut packet", PackShape.SARAM, 12, 9, 0x8A5A34, "SNACK"); add("Popcorn packet", PackShape.SARAM, 12, 0, 0xA8322E, "SNACK")
+        add("Murukku", PackShape.BAG, null, 5, category = "SNACK")
+    }
+
+    private fun jars() {
+        add("Alpenliebe", PackShape.JAR, 100, 263, 0xB0782A, picture = "alpenliebe"); add("Pulse", PackShape.JAR, 100, 120, 0x6E8A2A, picture = "pulse"); add("Mango Bite", PackShape.JAR, 100, 60, 0xC28A1C, picture = "mango_bite")
+        add("Orange candy", PackShape.JAR, 100, 80); add("Honey candy", PackShape.JAR, null, null, 0xB8402A); add("Coffee candy", PackShape.JAR, 100, 0, 0x5A3826); add("Boomer", PackShape.JAR, 100, 20, 0xB04A6A, picture = "boomer")
+        add("Dairy Milk", PackShape.BOX, 24, 20, 0x4A2F78, picture = "dairy_milk"); add("5 Star", PackShape.BOX, 24, 9, 0xA8821E, picture = "five_star"); add("Gems", PackShape.BOX, 12, 12, 0x8A3A7A)
+    }
+
+    private fun rack(name: String, wait: String) {
+        open(Go.group(name)); phone.photos(); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription(wait, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        phone.photos(); phone.shot("rack-$name-${app.prefs.language}")
+        phone.onAllNodes(hasScrollToIndexAction()).onLast().performTouchInput { swipeUp() }; phone.photos(); phone.shot("rack-$name-${app.prefs.language}-2")
+    }
+
+    @Test fun `strips in pictures`() { strips(); rack("SNACK", "Lays") }
+    @Test fun `jars in pictures`() { jars(); rack("SWEET", "Alpenliebe") }
+    @Config(qualifiers = "+ta") @Test fun `strips in Tamil`() { app.prefs.language = "ta"; strips(); rack("SNACK", "Lays") }
+    @Config(qualifiers = "+ta") @Test fun `jars in Tamil`() { app.prefs.language = "ta"; jars(); rack("SWEET", "Alpenliebe") }
 }

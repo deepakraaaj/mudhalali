@@ -43,7 +43,6 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Inventory2
 import androidx.compose.material.icons.rounded.Grain
 import androidx.compose.material.icons.rounded.BakeryDining
-import androidx.compose.material.icons.rounded.Icecream
 import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material.icons.rounded.LocalDrink
 import androidx.compose.material.icons.rounded.SoupKitchen
@@ -111,6 +110,7 @@ import androidx.paging.cachedIn
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
+import androidx.paging.filter
 import androidx.paging.map
 import com.kadai.app.R
 import com.kadai.app.data.Pack
@@ -191,7 +191,10 @@ class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>, 
             val at = place ?: Place()
             (if (at.filter == ShelfFilter.LOW) toFill else flowOf(emptyList())).flatMapLatest { fill ->
                 Pager(PagingConfig(pageSize = 60, initialLoadSize = 120, prefetchDistance = 60, maxSize = 600, jumpThreshold = 240)) { shop.shelf(search, at.filter, at.group, at.brand, fill) }.flow
-            }.map { page -> page.map { ShelfItem("$at/$day/$search/${it.id}", it) } }
+            }.map { page ->
+                // In a group they stand on the rack instead.
+                (if (at.group != null && search.isEmpty()) page.filter { it.holder == null } else page).map { ShelfItem("$at/$day/$search/${it.id}", it) }
+            }
         }
     }.cachedIn(viewModelScope)
 
@@ -297,9 +300,14 @@ fun ShelfContent(
     }
     val loaded = items.loadState.refresh is LoadState.NotLoading
     val filter = place?.filter ?: ShelfFilter.ALL
+    val rack = remember(info.jars, place, search.isBlank()) {
+        if (place?.group == null || search.isNotBlank()) emptyList() else rackRows(info.jars.values.filter { it.product.category == place.group && (place.brand == null || it.product.brand == place.brand) })
+    }
     when {
         place == null && search.isBlank() -> Groups(info, language, onPlace, onPrice, open)
-        items.itemCount > 0 || !loaded -> Items(items, info, search, place, language, open)
+        // The rack and the other items come together: one after the other, the page would open scrolled past the rack.
+        place?.group != null && search.isBlank() && info.counts.isEmpty() -> Unit
+        items.itemCount > 0 || !loaded || rack.isNotEmpty() -> Items(items, info, rack, search, place, language, open)
         search.isNotBlank() -> NotFound(search.trim(), { open(Go.add(search.trim())) }, onAsked)
         filter == ShelfFilter.SELL_FIRST -> Empty(stringResource(R.string.shelf_none_soon), pose = Pose.THUMB)
         filter == ShelfFilter.LOW -> Empty(stringResource(R.string.shelf_none_low), pose = Pose.THUMB)
@@ -388,7 +396,6 @@ internal fun GroupTile(aisle: Aisle?, name: String, count: Int?, onClick: () -> 
 private fun groupIcon(aisle: Aisle): ImageVector? = when (aisle) {
     Aisle.MILLET -> Icons.Rounded.Grain
     Aisle.BAKERY -> Icons.Rounded.BakeryDining
-    Aisle.SWEET -> Icons.Rounded.Icecream
     Aisle.TEA -> Icons.Rounded.Coffee
     Aisle.DRINK -> Icons.Rounded.LocalDrink
     Aisle.PICKLE -> Icons.Rounded.SoupKitchen
@@ -421,14 +428,15 @@ private fun FilterTile(filter: ShelfFilter, count: Int?, modifier: Modifier, onC
 }
 
 @Composable
-private fun Items(items: LazyPagingItems<ShelfItem>, info: ShelfInfo, search: String, place: Place?, language: String, open: (String) -> Unit) {
+private fun Items(items: LazyPagingItems<ShelfItem>, info: ShelfInfo, rack: List<RackRow>, search: String, place: Place?, language: String, open: (String) -> Unit) {
     val grid = rememberLazyGridState()
-    val looking by rememberUpdatedState(search.trim() to place)
+    val looking by rememberUpdatedState(Triple(search.trim(), place, rack.isEmpty()))
     LaunchedEffect(Unit) { snapshotFlow { looking }.drop(1).collect { grid.scrollToItem(0) } }
     LazyVerticalGrid(
         GridCells.Fixed(3), Modifier.fillMaxSize(), grid, contentPadding = PaddingValues(12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        items(rack.size, { "rack $it" }, { GridItemSpan(3) }, { 3 }) { i -> RackShelf(rack[i], i == 0, i == rack.lastIndex, info, language) { open(Go.product(it)) } }
         items(items.itemCount, items.itemKey { it.key }, contentType = { 0 }) { i -> ItemCard(items[i]?.product, info, language, open) }
         if (place?.group != null) item(contentType = 2) { MoreCard { open(Go.pick(place.group)) } }
     }
@@ -455,9 +463,8 @@ private fun ItemCard(product: Product?, info: ShelfInfo, language: String, open:
     Box(Modifier.press(listOfNotNull(stringResource(R.string.shelf_cell, name, price.rupees(), stock), fill).joinToString(", ")) { open(Go.product(product.id)) }.height(CELL)) {
         Column(Modifier.padding(8.dp)) {
             Box(Modifier.fillMaxWidth().height(94.dp)) {
-                PackArt(product, Modifier.fillMaxSize().graphicsLayer { alpha = if (product.finished) .35f else 1f })
-                // How full it is, small beside the photo.
-                if (jar != null && jar.need != Need.ASK) CounterArt(product.shape, jar.level, Color(product.color or 0xFF000000.toInt()), Modifier.align(Alignment.BottomEnd).size(40.dp).background(Ink.paper, RoundedCornerShape(8.dp)).padding(2.dp))
+                if (jar != null) CounterArt(jar, Modifier.fillMaxSize())
+                else PackArt(product, Modifier.fillMaxSize().graphicsLayer { alpha = if (product.finished) .35f else 1f })
             }
             Text(name, Modifier.padding(top = 6.dp).weight(1f), style = MaterialTheme.typography.labelSmall.copy(lineHeight = 17.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(stock, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal), color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -473,7 +480,7 @@ private fun ItemCard(product: Product?, info: ShelfInfo, language: String, open:
 
 /** Only on what needs a look: days left for sell first, and a word for expired or finished. Nothing covers a healthy item. */
 @Composable
-private fun Mark(product: Product, today: Long, fill: String?, modifier: Modifier) {
+internal fun Mark(product: Product, today: Long, fill: String?, modifier: Modifier) {
     val left = product.nextExpiryDay?.minus(today)
     val finished = product.finished
     val (text, ink, back) = when {

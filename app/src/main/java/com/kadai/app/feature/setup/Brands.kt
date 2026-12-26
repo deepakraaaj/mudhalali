@@ -64,13 +64,14 @@ data class ReadyList(val all: List<StarterItem>, val families: Map<Int, Family> 
     }.toMap()
 }
 
-class Brand(val nameEn: String, val nameTa: String, val sizes: List<String>)
+/** [picture] is the photo of its packet, in every size. */
+class Brand(val nameEn: String, val nameTa: String, val sizes: List<String>, val picture: String = "")
 class BrandChart(val group: String, val brands: List<Brand>)
 
 /** Which brands make an item, and in which sizes, by the item's English name. */
 fun parseBrands(lines: Sequence<String>): Map<String, BrandChart> = lines.filter { it.isNotBlank() && !it.startsWith("#") }.flatMap { line ->
     val (group, items, brands) = line.split('\t')
-    val chart = BrandChart(group, brands.split(',').map { Brand(it.substringBefore('='), it.substringAfter('=').substringBefore(':'), it.substringAfter(':').split('/')) })
+    val chart = BrandChart(group, brands.split(',').map { Brand(it.substringBefore('='), it.substringAfter('=').substringBefore(':'), it.substringAfter(':').substringBefore('@').split('/'), it.substringAfter('@', "")) })
     items.split(',').map { it to chart }
 }.toMap()
 
@@ -90,7 +91,7 @@ fun withBrands(items: List<StarterItem>, charts: Map<String, BrandChart>): Ready
     items.withIndex().filter { (_, i) -> i.nameEn in charts && i.brand.isEmpty() && i.unit == SellUnit.PIECE && i.size.isNotEmpty() }.groupBy { it.value.nameEn }.values.forEach { same ->
         val chart = charts.getValue(same[0].value.nameEn)
         val everySize = (same.map { it.value.size } + chart.brands.flatMap { it.sizes }).distinct().sortedBy(::inOrder)
-        fun row(brandEn: String, brandTa: String, sizes: List<String>): BrandRow {
+        fun row(brandEn: String, brandTa: String, sizes: List<String>, picture: String = ""): BrandRow {
             val plain = same[0].value
             val name = if (brandEn.isEmpty()) plain.nameEn else "$brandEn ${plain.nameEn.replaceFirstChar { it.lowercase() }}"
             val nameTa = if (brandTa.isEmpty()) plain.nameTa else "$brandTa ${plain.nameTa}"
@@ -98,14 +99,14 @@ fun withBrands(items: List<StarterItem>, charts: Map<String, BrandChart>): Ready
             val known = sizes.firstNotNullOfOrNull { at[key(name, it)] ?: at[key(nameTa, it)] }?.let { all[it] }
             return BrandRow(brandEn, brandTa, sizes.map { size ->
                 at[key(name, size)] ?: at.getOrPut(key(nameTa, size)) {
-                    all += plain.copy(nameEn = known?.nameEn ?: name, nameTa = nameTa, brand = brandEn, size = size, picture = known?.picture.orEmpty())
+                    all += plain.copy(nameEn = known?.nameEn ?: name, nameTa = nameTa, brand = brandEn, size = size, picture = known?.picture.orEmpty().ifEmpty { picture })
                         // Small packets hang in strips.
                         .let { if (it.rupees > 0 && it.shape != PackShape.SARAM) it.copy(shape = PackShape.SARAM, packs = listOf(PackKind.SARAM to 10_000L), lowMilli = 10_000) else it }
                     all.lastIndex
                 }
             })
         }
-        val family = Family(listOf(row("", "", everySize)) + chart.brands.map { row(it.nameEn, it.nameTa, it.sizes) })
+        val family = Family(listOf(row("", "", everySize)) + chart.brands.map { row(it.nameEn, it.nameTa, it.sizes, it.picture) })
         families[same[0].index] = family
         hidden += family.members - same[0].index
     }

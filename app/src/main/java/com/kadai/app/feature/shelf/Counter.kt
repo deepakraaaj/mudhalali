@@ -1,8 +1,5 @@
 package com.kadai.app.feature.shelf
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -31,14 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -162,7 +151,7 @@ fun LevelSheet(product: Product, holder: PackKind, packs: List<Pack>, language: 
                 .selectable(n == quarters, role = Role.RadioButton) { quarters = n }.padding(vertical = 8.dp),
             Arrangement.spacedBy(4.dp), Alignment.CenterHorizontally,
         ) {
-            CounterArt(product.shape, n / 4f, Color(product.color or 0xFF000000.toInt()), Modifier.size(64.dp))
+            CounterArt(Counter(product.copy(stockMilli = full * n / 4, countedAt = 1), full, full * n / 4, 0, Need.FINE, ""), Modifier.size(68.dp))
             Text(stringResource(word), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
         }
     }
@@ -184,60 +173,3 @@ fun LevelSheet(product: Product, holder: PackKind, packs: List<Pack>, language: 
 }
 
 private val LEVELS = listOf(4 to R.string.counter_full, 2 to R.string.counter_half, 1 to R.string.counter_little, 0 to R.string.counter_empty)
-
-/** A sweet jar, a counter box or a hanging strip, as full as [level] says. */
-@Composable
-fun CounterArt(shape: PackShape, level: Float, color: Color, modifier: Modifier = Modifier) {
-    val now by animateFloatAsState(level, tween(500), label = "level")
-    Canvas(modifier) {
-        // Drawn on a 100 x 100 sheet.
-        scale(size.minDimension / 100f, Offset.Zero) {
-            when (shape) {
-                PackShape.JAR -> jar(now, color)
-                PackShape.SARAM -> strip(now, color)
-                else -> box(now, color)
-            }
-        }
-    }
-}
-
-private fun DrawScope.jar(level: Float, color: Color) {
-    drawRoundRect(Color(0xFFEAF3F6), Offset(16f, 18f), Size(68f, 78f), CornerRadius(12f))
-    val shades = listOf(color, lerp(color, Color.White, .35f), lerp(color, Color.Black, .15f))
-    val all = 30
-    for (i in 0 until kotlin.math.ceil(all * level).toInt()) {
-        val row = i / 5
-        // Every other row leans, the way sweets settle.
-        drawCircle(shades[(i * 7 + row) % 3], 6.4f, Offset(24f + (i % 5) * 12f + if (row % 2 == 0) 0f else 4f, 88f - row * 11.2f))
-    }
-    drawRoundRect(Color(0xFFA9C2CA), Offset(16f, 18f), Size(68f, 78f), CornerRadius(12f), Stroke(2.5f))
-    drawRoundRect(Color.White.copy(alpha = .6f), Offset(22f, 28f), Size(5f, 48f), CornerRadius(3f))
-    drawRoundRect(Color(0xFFD8343B), Offset(20f, 5f), Size(60f, 15f), CornerRadius(5f))
-}
-
-private fun DrawScope.strip(level: Float, color: Color) {
-    drawRoundRect(Color(0xFF8A969E), Offset(4f, 4f), Size(92f, 5f), CornerRadius(2.5f))
-    val left = kotlin.math.ceil(12 * level).toInt()
-    for (i in 0 until 12) {
-        val at = Offset(9f + (i % 4) * 21f, 12f + (i / 4) * 29f)
-        // Sold from the bottom up; the gap shows where a packet hung.
-        if (i < left) {
-            drawRoundRect(color, at, Size(18f, 26f), CornerRadius(2.5f))
-            drawRect(lerp(color, Color.White, .55f), at, Size(18f, 4f))
-            drawRect(lerp(color, Color.White, .55f), at + Offset(0f, 22f), Size(18f, 4f))
-            drawCircle(Color.White.copy(alpha = .85f), 5f, at + Offset(9f, 13f))
-        } else drawRoundRect(Ink.line, at, Size(18f, 26f), CornerRadius(2.5f), Stroke(1.5f))
-    }
-}
-
-private fun DrawScope.box(level: Float, color: Color) {
-    drawRoundRect(lerp(color, Color.Black, .35f), Offset(8f, 34f), Size(84f, 40f), CornerRadius(4f))
-    val left = kotlin.math.ceil(8 * level).toInt()
-    for (i in 0 until left) {
-        val at = Offset(12f + i * 9.7f, 18f)
-        drawRoundRect(if (i % 2 == 0) color else lerp(color, Color.White, .2f), at, Size(8.4f, 50f), CornerRadius(2f))
-        drawRect(Color.White.copy(alpha = .75f), at + Offset(2f, 8f), Size(4.4f, 18f))
-    }
-    drawRoundRect(lerp(color, Color.White, .2f), Offset(6f, 54f), Size(88f, 38f), CornerRadius(5f))
-    drawRoundRect(Color.White.copy(alpha = .85f), Offset(28f, 65f), Size(44f, 15f), CornerRadius(4f))
-}

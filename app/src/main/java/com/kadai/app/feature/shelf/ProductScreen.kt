@@ -6,6 +6,7 @@ import com.kadai.app.feature.edit.rememberCamera
 import com.kadai.app.feature.edit.rememberGallery
 import com.kadai.app.feature.edit.setPhoto
 import java.io.File
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import android.content.res.Resources
@@ -63,7 +64,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -522,7 +522,7 @@ private fun PriceAndStock(info: ProductInfo, cart: Cart, showCost: Boolean, top:
                 if (product.stockMilli <= product.lowMilli) Text(stringResource(R.string.shelf_low), style = MaterialTheme.typography.titleSmall, color = Ink.amberText)
             }
         }
-        info.jar?.takeIf { it.need != Need.ASK }?.let { CounterArt(product.shape, it.level, Color(product.color or 0xFF000000.toInt()), Modifier.padding(top = 12.dp).size(64.dp)) }
+        info.jar?.takeIf { it.need != Need.ASK }?.let { CounterArt(it, Modifier.padding(top = 12.dp).size(76.dp)) }
     }
     if (showCost && product.costPaise != null && one.totalPaise > 0) {
         val cost = amountFor(product.costPaise, one.qtyMilli)

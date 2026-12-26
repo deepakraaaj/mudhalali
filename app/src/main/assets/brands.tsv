@@ -1,4 +1,4 @@
-# group	items, by their english names in starter.tsv	brands, english=tamil:sizes; a size like ₹10 is a packet asked for by its price
+# group	items, by their english names in starter.tsv	brands, english=tamil:sizes; a size like ₹10 is a packet asked for by its price; after @ the photo of its packet
 MASALA	Sambar powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,MTR=எம்.டி.ஆர்:100 g/200 g/500 g,Everest=எவரெஸ்ட்:200 g,Annapoorna=அன்னபூர்ணா:50 g/100 g/200 g
 MASALA	Chilli powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:500 g
 MASALA	Turmeric powder	Aachi=ஆச்சி:₹5/₹10/50 g/100 g/200 g/500 g,Sakthi=சக்தி:₹5/₹10/50 g/100 g/200 g/500 g,Everest=எவரெஸ்ட்:200 g
@@ -17,8 +17,8 @@ OIL	Sunflower oil	Gold Winner=கோல்டு வின்னர்:500 ml/1 
 OIL	Sesame oil	Idhayam=இதயம்:200 ml/500 ml/1 litre/2 litre/5 litre
 OIL	Groundnut oil	Mr. Gold=மிஸ்டர் கோல்டு:1 litre,Gold Winner=கோல்டு வின்னர்:1 litre
 OIL	Coconut oil	Porna=பூர்ணா:500 ml/1 litre
-SNACK	Potato chips	Lays=லேஸ்:₹5/₹10/₹20,Bingo=பிங்கோ:₹5/₹10/₹20,Too Yumm=டூ யம்:₹10/₹20
-SNACK	Masala puffs	Kurkure=குர்குரே:₹5/₹10/₹20,Bingo Mad Angles=பிங்கோ மேட் ஆங்கிள்ஸ்:₹5/₹10/₹20,Bingo Tedhe Medhe=பிங்கோ டேடே மேடே:₹5/₹10/₹20,Too Yumm Karare=டூ யம் கராரே:₹10/₹20
+SNACK	Potato chips	Lays=லேஸ்:₹5/₹10/₹20@lays,Bingo=பிங்கோ:₹5/₹10/₹20@bingo,Too Yumm=டூ யம்:₹10/₹20@too_yumm
+SNACK	Masala puffs	Kurkure=குர்குரே:₹5/₹10/₹20@kurkure,Bingo Mad Angles=பிங்கோ மேட் ஆங்கிள்ஸ்:₹5/₹10/₹20@mad_angles,Bingo Tedhe Medhe=பிங்கோ டேடே மேடே:₹5/₹10/₹20@tedhe_medhe,Too Yumm Karare=டூ யம் கராரே:₹10/₹20@karare
 NOODLE	Semiya	Anil=அனில்:180 g/450 g,Bambino=பாம்பினோ:200 g/400 g/850 g,Savorit=சேவரிட்:200 g/500 g/800 g
 PICKLE	Mango pickle	Aachi=ஆச்சி:200 g,Ruchi=ருசி:₹5/300 g,Priya=ப்ரியா:300 g/500 g
 PICKLE	Lime pickle,Garlic pickle,Citron pickle	Ruchi=ருசி:₹5

@@ -9,7 +9,9 @@ import androidx.compose.ui.platform.LocalContext
 import com.kadai.app.data.AppDb
 import com.kadai.app.data.Shop
 import com.kadai.app.feature.setup.matchStarters
+import com.kadai.app.feature.setup.readBrands
 import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.withBrands
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -29,7 +31,7 @@ class KadaiApp : Application() {
         super.onCreate()
         // A newer app can know photos and groups the shop's items do not have yet.
         if (prefs.listSeen < BuildConfig.VERSION_CODE) scope.launch(Dispatchers.IO) {
-            try { shop.matchStarters(readStarter()); prefs.listSeen = BuildConfig.VERSION_CODE } catch (e: Exception) { Log.e("Kadai", "Photos not matched", e) }
+            try { shop.matchStarters(withBrands(readStarter(), readBrands()).all); prefs.listSeen = BuildConfig.VERSION_CODE } catch (e: Exception) { Log.e("Kadai", "Photos not matched", e) }
         }
     }
 }

@@ -360,23 +360,23 @@ SWEET	Jangiri	ஜாங்கிரி			K	BOX	B8571C		1	1
 SWEET	Adhirasam	அதிரசம்			P	BOX	7A4522		1	10	
 SWEET	Soan papdi	சோன் பப்டி		250 g	P	BOX	B59A4A		1	4	
 SWEET	Chocolate bar	சாக்லேட்			P	BOX	4E2E2A		1	10	
-SWEET	Dairy Milk	டெய்ரி மில்க்	Cadbury		P	BOX	4A2F78		1	12	
-SWEET	5 Star	ஃபைவ் ஸ்டார்	Cadbury		P	BOX	A8821E		1	12	
-SWEET	Perk	பெர்க்	Cadbury		P	BOX	3F5FA0		1	12	
+SWEET	Dairy Milk	டெய்ரி மில்க்	Cadbury		P	BOX	4A2F78		1	12	dairy_milk
+SWEET	5 Star	ஃபைவ் ஸ்டார்	Cadbury		P	BOX	A8821E		1	12	five_star
+SWEET	Perk	பெர்க்	Cadbury		P	BOX	3F5FA0		1	12	perk
 SWEET	Gems	ஜெம்ஸ்	Cadbury		P	BOX	8A3A7A		1	10	
-SWEET	Munch	மஞ்ச்	Nestle		P	BOX	8A2A3A		1	12	
-SWEET	KitKat	கிட் கேட்	Nestle		P	BOX	A8282A		1	12	
-SWEET	Milkybar	மில்கி பார்	Nestle		P	BOX	B8A878		1	12	
+SWEET	Munch	மஞ்ச்	Nestle		P	BOX	8A2A3A		1	12	munch
+SWEET	KitKat	கிட் கேட்	Nestle		P	BOX	A8282A		1	12	kitkat
+SWEET	Milkybar	மில்கி பார்	Nestle		P	BOX	B8A878		1	12	milkybar
 SWEET	Eclairs	எக்லேர்ஸ்	Cadbury		P	JAR	5A3A78		1	20	
-SWEET	Alpenliebe	ஆல்பென்லிபே	Alpenliebe		P	JAR	B0782A		1	20	
-SWEET	Melody	மெலடி	Parle		P	JAR	5E3020		1	20	
-SWEET	Mango Bite	மேங்கோ பைட்	Parle		P	JAR	C28A1C		1	20	
-SWEET	Poppins	பாப்பின்ஸ்	Parle		P	JAR	9A3A5A		1	20	
-SWEET	Kopiko	கோப்பிகோ	Kopiko		P	JAR	3E2A22		1	20	
-SWEET	Pulse	பல்ஸ்	Pulse		P	JAR	6E8A2A		1	20	
-SWEET	Polo	போலோ	Nestle		P	JAR	3A7A8A		1	20	
-SWEET	Center Fresh	சென்டர் ஃப்ரெஷ்	Center Fresh		P	JAR	3A6FA0		1	20	
-SWEET	Boomer	பூமர்	Boomer		P	JAR	B04A6A		1	20	
+SWEET	Alpenliebe	ஆல்பென்லிபே	Alpenliebe		P	JAR	B0782A		1	20	alpenliebe
+SWEET	Melody	மெலடி	Parle		P	JAR	5E3020		1	20	melody
+SWEET	Mango Bite	மேங்கோ பைட்	Parle		P	JAR	C28A1C		1	20	mango_bite
+SWEET	Poppins	பாப்பின்ஸ்	Parle		P	JAR	9A3A5A		1	20	poppins
+SWEET	Kopiko	கோப்பிகோ	Kopiko		P	JAR	3E2A22		1	20	kopiko
+SWEET	Pulse	பல்ஸ்	Pulse		P	JAR	6E8A2A		1	20	pulse
+SWEET	Polo	போலோ	Nestle		P	JAR	3A7A8A		1	20	polo
+SWEET	Center Fresh	சென்டர் ஃப்ரெஷ்	Center Fresh		P	JAR	3A6FA0		1	20	center_fresh
+SWEET	Boomer	பூமர்	Boomer		P	JAR	B04A6A		1	20	boomer
 SWEET	Mentos	மென்டோஸ்	Mentos		P	JAR	3F70A8		1	20	
 TEA	Tea powder	டீத்தூள்		50 g	P	BAG	8A3A20		1	10	
 TEA	Tea powder	டீத்தூள்		100 g	P	BAG	8A3A20		1	5	

@@ -6,7 +6,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.kadai.app.data.AppDb
 import com.kadai.app.data.Shop
 import com.kadai.app.feature.setup.matchStarters
+import com.kadai.app.feature.setup.readBrands
 import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.withBrands
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.json.JSONObject
@@ -40,7 +42,7 @@ class UpgradeTest {
         }
         val db = AppDb.open(app, "old.db").allowMainThreadQueries().build()
         val shop = Shop(db)
-        shop.matchStarters(app.readStarter())
+        shop.matchStarters(withBrands(app.readStarter(), app.readBrands()).all)
         val dal = shop.product(1).first()!!
         assertEquals(listOf("DAL", 16_500L, 12_500L), listOf(dal.category, dal.pricePaise, dal.stockMilli))
         assertEquals("a photo", true, dal.picture.isNotEmpty())
