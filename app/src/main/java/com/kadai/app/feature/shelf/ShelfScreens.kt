@@ -10,7 +10,7 @@ import com.kadai.app.ui.Go
 fun NavGraphBuilder.shelfScreens(nav: NavController) {
     composable(Go.SHELF) { ShelfScreen(nav) }
     composable(Go.ADD, listOf(navArgument("search") { defaultValue = "" })) { AddScreen(nav, it.arguments!!.getString("search")!!) }
-    composable(Go.COUNTER) { CounterScreen(nav) }
+    composable(Go.GROUP) { ShelfScreen(nav, it.arguments!!.getString("name")) }
     composable(
         Go.PRODUCT,
         listOf(navArgument("id") { type = NavType.LongType }, navArgument("pack") { type = NavType.LongType; defaultValue = 0L }),

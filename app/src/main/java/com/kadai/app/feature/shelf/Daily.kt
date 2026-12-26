@@ -48,6 +48,7 @@ import com.kadai.app.domain.rupees
 import com.kadai.app.feature.setup.ShelfName
 import com.kadai.app.feature.setup.StarterItem
 import com.kadai.app.feature.setup.addStarters
+import com.kadai.app.feature.setup.byKey
 import com.kadai.app.feature.setup.shelfKeys
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Ink
@@ -81,9 +82,9 @@ fun List<Daily>.after(done: Daily, today: Long): Daily? {
     return (drop(at + 1) + take(at.coerceAtLeast(0))).firstOrNull { it.starter == null && !it.isSet(today) }
 }
 
-/** Saves today's price, putting the item on the shelf first when it is new. Returns its id. */
+/** Saves today's price, putting the item on the shelf first when it is not there yet. Returns its id. */
 suspend fun Shop.setDaily(item: Daily, paise: Long): Long = db.withTransaction {
-    val id = if (item.starter == null) item.product.id else addStarters(listOf(item.starter)).single()
+    val id = if (item.starter == null) item.product.id else addStarters(listOf(item.starter)).firstOrNull() ?: item.starter.priceIn(db.setup().names().byKey())!!.id
     setPrice(id, paise)
     id
 }

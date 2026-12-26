@@ -14,8 +14,9 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.kadai.app.data.*
 import com.kadai.app.feature.setup.*
-import com.kadai.app.feature.shelf.shelfScreens
+import com.kadai.app.feature.shelf.*
 import com.kadai.app.ui.Go
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Before
@@ -79,7 +80,7 @@ class BrandsTest {
         for (lang in listOf("en", "ta")) {
             val family = ready.families.getValue(place("Sambar powder"))
             val state = PickState(ready.all, setOf(family.rows[2].places[3], family.rows[2].places[1]), setOf(family.rows[1].places[3]), prices = mapOf(family.rows[1].places[3] to 60_00), aisle = Aisle.MASALA, families = ready.families, hidden = ready.hidden)
-            phone.show { FamilySheet(state, family, lang, {}, {}) }; phone.shot("brands-sheet-$lang")
+            phone.show { FamilySheet(state, family, lang, {}, {}, {}) }; phone.shot("brands-sheet-$lang")
             phone.show { PickScreen(state, lang, {}, {}, {}, {}, {}, {}, {}, {}) }; phone.shot("brands-pick-$lang")
         }
     }
@@ -88,7 +89,7 @@ class BrandsTest {
         val family = ready.families.getValue(place("Sambar powder"))
         val have = family.rows[1].places[3]
         var picked = -1
-        phone.show { FamilySheet(PickState(ready.all, onShelf = setOf(have), prices = mapOf(have to 60_00)), family, "en", { picked = it }, {}) }
+        phone.show { FamilySheet(PickState(ready.all, onShelf = setOf(have), prices = mapOf(have to 60_00)), family, "en", { picked = it }, {}, {}) }
         phone.onNodeWithText("₹60", substring = true).assertExists()
         phone.onNodeWithText("50 g").performClick()
         phone.onAllNodesWithText("MTR").assertCountEquals(0)
@@ -118,8 +119,11 @@ class BrandsTest {
         phone.onNodeWithContentDescription("Change the price").performClick(); seen("What is the price of 100 g?")
         phone.onNodeWithText("6").performClick(); phone.onNodeWithText("4").performClick(); phone.onNodeWithText("Save").performClick()
         seen("Sold ₹64"); shown("100 g", "₹64"); shown("Aachi", "₹64"); shown("200 g", "₹115")
-        phone.onNode(card("Sakthi", "₹58")).performClick(); seen("Sold ₹58"); shown("50 g", "₹30"); shown("200 g", "–")
+        phone.onNode(card("Sakthi", "₹58")).performClick(); seen("Sold ₹58"); shown("50 g", "₹30"); shown("200 g", "₹115")
+        phone.onNode(card("200 g", "₹115")).performClick(); seen("Sold ₹115")
     }
+
+    private fun card(title: String, under: String) = hasText(title) and hasText(under)
 
     @Test fun `loose oil the shop already has still leads to every size and brand, and one tap adds a packet`() {
         val loose = runBlocking { app.shop.saveProduct(Product(nameEn = "Sunflower oil", nameTa = "சூரியகாந்தி எண்ணெய்", unit = SellUnit.LITRE, shape = PackShape.TIN, pricePaise = 105_00, category = "OIL", picture = "gold_winner")) }
@@ -128,13 +132,30 @@ class BrandsTest {
         seen("Loose"); seen("500 ml"); seen("5 litre")
         phone.photos(); phone.shot("brands-loose")
         phone.onAllNodesWithText("1 litre").onFirst().performClick(); seen("Gold Winner"); seen("Sundrop"); seen("Fortune")
+        phone.onAllNodesWithText("Sold ₹105").assertCountEquals(0)
         phone.photos(); phone.shot("brands-oil")
         phone.onNodeWithText("Gold Winner").performClick(); seen("Save")
         for (n in listOf("9", "8")) phone.onNodeWithText(n).performClick()
         phone.onNodeWithText("Save").performClick()
         seen("Sold ₹98")
         phone.photos(); phone.shot("brands-oil-added")
+        // Back to the loose one: the whole page changes with the size.
+        phone.onNode(card("Loose", "₹105")).performClick(); seen("Sold ₹105")
     }
+
+    @Test fun `an item typed in Tamil has the same brands, and adding one it has uses it`() {
+        val shop = app.shop
+        val oil = ready.all.first { it.nameEn == "Gold Winner sunflower oil" && it.size == "1 litre" }
+        val id = runBlocking { shop.saveProduct(Product(nameEn = oil.nameTa, nameTa = oil.nameTa, sizeLabel = "1 litre", pricePaise = 90_00, category = "OIL")) }
+        val mine = runBlocking { app.db.products().get(id)!! }
+        assertEquals("Sunflower oil", ready.itemOf(mine).first)
+        assertEquals(listOf(id), runBlocking { shop.db.shelf().packets("Sunflower oil", ready.itemOf(mine).second).first() }.map { it.id })
+        assertEquals(id, runBlocking { shop.setDaily(Daily(oil.product(), oil), 98_00) })
+        assertEquals(98_00L, runBlocking { app.db.products().get(id)!!.pricePaise })
+    }
+
+    @Test fun `an old plain Lay's still leads to the packets`() =
+        assertEquals("Potato chips", ready.itemOf(Product(nameEn = "Lay's", nameTa = "லேஸ்", brand = "Lay's")).first)
 
     @Test fun `oil is sold in packets only, and chips by brand and price`() {
         assertTrue(plain.filter { it.aisle == Aisle.OIL }.all { it.unit == SellUnit.PIECE && it.size.isNotEmpty() })

@@ -113,6 +113,8 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import androidx.paging.map
 import com.kadai.app.R
+import com.kadai.app.data.Pack
+import com.kadai.app.data.PackKind
 import com.kadai.app.data.Product
 import com.kadai.app.data.SOON_DAYS
 import com.kadai.app.data.SellUnit
@@ -165,27 +167,31 @@ data class ShelfItem(val key: String, val product: Product)
 
 data class ShelfInfo(
     val today: Long, val counts: Map<ShelfFilter, Int> = emptyMap(), val offers: Map<Long, Long> = emptyMap(), val groups: List<GroupCount> = emptyList(),
-    val daily: List<Daily> = emptyList(),
+    val daily: List<Daily> = emptyList(), /** Jars, boxes and strips by item. */ val jars: Map<Long, Counter> = emptyMap(),
 )
 
 /** Where the owner is standing: one group (one brand of it), or everything a filter lets through. Null is the front, with all groups. */
 data class Place(val group: String? = null, val brand: String? = null, val filter: ShelfFilter = ShelfFilter.ALL)
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>) : ViewModel() {
+class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>, private val home: Place? = null) : ViewModel() {
     /** Compose state, not a flow: a text field fed through a flow can lose letters while typing Tamil. */
     var search by mutableStateOf("")
         private set
-    val place = MutableStateFlow<Place?>(null)
+    val place = MutableStateFlow(home)
     private val today = MutableStateFlow(shop.today())
+
+    private val jars = shop.counter().map { all -> all.associateBy { it.product.id } }
+    private val toFill = jars.map { all -> all.values.filter { it.need == Need.FILL }.map { it.product.id } }.distinctUntilChanged()
 
     val items = combine(
         snapshotFlow { search.trim() }.debounce { if (it.isEmpty()) 0 else 200 }.distinctUntilChanged(), place, today, ::Triple,
     ).flatMapLatest { (search, place, day) ->
         if (place == null && search.isEmpty()) flowOf(PagingData.empty()) else {
             val at = place ?: Place()
-            Pager(PagingConfig(pageSize = 60, initialLoadSize = 120, prefetchDistance = 60, maxSize = 600, jumpThreshold = 240)) { shop.shelf(search, at.filter, at.group, at.brand) }
-                .flow.map { page -> page.map { ShelfItem("$at/$day/$search/${it.id}", it) } }
+            (if (at.filter == ShelfFilter.LOW) toFill else flowOf(emptyList())).flatMapLatest { fill ->
+                Pager(PagingConfig(pageSize = 60, initialLoadSize = 120, prefetchDistance = 60, maxSize = 600, jumpThreshold = 240)) { shop.shelf(search, at.filter, at.group, at.brand, fill) }.flow
+            }.map { page -> page.map { ShelfItem("$at/$day/$search/${it.id}", it) } }
         }
     }.cachedIn(viewModelScope)
 
@@ -197,8 +203,8 @@ class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>) 
         val counts = combine(products.count(), products.countSellFirst(day + SOON_DAYS), shop.db.shelf().countLow(), products.countFinished()) { all, soon, low, finished ->
             mapOf(ShelfFilter.ALL to all, ShelfFilter.SELL_FIRST to soon, ShelfFilter.LOW to low, ShelfFilter.FINISHED to finished)
         }
-        combine(counts, shop.db.shelf().watchOffers(day), shop.db.shelf().groups(), daily) { n, offers, groups, daily ->
-            ShelfInfo(day, n, offers.associate { it.productId to it.offerPaise }, groups, daily)
+        combine(counts, shop.db.shelf().watchOffers(day), shop.db.shelf().groups(), daily, jars) { n, offers, groups, daily, jars ->
+            ShelfInfo(day, n + (ShelfFilter.LOW to n.getValue(ShelfFilter.LOW) + jars.values.count { it.need == Need.FILL }), offers.associate { it.productId to it.offerPaise }, groups, daily, jars)
         }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ShelfInfo(shop.today()))
 
@@ -208,6 +214,7 @@ class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>) 
     /** Starting to type looks through the whole shop, wherever the owner was. */
     fun type(text: String) {
         if (search.isBlank() && text.isNotBlank()) place.value = null
+        if (search.isNotBlank() && text.isBlank()) place.value = home
         search = text
     }
 
@@ -222,9 +229,9 @@ class ShelfViewModel(private val shop: Shop, starters: () -> List<StarterItem>) 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ShelfScreen(nav: NavController) {
+fun ShelfScreen(nav: NavController, group: String? = null) {
     val app = kadai()
-    val model = viewModel { ShelfViewModel(app.shop, app::readStarter) }
+    val model = viewModel { ShelfViewModel(app.shop, app::readStarter, group?.let { Place(it) }) }
     val place by model.place.collectAsStateWithLifecycle()
     val info by model.info.collectAsStateWithLifecycle()
     val brands by model.brands.collectAsStateWithLifecycle()
@@ -235,8 +242,8 @@ fun ShelfScreen(nav: NavController) {
     val saved = stringResource(R.string.edit_saved)
     var pricing by remember { mutableStateOf<Daily?>(null) }
     LifecycleResumeEffect(model) { model.refreshDay(); onPauseOrDispose { } }
-    val back = { if (model.search.isNotEmpty()) model.type("") else model.place.value = null }
-    BackHandler(model.search.isNotEmpty() || place != null, back)
+    val back = { if (model.search.isNotEmpty()) model.type("") else if (group != null) { nav.popBackStack(); Unit } else model.place.value = null }
+    BackHandler(model.search.isNotEmpty() || (place != null && group == null), back)
     ShelfContent(
         model.items.collectAsLazyPagingItems(), info, app.prefs.shopName, model.search, place, brands, app.prefs.language,
         onSearch = model::type, onSpeak = rememberListen(model::heard), onPlace = { model.place.value = it }, onBack = back, open = { nav.navigate(it) },
@@ -442,10 +449,16 @@ private fun ItemCard(product: Product?, info: ShelfInfo, language: String, open:
     if (product == null) { Box(Modifier.height(CELL).background(Ink.paper, card)); return }
     val name = product.names(language).first
     val price = unitPrice(product.pricePaise, info.offers[product.id])
-    val stock = if (product.notCounted) stringResource(R.string.voice_unknown_stock) else stringResource(R.string.shelf_have, stockText(product))
-    Box(Modifier.press(stringResource(R.string.shelf_cell, name, price.rupees(), stock)) { open(Go.product(product.id)) }.height(CELL)) {
+    val jar = info.jars[product.id]
+    val stock = if (product.notCounted) stringResource(R.string.voice_unknown_stock) else stringResource(R.string.shelf_have, stockText(product, jar?.fullMilli?.let { listOf(Pack(0, 0, PackKind.valueOf(product.shape.name), it)) }.orEmpty()))
+    val fill = if (jar?.need == Need.FILL) stringResource(R.string.counter_fill) else null
+    Box(Modifier.press(listOfNotNull(stringResource(R.string.shelf_cell, name, price.rupees(), stock), fill).joinToString(", ")) { open(Go.product(product.id)) }.height(CELL)) {
         Column(Modifier.padding(8.dp)) {
-            PackArt(product, Modifier.fillMaxWidth().height(94.dp).graphicsLayer { alpha = if (product.finished) .35f else 1f })
+            Box(Modifier.fillMaxWidth().height(94.dp)) {
+                PackArt(product, Modifier.fillMaxSize().graphicsLayer { alpha = if (product.finished) .35f else 1f })
+                // How full it is, small beside the photo.
+                if (jar != null && jar.need != Need.ASK) CounterArt(product.shape, jar.level, Color(product.color or 0xFF000000.toInt()), Modifier.align(Alignment.BottomEnd).size(40.dp).background(Ink.paper, RoundedCornerShape(8.dp)).padding(2.dp))
+            }
             Text(name, Modifier.padding(top = 6.dp).weight(1f), style = MaterialTheme.typography.labelSmall.copy(lineHeight = 17.sp), maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(stock, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal), color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -454,23 +467,24 @@ private fun ItemCard(product: Product?, info: ShelfInfo, language: String, open:
                 Text(per, style = MaterialTheme.typography.labelSmall, color = Ink.soft, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        Mark(product, info.today, Modifier.align(Alignment.TopStart).padding(6.dp))
+        Mark(product, info.today, fill, Modifier.align(Alignment.TopStart).padding(6.dp))
     }
 }
 
 /** Only on what needs a look: days left for sell first, and a word for expired or finished. Nothing covers a healthy item. */
 @Composable
-private fun Mark(product: Product, today: Long, modifier: Modifier) {
+private fun Mark(product: Product, today: Long, fill: String?, modifier: Modifier) {
     val left = product.nextExpiryDay?.minus(today)
     val finished = product.finished
     val (text, ink, back) = when {
         finished -> Triple(stringResource(R.string.shelf_finished), Ink.redText, Color(0xFFFBE3E2))
         left != null && left < 0 -> Triple(stringResource(R.string.shelf_expired), Color.White, Ink.redText)
         left != null && left <= SOON_DAYS -> Triple(daysLeftText(product.nextExpiryDay, today), Ink.amberText, Color(0xFFFDEBC8))
+        fill != null -> Triple(fill, Ink.amberText, Color(0xFFFDEBC8))
         else -> return
     }
     Row(modifier.background(back, RoundedCornerShape(8.dp)).padding(horizontal = 6.dp, vertical = 2.dp), Arrangement.spacedBy(3.dp), Alignment.CenterVertically) {
-        if (!finished) Icon(if (left!! < 0) Icons.Rounded.Block else Icons.Rounded.Schedule, null, Modifier.size(13.dp), ink)
+        if (!finished && left != null && left <= SOON_DAYS) Icon(if (left < 0) Icons.Rounded.Block else Icons.Rounded.Schedule, null, Modifier.size(13.dp), ink)
         Text(text, style = MaterialTheme.typography.labelSmall, color = ink, maxLines = 1)
     }
 }

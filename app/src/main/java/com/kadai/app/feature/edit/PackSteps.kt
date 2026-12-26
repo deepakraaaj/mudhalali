@@ -94,7 +94,7 @@ internal fun ColumnScope.PacksStep(ui: EditUi, on: EditActions) {
         }
         Text(stringResource(if (d.packs.isEmpty()) R.string.edit_pack_first else R.string.edit_pack_another), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall, color = Ink.soft)
         Column(Modifier.clip(Card).background(Ink.paper).padding(6.dp)) {
-            for (row in listOf(PackKind.SARAM, PackKind.BOX, PackKind.PACKET, PackKind.BUNDLE, PackKind.DOZEN, PackKind.TRAY, PackKind.SACK, PackKind.TIN).chunked(4)) Row {
+            for (row in listOf(PackKind.SARAM, PackKind.BOX, PackKind.PACKET, PackKind.BUNDLE, PackKind.DOZEN, PackKind.TRAY, PackKind.SACK, PackKind.TIN, PackKind.JAR).chunked(3)) Row {
                 for (kind in row) Column(
                     Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { on.newPack(kind) }.padding(vertical = 10.dp),
                     Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally,

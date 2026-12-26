@@ -96,6 +96,7 @@ import com.kadai.app.data.Product
 import com.kadai.app.data.SellUnit
 import com.kadai.app.domain.rupees
 import com.kadai.app.feature.setup.Aisle
+import com.kadai.app.feature.shelf.HoldsAsk
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
 import com.kadai.app.ui.Ink
@@ -237,7 +238,8 @@ private fun ColumnScope.PictureStep(ui: EditUi, on: EditActions) {
             }
             IconButton({ on.set(d.withoutPhoto()) }, Modifier.align(Alignment.TopEnd).size(52.dp)) { Icon(Icons.Rounded.Close, stringResource(R.string.edit_photo_remove), tint = Ink.soft) }
         }
-        PhotoWays(find, on::camera, on::gallery, Modifier.padding(horizontal = 14.dp).padding(top = 12.dp))
+        Shapes(ui, on, Modifier.padding(horizontal = 14.dp).padding(top = 10.dp))
+        PhotoWays(find, on::camera, on::gallery, Modifier.padding(horizontal = 14.dp).padding(top = 10.dp))
         Bottom { BigButton(ui.nextLabel(), on::next) }
     } else {
         Typing({
@@ -250,15 +252,22 @@ private fun ColumnScope.PictureStep(ui: EditUi, on: EditActions) {
                 }
             }
         }) {
-            Text(stringResource(R.string.edit_look), style = MaterialTheme.typography.bodyMedium, color = Ink.soft)
-            Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) { for (shape in PackShape.entries) ShapeChoice(shape, d.shape == shape) {
-                // An open sack is nearly always sold by weight.
-                val unit = if (shape == PackShape.SACK && ui.isNew) SellUnit.KG else if (d.shape == PackShape.SACK && ui.isNew) SellUnit.PIECE else d.unit
-                on.set(d.copy(shape = shape, unit = unit))
-            } }
+            Shapes(ui, on)
         }
         Bottom { LineButton(if (Step.ALL in ui.trail) stringResource(R.string.edit_ok) else stringResource(R.string.edit_photo_later), on::next, Modifier.fillMaxWidth().heightIn(min = 60.dp)) }
     }
+}
+
+/** Asked with a photo too: a jar or a strip is counted and filled in its own way. */
+@Composable
+private fun Shapes(ui: EditUi, on: EditActions, modifier: Modifier = Modifier) = Column(modifier, Arrangement.spacedBy(8.dp)) {
+    val d = ui.draft
+    Text(stringResource(R.string.edit_look), style = MaterialTheme.typography.bodyMedium, color = Ink.soft)
+    Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) { for (shape in PackShape.entries) ShapeChoice(shape, d.shape == shape) {
+        // An open sack is nearly always sold by weight.
+        val unit = if (shape == PackShape.SACK && ui.isNew) SellUnit.KG else if (d.shape == PackShape.SACK && ui.isNew) SellUnit.PIECE else d.unit
+        on.set(d.copy(shape = shape, unit = unit))
+    } }
 }
 
 /** How it is packed. A small sign of it stands in for the photo. */
@@ -384,10 +393,11 @@ private fun ColumnScope.QtyStep(ui: EditUi, showMoney: Boolean, on: EditActions)
     val d = ui.draft
     val name = stringResource(d.qtyOf?.let { d.packs[it].kind.label() } ?: d.unit.label())
     val tooMany = d.qtyMilli > MOST_QTY
+    ui.asksHolds?.let { holder -> return Typing({ Stand(d.product()) {} }) { HoldsAsk(holder, { on.holdsIs(null) }) { on.holdsIs(it) } } }
     Typing({
         Stand(d.product()) {
             Text(d.qty.ifEmpty { "–" }, style = priceStyle(60.sp, if (d.qty.isEmpty()) Ink.soft else Ink.dark), maxLines = 1)
-            if (d.qtyOf != null || d.unit != SellUnit.PIECE) Text(if (d.qtyOf == null || d.qtyMilli == 0L) name else "$name = ${amountText(d.qtyMilli, d)}", style = MaterialTheme.typography.titleSmall, color = Ink.soft, textAlign = TextAlign.Center, maxLines = 2)
+            if (d.qtyOf != null || d.unit != SellUnit.PIECE) Text(if (d.qtyOf == null || d.qtyMilli == 0L) name else "${d.qty} $name = ${amountText(d.qtyMilli, d)}", style = MaterialTheme.typography.titleSmall, color = Ink.soft, textAlign = TextAlign.Center, maxLines = 2)
         }
     }) {
         if (tooMany) Notice(stringResource(R.string.edit_too_big), Ink.redText)

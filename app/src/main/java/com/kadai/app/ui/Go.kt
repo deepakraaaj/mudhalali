@@ -16,13 +16,16 @@ object Go {
     /** Looks for a photo of one item on Google and keeps the one chosen. */
     const val FIND_PHOTO = "findPhoto/{id}"
     fun findPhoto(id: Long) = "findPhoto/$id"
-    const val COUNT = "count"
+    const val COUNT = "count?ids={ids}"
+    /** How many there are of [items], one by one, or of the few most worth counting. */
+    fun count(items: List<Long> = emptyList()) = "count?ids=${items.joinToString(",")}"
+    /** The shop's own items in one group. */
+    const val GROUP = "group/{name}"
+    fun group(name: String) = "group/$name"
     /** Where stock and new items come in. */
     const val ADD = "add?search={search}"
     fun add(search: String = "") = "add?search=${Uri.encode(search)}"
     const val ASKS = "asks"
-    /** Jars and boxes on the counter and strips on hooks: what to fill, what to buy. */
-    const val COUNTER = "counter"
 
     // Camera
     const val SCAN = "scan"

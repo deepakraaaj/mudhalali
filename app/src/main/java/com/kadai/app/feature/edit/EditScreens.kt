@@ -21,6 +21,6 @@ fun NavGraphBuilder.editScreens(nav: NavController) {
         EditRoute(nav, args.getLong("id"), args.getString("barcode").orEmpty(), args.getString("name").orEmpty(), args.getBoolean("stock"))
     }
     composable(Go.FIND_PHOTO, listOf(navArgument("id") { type = NavType.LongType })) { FindPhotoRoute(nav, it.arguments!!.getLong("id")) }
-    composable(Go.COUNT) { CountRoute(nav) }
+    composable(Go.COUNT, listOf(navArgument("ids") { defaultValue = "" })) { CountRoute(nav) }
     composable(Go.ASKS) { AsksRoute(nav) }
 }

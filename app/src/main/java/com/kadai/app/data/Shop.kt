@@ -50,20 +50,20 @@ class Shop(val db: AppDb, private val clock: Clock = Clock.systemDefaultZone()) 
 
     // ---- Products ----
 
-    /** [group] and [brand] narrow it down; null means any. */
-    fun shelf(search: String, filter: ShelfFilter, group: String? = null, brand: String? = null): PagingSource<Int, Product> =
-        products.page(shelfQuery(search, filter, null, group, brand))
+    /** [group] and [brand] narrow it down; null means any. [toFill] are jars to fill from inside, shown with what is low. */
+    fun shelf(search: String, filter: ShelfFilter, group: String? = null, brand: String? = null, toFill: List<Long> = emptyList()): PagingSource<Int, Product> =
+        products.page(shelfQuery(search, filter, null, group, brand, toFill))
 
     suspend fun find(search: String, limit: Int = 8): List<Product> = products.list(shelfQuery(search, ShelfFilter.ALL, limit))
 
-    private fun shelfQuery(search: String, filter: ShelfFilter, limit: Int?, group: String? = null, brand: String? = null): SimpleSQLiteQuery {
+    private fun shelfQuery(search: String, filter: ShelfFilter, limit: Int?, group: String? = null, brand: String? = null, toFill: List<Long> = emptyList()): SimpleSQLiteQuery {
         val args = mutableListOf<Any>()
         val where = StringBuilder("archived = 0")
         when (filter) {
             ShelfFilter.ALL -> Unit
             ShelfFilter.SELL_FIRST -> { where.append(" AND stockMilli > 0 AND nextExpiryDay <= ?"); args += today() + SOON_DAYS }
             ShelfFilter.FINISHED -> where.append(" AND stockMilli <= 0 AND countedAt IS NOT NULL")
-            ShelfFilter.LOW -> where.append(" AND stockMilli > 0 AND stockMilli <= lowMilli")
+            ShelfFilter.LOW -> where.append(" AND (stockMilli > 0 AND stockMilli <= lowMilli OR id IN (${toFill.joinToString(",")}))")
         }
         if (group != null) { where.append(" AND category = ?"); args += group }
         if (brand != null) { where.append(" AND brand = ?"); args += brand }

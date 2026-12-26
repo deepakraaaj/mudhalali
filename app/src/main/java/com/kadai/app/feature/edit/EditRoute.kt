@@ -44,6 +44,7 @@ interface EditActions {
     fun go(step: Step) {}
     fun save(openExpiry: Boolean = false) {}
     fun startAdding() {}
+    fun holdsIs(milli: Long?) {}
     fun camera() {}
     fun gallery() {}
     fun chooseGroup(name: String) {}
@@ -119,6 +120,7 @@ fun EditRoute(nav: NavController, id: Long, barcode: String, name: String, stock
         override fun go(step: Step) = vm.go(step)
         override fun save(openExpiry: Boolean) = vm.save(openExpiry)
         override fun startAdding() = vm.startAdding()
+        override fun holdsIs(milli: Long?) = vm.holdsIs(milli)
         override fun camera() = camera.invoke()
         override fun gallery() = gallery.invoke()
         override fun chooseGroup(name: String) = vm.chooseGroup(name)
@@ -136,7 +138,7 @@ fun EditRoute(nav: NavController, id: Long, barcode: String, name: String, stock
         else EditContent(ui, moneyVisible(), actions)
     }
 
-    if (askDelete) Ask(stringResource(R.string.edit_delete_q), stringResource(R.string.delete), stringResource(R.string.cancel), { askDelete = false; vm.delete() }, { askDelete = false }, { askDelete = false }, Ink.redText)
+    if (askDelete) Ask(stringResource(R.string.edit_delete_q, ui.draft.product().let { listOf(it.names(app.prefs.language).first, it.sizeLabel) }.filter { it.isNotBlank() }.joinToString(" ")), stringResource(R.string.delete), stringResource(R.string.cancel), { askDelete = false; vm.delete() }, { askDelete = false }, { askDelete = false }, Ink.redText)
     if (askLeave) Ask(
         stringResource(R.string.edit_leave_q), stringResource(R.string.save), stringResource(R.string.edit_dont_save),
         { askLeave = false; vm.save() }, { if (askLeave) { askLeave = false; nav.popBackStack() } }, { askLeave = false },

@@ -2,18 +2,25 @@ package com.kadai.app.feature.edit
 
 import com.kadai.app.feature.setup.Aisle
 import com.kadai.app.feature.setup.StarterItem
+import com.kadai.app.feature.setup.quotes
 
 private fun words(text: String) = text.lowercase().split(Regex("[^\\p{L}\\p{M}\\p{N}]+")).filter { it.length > 1 && !it[0].isDigit() }
 
-/** Guesses an item's group from its name, going by the ready list. Null when that is not clear. */
-class GroupGuess(items: List<StarterItem>) {
+/** Guesses an item's group from its name, going by the ready list. Null when that is not clear. [branded] also holds the brands: "Kurkure" alone is a snack. */
+class GroupGuess(items: List<StarterItem>, branded: List<StarterItem> = emptyList()) {
     private val list = items.distinctBy { it.aisle to it.nameEn }
     private val names = list.flatMap { i -> listOf(i.nameEn, i.nameTa).map { words(it).toSet() to i.aisle } }.filter { it.first.isNotEmpty() }
     /** For each word, how many items of each group have it. */
     private val seen: Map<String, Map<Aisle, Int>> = list.flatMap { i -> words("${i.nameEn} ${i.nameTa} ${i.brand}").distinct().map { it to i.aisle } }
         .groupBy({ it.first }, { it.second }).mapValues { (_, aisles) -> aisles.groupingBy { it }.eachCount() }
 
-    operator fun invoke(name: String): Aisle? {
+    private val makers = branded.filter { it.brand.isNotEmpty() }.groupBy { words(it.brand).toSet() }.mapValues { (_, all) -> all.map { it.aisle }.distinct().singleOrNull() }
+
+    operator fun invoke(name: String): Aisle? = byItem(name) ?: words(name.replace(quotes, "")).let { said ->
+        makers.entries.filter { it.key.isNotEmpty() && said.containsAll(it.key) }.map { it.value }.distinct().singleOrNull()
+    }
+
+    private fun byItem(name: String): Aisle? {
         val known = words(name).filter { it in seen }
         // What a thing is comes last, in Tamil and in English: "rice bran oil" is oil.
         val last = known.lastOrNull() ?: return null

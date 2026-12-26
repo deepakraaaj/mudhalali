@@ -52,7 +52,7 @@
     <string name="edit_not_bigger">உள்ளே ஒன்றுக்கு மேல் இருக்கணும்</string>
     <string name="edit_same_size">இன்னொரு பேக்லயும் இதே அளவு இருக்கு</string>
     <string name="edit_delete">இந்த பொருளை நீக்கு</string>
-    <string name="edit_delete_q">இந்த பொருளை கடையிலிருந்து நீக்கலாமா?</string>
+    <string name="edit_delete_q">%s – கடையிலிருந்து நீக்கலாமா?</string>
     <string name="edit_leave_q">மாற்றியதை சேமிக்கலாமா?</string>
     <string name="edit_dont_save">சேமிக்க வேண்டாம்</string>
     <string name="edit_saved">சேமிச்சாச்சு</string>
@@ -109,4 +109,5 @@
     <string name="edit_brand_q">எந்த பிராண்ட்?</string>
     <string name="edit_brand_none">பிராண்ட் இல்லை</string>
     <string name="edit_brand_new">பிராண்ட் பேர்</string>
+    <string name="edit_skip_rest">மீதி எல்லாம் விடு</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="edit_not_bigger">It must hold more than one</string>
     <string name="edit_same_size">Another pack holds the same</string>
     <string name="edit_delete">Remove this item</string>
-    <string name="edit_delete_q">Remove this item from the shop?</string>
+    <string name="edit_delete_q">Remove %s from the shop?</string>
     <string name="edit_leave_q">Save the changes?</string>
     <string name="edit_dont_save">Do not save</string>
     <string name="edit_saved">Saved</string>
@@ -109,4 +109,5 @@
     <string name="edit_brand_q">Which brand?</string>
     <string name="edit_brand_none">No brand</string>
     <string name="edit_brand_new">Brand name</string>
+    <string name="edit_skip_rest">Skip the rest</string>
 </resources>

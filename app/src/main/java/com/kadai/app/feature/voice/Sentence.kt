@@ -77,6 +77,7 @@ private val units: Map<String, UnitWord> = buildMap {
     add(1000, null, PackKind.TRAY, "tray trays அட்டை ட்ரே டிரே")
     add(1000, null, PackKind.SACK, "sack sacks bag bags மூட்டை moottai mootai moota சாக்கு சிப்பம்")
     add(1000, null, PackKind.TIN, "tin tins டின்")
+    add(1000, null, PackKind.JAR, "jar jars dabba dappa ஜார் டப்பா டப்பாக்கள்")
 }
 private val egg = soundOf("முட்டை")
 

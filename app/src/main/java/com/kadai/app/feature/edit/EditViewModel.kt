@@ -11,6 +11,9 @@ import com.kadai.app.data.Product
 import com.kadai.app.domain.ONE
 import com.kadai.app.feature.setup.StarterItem
 import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.setup.withBrands
+import com.kadai.app.feature.shelf.holder
+import com.kadai.app.feature.shelf.setHolds
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +50,8 @@ data class EditUi(
     val heard: List<String> = emptyList(),
     /** Brands to choose from: those of this group on the shelf first, then those of the ready list. */
     val brands: List<String> = emptyList(),
+    /** Set while adding to a jar, box or strip nobody has said the size of: asked before how many came. */
+    val asksHolds: PackKind? = null,
     val busy: Boolean = false,
     /** False until the item is read, so no wrong question flashes by. */
     val ready: Boolean = true,
@@ -83,7 +88,7 @@ class EditViewModel(
         val kept = saved.get<Draft>("draft")
         val keptTrail = saved.get<ArrayList<Step>>("trail")
         viewModelScope.launch {
-            withContext(Dispatchers.IO) { starters = app.readStarter(); GroupGuess(starters) }.let { guess = it }
+            withContext(Dispatchers.IO) { starters = app.readStarter(); GroupGuess(starters, withBrands(starters, app.readBrands()).all) }.let { guess = it }
             if (id == 0L && _ui.value.ready) update { it }
             if (_ui.value.step == Step.BRAND) loadBrands()
         }
@@ -152,7 +157,7 @@ class EditViewModel(
             // Leaving "add stock" without adding forgets the amount typed there.
             val leaves = it.adding && left == listOf(Step.ALL)
             it.copy(
-                trail = left, heard = emptyList(), adding = it.adding && !leaves,
+                trail = left, heard = emptyList(), asksHolds = null, adding = it.adding && !leaves,
                 draft = if (leaves) original else if (it.step == Step.PACK) it.draft.copy(editRow = null) else it.draft,
             )
         }
@@ -167,7 +172,24 @@ class EditViewModel(
         if (next == null || Step.ALL in now.trail) back() else go(next)
     }
 
-    fun startAdding() = update { it.copy(adding = true, trail = it.trail + Step.QTY) }
+    fun startAdding() = update {
+        val holder = it.draft.product().holder
+        val at = it.draft.packs.indexOfFirst { p -> p.kind == holder }.takeIf { i -> i >= 0 }
+        // Candy comes by the jar and packets by the strip, so that is what is counted unless the owner says otherwise.
+        it.copy(adding = true, trail = it.trail + Step.QTY, draft = it.draft.copy(qtyOf = at), asksHolds = holder.takeIf { at == null })
+    }
+
+    /** What one jar holds, kept for good. Null counts single pieces this time. */
+    fun holdsIs(milli: Long?) {
+        val holder = _ui.value.asksHolds ?: return
+        if (milli == null) return _ui.update { it.copy(asksHolds = null) }
+        viewModelScope.launch {
+            try { shop.setHolds(id, holder, milli) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { return@launch _events.send(EditEvent.Failed) }
+            val packs = toRows(shop.packs(id).first())
+            original = original.copy(packs = packs)
+            update { it.copy(asksHolds = null, draft = it.draft.copy(packs = packs, qtyOf = packs.indexOfFirst { p -> p.kind == holder })) }
+        }
+    }
 
     fun takeSuggestion() {
         val s = _ui.value.suggestion ?: return

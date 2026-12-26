@@ -2,14 +2,13 @@ package com.kadai.app
 
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.*
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import com.kadai.app.data.*
+import com.kadai.app.feature.edit.editScreens
+import com.kadai.app.feature.setup.setupScreens
 import com.kadai.app.feature.shelf.*
 import com.kadai.app.ui.Go
 import kotlinx.coroutines.flow.first
@@ -36,7 +35,7 @@ class CounterTest {
 
     private fun add(name: String, shape: PackShape, full: Int?, pieces: Int?, color: Int = 0xC06A1E, category: String = "SWEET", size: String = "") = runBlocking {
         val packs = listOfNotNull(full?.let { Pack(0, 0, PackKind.valueOf(shape.name), it * 1000L) })
-        shop.saveProduct(Product(nameEn = name, shape = shape, category = category, sizeLabel = size, pricePaise = 1_00, color = color), packs).also { id -> if (pieces != null) shop.setCount(id, pieces * 1000L) }
+        shop.saveProduct(Product(nameEn = name, lowMilli = full?.let { it * 250L } ?: 20_000, shape = shape, category = category, sizeLabel = size, pricePaise = 1_00, color = color), packs).also { id -> if (pieces != null) shop.setCount(id, pieces * 1000L) }
     }
     private fun all() = runBlocking { shop.counter().first() }
     private fun one(id: Long) = all().single { it.product.id == id }
@@ -74,27 +73,85 @@ class CounterTest {
         assertEquals(24_000, counterTotal(12_000, 0, 2))
     }
 
-    @Test fun `from the stock page, a few taps say how full a jar is`() {
+    private fun seen(text: String, whole: Boolean = true) = phone.waitUntil(5_000) { phone.onAllNodesWithText(text, substring = !whole).fetchSemanticsNodes().isNotEmpty() }
+    private fun tap(text: String) { seen(text); phone.onNodeWithText(text).let { runCatching { it.performScrollTo() }; it.performClick() } }
+    private fun open(start: String) = phone.show { val nav = rememberNavController(); NavHost(nav, start) { shelfScreens(nav); editScreens(nav); setupScreens(nav) } }
+
+    @Test fun `saying how much a jar holds changes no stock, and can be taken back`() = runBlocking {
+        val id = add("Orange candy", PackShape.JAR, 100, 300)
+        val undo = shop.setHolds(id, PackKind.JAR, 150_000)
+        fun now() = runBlocking { app.db.products().get(id)!!.let { Triple(it.stockMilli, it.lowMilli, app.db.products().packs(id).map { p -> p.holdsMilli }) } }
+        assertEquals(Triple(300_000L, 37_000L, listOf(150_000L)), now())
+        undo(); assertEquals(Triple(300_000L, 25_000L, listOf(100_000L)), now())
+    }
+
+    @Test fun `the count sheet keeps the exact number until a level is touched`() {
+        val saved = mutableListOf<Long>()
+        val packs = listOf(Pack(1, 1, PackKind.JAR, 100_000))
+        phone.show { LevelSheet(Product(1, nameEn = "Orange candy", shape = PackShape.JAR, category = "SWEET", stockMilli = 163_000, countedAt = 1), PackKind.JAR, packs, "en", {}, {}) { saved += it } }
+        phone.onNodeWithText("Save").assertIsNotEnabled()
+        phone.onNodeWithContentDescription("One more").performClick()
+        phone.onNodeWithText("Save: 263").performClick()
+        phone.onNodeWithText("Empty").performClick(); phone.onNodeWithText("Open the next jar and fill it").assertExists()
+        phone.onNodeWithText("Half").performClick(); phone.onNodeWithText("Save: about 250").performClick()
+        assertEquals(listOf(263_000L, 250_000L), saved)
+    }
+
+    @Test fun `on its own page a jar is counted by a look`() {
         val id = add("Orange candy", PackShape.JAR, null, null)
-        phone.show { val nav = rememberNavController(); NavHost(nav, Go.ADD) { shelfScreens(nav) } }
-        fun seen(text: String) = phone.waitUntil(5_000) { phone.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
-        seen("Jars and hanging packets"); phone.onNodeWithText("Jars and hanging packets").performClick()
-        seen("How full?"); phone.onNodeWithText("Orange candy").performClick()
-        seen("100"); phone.onNodeWithText("100").performClick()
-        seen("Half"); phone.onNodeWithText("Half").performClick(); phone.onNodeWithContentDescription("One more").performClick()
-        phone.onNodeWithText("Save: about 150").performClick()
+        open(Go.group("SWEET"))
+        phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Orange candy", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        phone.onNode(hasContentDescription("Orange candy", substring = true)).performClick()
+        tap("Count"); tap("100"); tap("Half"); phone.onAllNodesWithContentDescription("One more").onLast().performClick()
+        tap("Save: about 150")
         phone.waitUntil(5_000) { state(id) == Triple(Need.FINE, 50L, 1L) }
         assertEquals(listOf(PackKind.JAR to 100_000L), runBlocking { shop.packs(id).first() }.map { it.kind to it.holdsMilli })
+    }
+
+    @Test fun `two came in means two jars, and what one holds is asked once`() {
+        val id = add("Orange candy", PackShape.JAR, null, null)
+        open(Go.group("SWEET"))
+        fun more(first: Boolean) {
+            phone.waitUntil(5_000) { phone.onAllNodesWithText("Add stock").fetchSemanticsNodes().isNotEmpty() }
+            tap("Add stock"); if (first) { seen("How many are in one full jar?"); phone.shot("jar-holds"); tap("100") }
+            seen("jar"); phone.onNodeWithText("2").performClick(); seen("2 jar = 200", whole = false); phone.photos(); phone.shot("jar-came")
+            tap("Next"); tap("Add without a date"); phone.waitForIdle(); phone.shot("jar-after")
+        }
+        phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Orange candy", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        phone.onNode(hasContentDescription("Orange candy", substring = true)).performClick()
+        more(true); phone.waitUntil(5_000) { runBlocking { app.db.products().get(id)!!.stockMilli } == 200_000L }
+        more(false); phone.waitUntil(5_000) { runBlocking { app.db.products().get(id)!!.stockMilli } == 400_000L }
+    }
+
+    @Test fun `what to fill is among the low ones on the front`() {
+        add("Orange candy", PackShape.JAR, 100, 220); add("Eclairs", PackShape.JAR, 100, 90)
+        open(Go.SHELF)
+        phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Low, 1")).fetchSemanticsNodes().isNotEmpty() }
+        phone.onNodeWithContentDescription("Low, 1").performClick()
+        phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Fill it", substring = true)).fetchSemanticsNodes().size == 1 }
+        phone.onNode(hasContentDescription("Fill it", substring = true)).performClick()
+        tap("I filled it")
+        phone.waitUntil(5_000) { all().none { it.need == Need.FILL } }
+    }
+
+    @Config(qualifiers = "+ta") @Test fun `in Tamil`() {
+        app.prefs.language = "ta"
+        val candy = add("Orange candy", PackShape.JAR, 100, 220); add("Pulse", PackShape.JAR, 100, 80, 0x6E8A2A)
+        open(Go.group("SWEET")); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Pulse", substring = true)).fetchSemanticsNodes().isNotEmpty() }; phone.shot("jars-group-ta")
+        phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), "ta", {}, {}) {} }; phone.waitForIdle(); phone.shot("jars-sheet-ta")
+        phone.show { HoldsAsk(PackKind.JAR, {}) {} }; phone.waitForIdle(); phone.shot("jars-holds-ta")
+        open("product/$candy?pack=0"); phone.waitUntil(5_000) { phone.onAllNodesWithText("₹1").fetchSemanticsNodes().isNotEmpty() }; phone.shot("jars-item-ta")
     }
 
     @Test fun pictures() {
         val candy = add("Orange candy", PackShape.JAR, 100, 220); add("Eclairs", PackShape.JAR, 100, 60, 0x5A3A78); add("Honey candy", PackShape.JAR, 100, 10, 0xB8402A); add("Pulse", PackShape.JAR, null, null, 0x6E8A2A)
         add("Dairy Milk", PackShape.BOX, 24, 14, 0x4A2F78); add("KitKat", PackShape.BOX, 24, 100, 0xA8282A)
-        add("Lays potato chips", PackShape.SARAM, 12, 15, 0xC9A21A, "SNACK", "₹10"); add("Kurkure masala puffs", PackShape.SARAM, 12, 8, 0xD8641E, "SNACK", "₹10"); add("Clinic Plus shampoo", PackShape.SARAM, 16, 0, 0x2F6FB0, "BATH", "₹2")
-        val items = all()
-        for (lang in listOf("en", "ta")) { phone.show { CounterContent(items, lang, {}, {}) {} }; phone.waitForIdle(); phone.shot("counter-$lang") }
-        phone.show { CounterSheet(one(candy), "ta", {}) { _, _ -> } }; phone.waitForIdle(); phone.shot("counter-sheet")
-        phone.show { val nav = rememberNavController(); NavHost(nav, Go.ADD) { shelfScreens(nav) } }
-        phone.waitUntil(5_000) { phone.onAllNodesWithText("Jars and hanging packets").fetchSemanticsNodes().isNotEmpty() }; phone.photos(); phone.shot("counter-stock")
+        for (lang in listOf("en")) {
+            open(Go.group("SWEET")); phone.waitUntil(5_000) { phone.onAllNodes(hasContentDescription("Pulse", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            phone.photos(); phone.shot("jars-group-$lang")
+            open(Go.PRODUCT.replace("{id}", "$candy").replace("{pack}", "0")); phone.waitUntil(5_000) { phone.onAllNodesWithText("₹1").fetchSemanticsNodes().isNotEmpty() }
+            phone.photos(); phone.shot("jars-item-$lang")
+            phone.show { LevelSheet(runBlocking { app.db.products().get(candy)!! }, PackKind.JAR, listOf(Pack(0, candy, PackKind.JAR, 100_000)), lang, {}, {}) {} }; phone.waitForIdle(); phone.shot("jars-sheet-$lang")
+        }
     }
 }

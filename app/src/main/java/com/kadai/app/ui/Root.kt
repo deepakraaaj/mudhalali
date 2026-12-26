@@ -170,7 +170,8 @@ fun KadaiRoot() {
                     shelfScreens(nav); editScreens(nav); scanScreens(nav); billScreens(nav)
                     moneyScreens(nav); brainScreens(nav); voiceScreens(nav); setupScreens(nav)
                 }
-                SnackbarHost(host, Modifier.align(Alignment.BottomCenter)) { Said(it) }
+                // Under the title: at the bottom it would cover the button the owner needs next.
+                SnackbarHost(host, Modifier.align(Alignment.TopCenter).padding(top = 56.dp)) { Said(it) }
             }
             if (onTab) Tabs(route) { if (it == Go.SCAN) nav.navigate(it) else nav.openTab(it) }
         }

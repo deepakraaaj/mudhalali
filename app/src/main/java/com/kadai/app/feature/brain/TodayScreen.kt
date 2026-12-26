@@ -164,10 +164,10 @@ private fun Action.route(today: Long): String = when (kind) {
     Kind.EXPIRED, Kind.FRONT -> Go.product(product!!.id)
     Kind.OFFER -> Go.offer(product!!.id)
     Kind.RETURN, Kind.ASK_RETURN, Kind.REORDER -> Go.salesman(party?.id ?: 0)
-    Kind.SLOW -> if (sure) Go.offer(product!!.id) else Go.COUNT
+    Kind.SLOW -> if (sure) Go.offer(product!!.id) else Go.count()
     Kind.COLLECT, Kind.PAY -> Go.party(party!!.id)
     Kind.CLOSE -> closeDay(today - 1)
-    Kind.COUNT -> Go.COUNT
+    Kind.COUNT -> Go.count()
 }
 
 @Composable

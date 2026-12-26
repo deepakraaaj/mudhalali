@@ -96,7 +96,7 @@ class EditFlowTest {
         tap("Saram, box")
         tap("saram"); tap("1"); tap("6"); see("1 saram = 16 sachets"); tap("OK")
         tap("box"); tap("8"); see("1 box = 8 saram = 128 sachets"); tap("OK"); tap("OK")
-        tap("box"); tap("2"); see("box = 256 sachets"); tap("Put on shelf")
+        tap("box"); tap("2"); see("2 box = 256 sachets"); tap("Put on shelf")
         see("home")
         val p = product("clinic")
         assertEquals(256_000L, p.stockMilli)
@@ -137,7 +137,7 @@ class EditFlowTest {
     @Test fun `removing an item asks first`() {
         val id = shampoo("111")
         go(Go.edit(id)); see("Change item")
-        phone.onNodeWithText("Remove this item").performScrollTo().performClick(); see("Remove this item from the shop?"); tap("Delete"); see("home")
+        phone.onNodeWithText("Remove this item").performScrollTo().performClick(); see("Remove Shampoo from the shop?"); tap("Delete"); see("home")
         assertNull(runBlocking { shop.findBarcode("111") })
     }
 
@@ -152,7 +152,7 @@ class EditFlowTest {
     @Test fun `counting writes only what was answered`() {
         val old = Shop(shop.db, java.time.Clock.offset(java.time.Clock.systemDefaultZone(), java.time.Duration.ofDays(-20)))
         val (tea, salt) = runBlocking { listOf("Tea", "Salt").map { n -> old.saveProduct(Product(nameEn = n)).also { old.addStock(it, 14_000) } } }
-        go(Go.COUNT)
+        go(Go.count())
         tap("12"); tap("Skip"); tap("Save"); see("home")
         val (a, b) = runBlocking { listOf(tea, salt).map { shop.product(it).first()!! } }
         assertEquals(12_000L, a.stockMilli); assertEquals(14_000L, b.stockMilli)

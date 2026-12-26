@@ -3,6 +3,7 @@ package com.kadai.app.feature.setup
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -56,7 +57,12 @@ data class Family(val rows: List<BrandRow>) { val members = rows.flatMap { it.pl
 data class BrandRow(val nameEn: String, val nameTa: String, val places: List<Int>)
 
 /** The ready list with brands and sizes filled in. A family is shown once, at its key; its other members are [hidden]. */
-data class ReadyList(val all: List<StarterItem>, val families: Map<Int, Family> = emptyMap(), val hidden: Set<Int> = emptySet())
+data class ReadyList(val all: List<StarterItem>, val families: Map<Int, Family> = emptyMap(), val hidden: Set<Int> = emptySet()) {
+    /** Lays and Kurkure are asked for by brand, so each one stands by itself in front of its family. Its place, and the family's. */
+    val front: Map<Int, Int> = families.filterKeys { all[it].aisle == Aisle.SNACK }.flatMap { (key, f) ->
+        f.rows.drop(1).map { row -> (row.places.firstOrNull { all[it].rupees == 10L } ?: row.places.first()) to key }
+    }.toMap()
+}
 
 class Brand(val nameEn: String, val nameTa: String, val sizes: List<String>)
 class BrandChart(val group: String, val brands: List<Brand>)
@@ -108,15 +114,25 @@ fun withBrands(items: List<StarterItem>, charts: Map<String, BrandChart>): Ready
 
 /** The item's plain name, and every name it goes by with a brand: Aashirvaad atta is wheat flour. An item that is not in the list loses its brand's name. */
 fun ReadyList.itemOf(product: Product): Pair<String, List<String>> {
-    val names = families.mapValues { (_, f) -> f.members.map { all[it].nameEn }.distinct() }
-    val at = names.entries.firstOrNull { (_, all) -> all.any { it.equals(product.nameEn, ignoreCase = true) } }
-    val item = at?.let { all[it.key].nameEn } ?: if (product.brand.isEmpty()) product.nameEn else product.nameEn.replaceFirst("${product.brand} ", "", ignoreCase = true)
-    return item to at?.value.orEmpty() + item + product.nameEn
+    val at = familyOf(product)
+    val item = at?.let { all[it].nameEn } ?: if (product.brand.isEmpty()) product.nameEn else product.nameEn.replaceFirst("${product.brand} ", "", ignoreCase = true)
+    return item to at?.let { families.getValue(it) }?.members.orEmpty().flatMap { listOf(all[it].nameEn, all[it].nameTa) }.distinct() + item + product.nameEn
+}
+
+/** The family [product] belongs to, by its English or Tamil name. A snack may carry only its brand's name: "Lay's". */
+fun ReadyList.familyOf(product: Product): Int? {
+    fun plain(name: String) = name.trim().lowercase().replace(quotes, "")
+    val mine = listOf(product.nameEn, product.nameTa).filter { it.isNotBlank() }.map(::plain)
+    return families.entries.firstOrNull { (key, f) ->
+        f.members.any { plain(all[it].nameEn) in mine || plain(all[it].nameTa) in mine } ||
+            key in front.values && f.rows.drop(1).any { plain(it.nameEn) in mine || plain(it.nameTa) in mine }
+    }?.key
 }
 
 /** What [search] finds in the ready list, each name once, leaving out what is on the [shelf]. Names that begin with it come first. */
-fun ReadyList.find(search: String, shelf: Map<String, Long>): List<StarterItem> = PickState(all, search = search, families = families, hidden = hidden).visible.map { all[it] }
-    .filter { it.priceIn(shelf) == null }.distinctBy { it.nameEn }
+fun ReadyList.find(search: String, shelf: Map<String, Long>): List<StarterItem> = PickState(all, search = search, families = families, hidden = hidden, front = front).visible
+    // A family stays while any brand or size of it is missing.
+    .filter { i -> (families[i]?.members ?: listOf(i)).any { all[it].priceIn(shelf) == null } }.map { all[it] }.distinctBy { it.nameEn }
     .sortedBy { item -> listOf(item.nameEn, item.nameTa).none { name -> name.lowercase().split(' ').any { it.startsWith(search.trim().lowercase().substringBefore(' ')) } } }
 
 /** One brand in one size: [product] when the shop has it, otherwise [starter], ready to add. */
@@ -148,7 +164,7 @@ fun BrandCard(name: String, art: Product?, marked: Boolean, modifier: Modifier, 
 
 /** The sizes on top, and under them every brand that comes in the open size, with its price once the shop has it. */
 @Composable
-fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (Int) -> Unit, onDone: () -> Unit) = Column(Modifier.fillMaxWidth()) {
+fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (Int) -> Unit, onOwned: (Int) -> Unit, onDone: () -> Unit) = Column(Modifier.fillMaxWidth()) {
     // The item as the ready list has it, in its usual size.
     val plain = state.all[family.rows.first().places.min()]
     val sizes = family.rows.first().places.map { state.all[it].size }
@@ -172,7 +188,7 @@ fun FamilySheet(state: PickState, family: Family, language: String, onToggle: (I
                 val chosen = i in state.chosen
                 BrandCard(
                     if (row.nameEn.isEmpty()) stringResource(R.string.shelf_no_brand) else if (language == "ta") row.nameTa else row.nameEn, state.all[i].product(), chosen,
-                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).toggleable(chosen || have, enabled = !have, role = Role.Checkbox, onValueChange = { onToggle(i) }),
+                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(14.dp)).then(if (have) Modifier.clickable(role = Role.Button) { onOwned(i) } else Modifier.toggleable(chosen, role = Role.Checkbox, onValueChange = { onToggle(i) })),
                 ) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (have) PriceTag(state.prices[i] ?: 0)

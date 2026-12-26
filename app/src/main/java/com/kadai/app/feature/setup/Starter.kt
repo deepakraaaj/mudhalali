@@ -11,6 +11,7 @@ import com.kadai.app.data.Product
 import com.kadai.app.data.SellUnit
 import com.kadai.app.data.Shop
 import com.kadai.app.domain.parseQty
+import com.kadai.app.feature.shelf.counterTotal
 import com.kadai.app.domain.rupeeSize
 
 /** The groups of the ready list, in the order they are shown. Names match the first column of starter.tsv. */
@@ -38,29 +39,36 @@ data class StarterItem(
         aisle == Aisle.SNACK && shape == PackShape.SARAM -> "chips சிப்ஸ்"
         else -> ""
     }
-    private val words = "$nameEn $nameTa $brand $size $kind".lowercase()
-    fun matches(search: String) = rupeeSize(search).lowercase().split(' ').all { it in words }
+    private val words = "$nameEn $nameTa $brand $size $kind".lowercase().replace(quotes, "")
+    fun matches(search: String) = rupeeSize(search).lowercase().replace(quotes, "").split(' ').all { it in words }
     fun isIn(shelf: Set<String>) = shelfKey(nameEn, size) in shelf || shelfKey(nameTa, size) in shelf
 
     /** What a packet sold by its price costs: 10 for "₹10", otherwise 0. */
     val rupees = size.substringAfter('₹', "0").toLong()
 
-    /** Its price in the shop, 0 when not set yet, or null when the shop does not have it. */
-    fun priceIn(shelf: Map<String, Long>) = shelf[shelfKey(nameEn, size)] ?: shelf[shelfKey(nameTa, size)]
+    /** What [shelf] says about it, or null when the shop does not have it. */
+    fun <T> priceIn(shelf: Map<String, T>): T? = shelf[shelfKey(nameEn, size)] ?: shelf[shelfKey(nameTa, size)]
 
     fun product() = Product(
+        // A strip is low when a quarter of the last one is left, not while a full one hangs there.
+        lowMilli = packs.firstOrNull { shape == PackShape.SARAM && it.first == PackKind.SARAM }?.let { counterTotal(it.second, 1, 0) } ?: lowMilli,
         nameEn = nameEn, nameTa = nameTa, sizeLabel = size, unit = unit, shape = shape, color = color,
-        trackExpiry = trackExpiry, lowMilli = lowMilli, pricePaise = rupees * 100, category = aisle.name, brand = brand, picture = picture,
+        trackExpiry = trackExpiry, pricePaise = rupees * 100, category = aisle.name, brand = brand, picture = picture,
     )
 }
+
+/** "Lay's" and "Lays" are the same brand. */
+internal val quotes = Regex("['’]")
 
 private fun shelfKey(name: String, size: String) = "${name.trim().lowercase()}|${size.filterNot { it == ' ' }.lowercase()}"
 
 fun List<ShelfName>.shelfKeys(): Set<String> = shelfPrices().keys
 
-fun List<ShelfName>.shelfPrices(): Map<String, Long> = flatMap { n ->
-    listOf(n.nameEn, n.nameTa).filter { it.isNotBlank() }.map { shelfKey(it, n.sizeLabel) to n.pricePaise }
+fun List<ShelfName>.byKey(): Map<String, ShelfName> = flatMap { n ->
+    listOf(n.nameEn, n.nameTa).filter { it.isNotBlank() }.map { shelfKey(it, n.sizeLabel) to n }
 }.toMap()
+
+fun List<ShelfName>.shelfPrices(): Map<String, Long> = byKey().mapValues { it.value.pricePaise }
 
 /** Reads starter.tsv. A bad line throws: the file ships with the app and a test reads all of it. */
 fun parseStarter(lines: Sequence<String>): List<StarterItem> = lines.filter { it.isNotBlank() && !it.startsWith("#") }.map { line ->

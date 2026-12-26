@@ -92,12 +92,12 @@ class EditShot {
     private val saram = Product(2, nameEn = "Shampoo", nameTa = "ஷாம்பு", shape = PackShape.SARAM, stockMilli = 212_000)
     private val rice = Product(3, picture = "ponni_boiled", nameEn = "Ponni rice", nameTa = "பொன்னி அரிசி", shape = PackShape.SACK, unit = com.kadai.app.data.SellUnit.KG, stockMilli = 12_500)
     private val counts = listOf(CountItem(coffee, emptyList()), CountItem(saram, listOf(Pack(1, 2, PackKind.SARAM, 16_000), Pack(2, 2, PackKind.BOX, 160_000))), CountItem(rice, emptyList()))
-    private fun count(name: String, ui: CountUi) { phone.show { CountContent(ui, {}, { _, _ -> }, {}, {}) }; phone.shot("ta-$name") }
+    private fun count(name: String, ui: CountUi) { phone.show { CountContent(ui, {}, { _, _ -> }, {}) {} }; phone.shot("ta-$name") }
 
     @Test fun countOne() = count("count-1", CountUi(counts))
     @Test fun countPhoto() = count("count-photo", CountUi(listOf(CountItem(Product(9, nameEn = "Toor dal", nameTa = "துவரம் பருப்பு", sizeLabel = "500 g", picture = "tata_toor", stockMilli = 14_000), emptyList())) + counts))
     @Test fun countTyping() {
-        phone.show { CountContent(CountUi(counts, 1), {}, { _, _ -> }, {}, {}) }
+        phone.show { CountContent(CountUi(counts, 1), {}, { _, _ -> }, {}) {} }
         phone.onNodeWithText("வேற எண்").performClick()
         phone.shot("ta-count-2")
     }

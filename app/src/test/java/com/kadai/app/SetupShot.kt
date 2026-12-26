@@ -42,7 +42,7 @@ class SetupShot {
     @Test fun pickLong() = pick("pick_long", PickState(items, items.indices.filter { items[it].aisle == Aisle.CLEAN }.toSet(), emptySet(), Aisle.CLEAN))
     @Test fun pickSachets() = pick("pick_search", PickState(items, emptySet(), emptySet(), search = "சின்ன பாக்கெட்"))
     @Test fun pickNone() = pick("pick_none", PickState(items, search = "xyz"))
-    @Test fun picked() = picture("picked") { PickedScreen(42, listOf(ShownPack(PackShape.SACK, "ponni_boiled"), ShownPack(PackShape.TIN, "gold_winner"), ShownPack(PackShape.BAG, "toor_dal"), ShownPack(PackShape.BAG, "tata_salt"), ShownPack(PackShape.BAG, "aachi_sambar"), ShownPack(PackShape.BAG, "sugar")), {}, {}, {}) }
+    @Test fun picked() = picture("picked") { PickedScreen(42, listOf(ShownPack(PackShape.SACK, "ponni_boiled"), ShownPack(PackShape.TIN, "gold_winner"), ShownPack(PackShape.BAG, "toor_dal"), ShownPack(PackShape.BAG, "tata_salt"), ShownPack(PackShape.BAG, "aachi_sambar"), ShownPack(PackShape.BAG, "sugar")), true, {}, {}, {}) }
 
     private fun price(name: String, item: Product, typed: String) = picture(name) { PriceScreen(PriceState(List(42) { item }, 12, typed), lang, {}, {}, {}, {}) }
     @Test fun price() = price("price", Product(nameEn = "Ponni boiled rice", nameTa = "பொன்னி புழுங்கல் அரிசி", unit = SellUnit.KG, shape = PackShape.SACK, color = 0x8A6D3B, picture = "ponni_boiled"), "58.5")

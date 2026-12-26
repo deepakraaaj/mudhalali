@@ -98,17 +98,7 @@
     <string name="shelf_no_price_yet">Set price</string>
     <string name="shelf_same_price">Same %s</string>
     <string name="shelf_daily_done">All of today\'s prices are set</string>
-    <string name="counter_title">Jars and hanging packets</string>
-    <string name="counter_none">Sweet jars, chocolate boxes and hanging packets show up here</string>
-    <string name="counter_add_candy">Candy and chocolate</string>
-    <string name="counter_add_chips">Lays, chips, Kurkure</string>
-    <string name="counter_buy">Buy more</string>
     <string name="counter_fill">Fill it</string>
-    <string name="counter_ask">How full?</string>
-    <string name="counter_left">%s left</string>
-    <string name="counter_inside">%d inside</string>
-    <string name="counter_to_fill">%d to fill</string>
-    <string name="counter_to_buy">%d to buy</string>
     <string name="counter_how_full">How full is it now?</string>
     <string name="counter_full">Full</string>
     <string name="counter_half">Half</string>
@@ -121,4 +111,8 @@
     <string name="counter_save">Save: about %s</string>
     <string name="counter_i_filled">I filled it</string>
     <string name="counter_filled">Filled</string>
+    <string name="counter_pieces">Count single pieces</string>
+    <string name="counter_open_next">Open the next %s and fill it</string>
+    <string name="counter_save_exact">Save: %s</string>
+    <string name="shelf_choose_brand">Choose a brand to see its price and stock</string>
 </resources>

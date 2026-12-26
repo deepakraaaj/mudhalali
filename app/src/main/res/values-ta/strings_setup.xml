@@ -124,4 +124,6 @@
     <plurals name="setup_backup_days"><item quantity="one">கடைசி பேக்கப்: %d நாள் முன்பு</item><item quantity="other">கடைசி பேக்கப்: %d நாள் முன்பு</item></plurals>
     <string name="setup_restore_here">இந்த போன்</string>
     <string name="setup_have_some">%d இருக்கு</string>
+    <string name="setup_count_why">அடுத்து: ஒவ்வொன்றும் எத்தனை இருக்கு?</string>
+    <string name="setup_count_now">எத்தனை இருக்கு, சொல்லு</string>
 </resources>

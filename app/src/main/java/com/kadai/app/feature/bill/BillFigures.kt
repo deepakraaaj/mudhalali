@@ -7,17 +7,17 @@ import kotlin.math.abs
 enum class BillUnit(val pack: PackKind?) {
     PIECE(null), KG(null), LITRE(null),
     PACKET(PackKind.PACKET), SARAM(PackKind.SARAM), BUNDLE(PackKind.BUNDLE), DOZEN(PackKind.DOZEN),
-    TRAY(PackKind.TRAY), BOX(PackKind.BOX), SACK(PackKind.SACK), TIN(PackKind.TIN),
+    TRAY(PackKind.TRAY), BOX(PackKind.BOX), SACK(PackKind.SACK), TIN(PackKind.TIN), JAR(PackKind.JAR),
 }
 
 private val unitWords: Map<String, BillUnit> = mapOf(
-    BillUnit.PIECE to "pc pcs pcs. pce piece pieces no nos each ea unit units sachet sachets btl btls bottle jar jars",
+    BillUnit.PIECE to "pc pcs pcs. pce piece pieces no nos each ea unit units sachet sachets btl btls bottle",
     BillUnit.KG to "kg kgs kilo", BillUnit.LITRE to "l lt ltr ltrs lit litre litres",
     BillUnit.PACKET to "pkt pkts packet packets pack packs pac pch pouch",
     BillUnit.SARAM to "saram sar strip strips str hanger hgr ladi", BillUnit.BUNDLE to "bdl bdls bundle bundles bndl",
     BillUnit.DOZEN to "doz dz dzn dozen", BillUnit.TRAY to "tray trays",
     BillUnit.BOX to "box boxes bx bxs case cases cs cse ctn ctns carton cartons crt cfc",
-    BillUnit.SACK to "bag bags sack sacks mootai moottai", BillUnit.TIN to "tin tins",
+    BillUnit.SACK to "bag bags sack sacks mootai moottai", BillUnit.TIN to "tin tins", BillUnit.JAR to "jar jars",
 ).flatMap { (unit, words) -> words.split(' ').map { it to unit } }.toMap()
 
 fun unitWord(text: String): BillUnit? = unitWords[text.lowercase().trim('.', '(', ')', ':', ',')]

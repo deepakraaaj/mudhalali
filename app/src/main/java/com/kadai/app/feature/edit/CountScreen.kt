@@ -52,12 +52,18 @@ import androidx.navigation.NavController
 import androidx.paging.map
 import com.kadai.app.KadaiApp
 import com.kadai.app.R
+import com.kadai.app.data.PackKind
 import com.kadai.app.data.SellUnit
+import com.kadai.app.data.notCounted
 import com.kadai.app.domain.ONE
 import com.kadai.app.domain.PackSize
 import com.kadai.app.domain.breakDown
 import com.kadai.app.domain.parseQty
 import com.kadai.app.domain.qty
+import com.kadai.app.feature.shelf.HoldsAsk
+import com.kadai.app.feature.shelf.fullOf
+import com.kadai.app.feature.shelf.holder
+import com.kadai.app.feature.shelf.setHolds
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
@@ -96,7 +102,7 @@ class CountViewModel(private val app: KadaiApp, private val saved: SavedStateHan
     init {
         viewModelScope.launch {
             // The same items as before when Android closed the app halfway through.
-            val items = saved.get<LongArray>("items")?.let { app.shop.countItems(it) } ?: app.shop.toCount()
+            val items = saved.get<LongArray>("items")?.let { app.shop.countItems(it) } ?: saved.get<String>("ids")?.takeIf { it.isNotEmpty() }?.let { ids -> app.shop.countItems(ids.split(',').map { it.toLong() }.toLongArray()) } ?: app.shop.toCount()
             val answers = (saved.get<LongArray>("answers") ?: longArrayOf()).toList().chunked(2) { it[0] to it[1] }.toMap()
             _ui.value = CountUi(items, (saved["at"] ?: 0).coerceAtMost(items.size), answers.filterKeys { id -> items.any { it.product.id == id } })
             saved["items"] = items.map { it.product.id }.toLongArray()
@@ -113,6 +119,15 @@ class CountViewModel(private val app: KadaiApp, private val saved: SavedStateHan
     fun answer(id: Long, milli: Long?) = move {
         if (it.items?.getOrNull(it.at)?.product?.id != id) it
         else it.copy(at = it.at + 1, answers = if (milli == null) it.answers - id else it.answers + (id to milli))
+    }
+
+    /** What one jar, box or strip holds is kept at once: it is no count, and stays true. */
+    fun holds(id: Long, holder: PackKind, milli: Long) {
+        viewModelScope.launch {
+            try { app.shop.setHolds(id, holder, milli) } catch (e: CancellationException) { throw e } catch (_: Exception) { return@launch _done.send(Saved(false, null)) }
+            val fresh = app.shop.countItems(longArrayOf(id)).single()
+            _ui.update { it.copy(items = it.items?.map { i -> if (i.product.id == id) fresh else i }) }
+        }
     }
 
     fun goTo(index: Int) = move { it.copy(at = index) }
@@ -147,32 +162,39 @@ fun CountRoute(nav: NavController) {
     }
     val back = { if (ui.at > 0) vm.goTo(ui.at - 1) else nav.popBackStack(); Unit }
     BackHandler(onBack = back)
-    CountContent(ui, back, vm::answer, vm::goTo) { if (ui.answers.isEmpty()) nav.popBackStack() else vm.save() }
+    CountContent(ui, back, vm::answer, vm::goTo, vm::holds) { if (ui.answers.isEmpty()) nav.popBackStack() else vm.save() }
 }
 
 @Composable
-fun CountContent(ui: CountUi, onBack: () -> Unit, onAnswer: (Long, Long?) -> Unit, onGoTo: (Int) -> Unit, onDone: () -> Unit) {
+fun CountContent(ui: CountUi, onBack: () -> Unit, onAnswer: (Long, Long?) -> Unit, onGoTo: (Int) -> Unit, onHolds: (Long, PackKind, Long) -> Unit = { _, _, _ -> }, onDone: () -> Unit) {
     val items = ui.items ?: return
     when {
         items.isEmpty() -> Page(stringResource(R.string.edit_count_title), onBack) { Empty(stringResource(R.string.edit_count_none), action = stringResource(R.string.back), onAction = onBack) }
         ui.at < items.size -> Page(
             stringResource(R.string.edit_count_q), onBack, Modifier.fillMaxSize(),
             { Text("${ui.at + 1} / ${items.size}", Modifier.padding(end = 18.dp), style = MaterialTheme.typography.titleMedium, color = Ink.soft) },
-        ) { key(ui.at) { val item = items[ui.at]; CountOne(item) { onAnswer(item.product.id, it) } } }
+        ) { val item = items[ui.at]; key(ui.at, item.packs) { CountOne(item, { onHolds(item.product.id, it.first, it.second) }, if (items.size > 5) ({ onGoTo(items.size) }) else null) { onAnswer(item.product.id, it) } } }
         else -> Page(stringResource(R.string.edit_count_title), onBack, Modifier.fillMaxSize()) { Summary(ui, items, onGoTo, onDone) }
     }
 }
 
 @Composable
-private fun ColumnScope.CountOne(item: CountItem, onAnswer: (Long?) -> Unit) {
+private fun ColumnScope.CountOne(item: CountItem, onHolds: (Pair<PackKind, Long>) -> Unit, onStop: (() -> Unit)?, onAnswer: (Long?) -> Unit) {
     val p = item.product
+    val holder = p.holder
+    var pieces by rememberSaveable { mutableStateOf(false) }
+    if (holder != null && item.packs.fullOf(holder) == null && !pieces) {
+        Typing({ Stand(p) {} }) { HoldsAsk(holder, { pieces = true }) { onHolds(holder to it) } }
+        return Skips(onStop) { onAnswer(null) }
+    }
     val (name, _) = p.names(LocalConfiguration.current.locales[0].language)
     // Biggest pack first, then loose. Each holds its own typed number.
     val sizes = item.packs.sortedByDescending { it.holdsMilli }.map { it.kind.label() to it.holdsMilli } +
         ((if (p.unit == SellUnit.PIECE) (if (item.packs.isEmpty()) R.string.edit_piece else R.string.edit_loose) else p.unit.label()) to ONE)
-    var typing by rememberSaveable { mutableStateOf(false) }
+    // Nothing is known about a new item, so there is nothing to say yes to.
+    var typing by rememberSaveable { mutableStateOf(p.notCounted) }
     var typed by rememberSaveable { mutableStateOf(startingCounts(item).toTypedArray()) }
-    var field by rememberSaveable { mutableIntStateOf(sizes.lastIndex) }
+    var field by rememberSaveable { mutableIntStateOf(if (p.notCounted) 0 else sizes.lastIndex) }
     // The first key replaces the number shown instead of adding to it.
     var fresh by rememberSaveable { mutableStateOf(true) }
     val total = sizes.indices.sumOf { (parseQty(typed[it]) ?: 0) * sizes[it].second / ONE }
@@ -205,9 +227,16 @@ private fun ColumnScope.CountOne(item: CountItem, onAnswer: (Long?) -> Unit) {
     }
     Column(Modifier.padding(horizontal = 14.dp).padding(top = 10.dp, bottom = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         val shown = if (typing) res.stock(total, p.unit, item.packs) else stockText(p, item.packs)
-        BigButton(if (typing) shown else stringResource(R.string.edit_yes_count, shown), { onAnswer(if (typing) total else p.stockMilli) }, icon = Icons.Rounded.Check, enabled = total <= MOST_QTY)
-        TextButton({ onAnswer(null) }, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.edit_skip), style = MaterialTheme.typography.titleSmall, color = Ink.soft) }
+        BigButton(if (typing) shown else stringResource(R.string.edit_yes_count, shown), { onAnswer(if (typing) total else p.stockMilli) }, icon = Icons.Rounded.Check, enabled = total <= MOST_QTY && !(p.notCounted && fresh && total == 0L))
     }
+    Skips(onStop) { onAnswer(null) }
+}
+
+/** Skip this one, or with many to go, all the rest. */
+@Composable
+private fun Skips(onStop: (() -> Unit)?, onSkip: () -> Unit) = Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), Arrangement.Center) {
+    TextButton(onSkip, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.edit_skip), style = MaterialTheme.typography.titleSmall, color = Ink.soft) }
+    if (onStop != null) TextButton(onStop, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.edit_skip_rest), style = MaterialTheme.typography.titleSmall, color = Ink.soft) }
 }
 
 /** What the app knows, split into packs, as text for the keys. */

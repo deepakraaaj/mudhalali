@@ -8,6 +8,7 @@ import com.kadai.app.data.SellUnit
 import com.kadai.app.domain.ONE
 import com.kadai.app.domain.amountFor
 import com.kadai.app.domain.unitCost
+import com.kadai.app.feature.shelf.holder
 import kotlin.math.abs
 import kotlin.math.ln
 
@@ -116,6 +117,8 @@ private fun DraftLine.sizeOf(unit: BillUnit?, item: Stocked?): Long? {
         same.isNotEmpty() -> null
         unit == BillUnit.DOZEN && pieces -> 12 * ONE
         // "10 PKT" or "5 BAG" of something sold by the packet is the packet itself.
+        // A jar of honey is one piece. Only candy is counted by what is in the jar.
+        unit == BillUnit.JAR && pieces && item?.product?.holder != PackKind.JAR -> ONE
         unit in setOf(BillUnit.PACKET, BillUnit.SACK, BillUnit.TIN) && pieces && packs.isEmpty() && !looksBig(item) -> ONE
         else -> null
     }

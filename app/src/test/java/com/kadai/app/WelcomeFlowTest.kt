@@ -37,6 +37,9 @@ class WelcomeFlowTest {
         tap("5"); tap("8"); tap("Next")
         phone.waitUntil(5000) { kotlinx.coroutines.runBlocking { app.db.setup().unpriced().size } == 1 }
         assertEquals("Ponni raw rice", kotlinx.coroutines.runBlocking { app.shop.find("ponni raw") }.single { it.pricePaise == 5800L }.nameEn)
+        // Leaving the prices leads on to how many there are, and leaving that to the shelf.
+        phone.runOnUiThread { phone.activity.onBackPressedDispatcher.onBackPressed() }; phone.waitForIdle()
+        phone.waitUntil(5000) { runCatching { phone.onNodeWithText(text(R.string.edit_count_q)).assertExists() }.isSuccess }
         phone.runOnUiThread { phone.activity.onBackPressedDispatcher.onBackPressed() }; phone.waitForIdle()
         assertTrue("on the shelf, not finished", !phone.activity.isFinishing)
         phone.runOnUiThread { phone.activity.onBackPressedDispatcher.onBackPressed() }; phone.waitForIdle()
