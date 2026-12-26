@@ -12,6 +12,7 @@ import com.kadai.app.feature.setup.matchStarters
 import com.kadai.app.feature.setup.readBrands
 import com.kadai.app.feature.setup.readStarter
 import com.kadai.app.feature.setup.withBrands
+import com.kadai.app.feature.update.Updates
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,6 +24,7 @@ class KadaiApp : Application() {
     val prefs by lazy { Prefs(this) }
     val db by lazy { AppDb.open(this, AppDb.FILE).build() }
     val shop by lazy { Shop(db) }
+    val updates by lazy { Updates(this) }
 
     /** For writes that must finish even when the screen that started them is gone. */
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)

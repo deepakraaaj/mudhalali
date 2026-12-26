@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.kadai.app.feature.update.UpdateJob
 import com.kadai.app.ui.KadaiRoot
 import com.kadai.app.ui.KadaiTheme
 import com.kadai.app.ui.MoneyGate
@@ -26,6 +27,7 @@ class MainActivity : ComponentActivity() {
         SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT).let { enableEdgeToEdge(it, it) }
         kadai.prefs.store.registerOnSharedPreferenceChangeListener(settingsChanged)
         hideFromRecents()
+        UpdateJob.schedule(this)
         setContent { KadaiTheme { KadaiRoot() } }
     }
 

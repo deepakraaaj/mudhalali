@@ -29,6 +29,16 @@ class Prefs(context: Context) {
         get() = store.getInt("listSeen", 0)
         set(v) = store.edit { putInt("listSeen", v) }
 
+    /** The version whose news the owner has seen. */
+    var newsSeen: String
+        get() = store.getString("newsSeen", "")!!
+        set(v) = store.edit { putString("newsSeen", v) }
+
+    /** The newer version a notification was already shown for. */
+    var updateTold: String
+        get() = store.getString("updateTold", "")!!
+        set(v) = store.edit { putString("updateTold", v) }
+
     val hasPin: Boolean get() = store.contains("pin")
 
     fun setPin(pin: String?) = store.edit {

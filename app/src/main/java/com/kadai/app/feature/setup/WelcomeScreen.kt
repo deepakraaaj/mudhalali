@@ -45,6 +45,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.kadai.app.KadaiApp
+import com.kadai.app.BuildConfig
 import com.kadai.app.R
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
@@ -84,6 +85,8 @@ fun WelcomeRoute(nav: NavController) {
  */
 private fun leaveWelcome(nav: NavController, app: KadaiApp, then: String?) {
     app.prefs.setupDone = true
+    // Everything is new to a new shop.
+    app.prefs.newsSeen = BuildConfig.VERSION_NAME
     nav.navigate(Go.SHELF) { popUpTo(Go.WELCOME) { inclusive = true } }
     if (then != null) app.scope.launch(Dispatchers.Main) {
         withTimeoutOrNull(2000) { nav.currentBackStackEntryFlow.first { nav.graph.startDestinationRoute == Go.SHELF } }

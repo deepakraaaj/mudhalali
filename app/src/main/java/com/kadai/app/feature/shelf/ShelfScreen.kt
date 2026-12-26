@@ -124,6 +124,7 @@ import com.kadai.app.domain.rupees
 import com.kadai.app.feature.setup.Aisle
 import com.kadai.app.feature.setup.StarterItem
 import com.kadai.app.feature.setup.readStarter
+import com.kadai.app.feature.update.UpdateNotice
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
@@ -251,7 +252,7 @@ fun ShelfScreen(nav: NavController, group: String? = null) {
             val text = model.search
             app.write(toasts, failed) { app.shop.addAsk(text); model.type(""); toasts.say(noted) }
         },
-        onPrice = { pricing = it },
+        onPrice = { pricing = it }, notice = { UpdateNotice() },
     )
     val item = pricing ?: return
     ModalBottomSheet({ pricing = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Ink.paper) {
@@ -271,7 +272,7 @@ fun ShelfScreen(nav: NavController, group: String? = null) {
 fun ShelfContent(
     items: LazyPagingItems<ShelfItem>, info: ShelfInfo, shopName: String, search: String, place: Place?, brands: List<GroupCount>, language: String,
     onSearch: (String) -> Unit, onSpeak: () -> Unit, onPlace: (Place?) -> Unit, onBack: () -> Unit, open: (String) -> Unit, onAsked: () -> Unit,
-    onPrice: (Daily) -> Unit = {},
+    onPrice: (Daily) -> Unit = {}, notice: @Composable () -> Unit = {},
 ) = Column(
     // The page is as white as the bar of tabs under it, so a hairline tells them apart.
     Modifier.fillMaxSize().background(Ink.paper).drawWithContent { drawContent(); drawRect(Ink.line, Offset(0f, size.height - 1.dp.toPx())) },
@@ -290,6 +291,7 @@ fun ShelfContent(
         }
         SearchBox(search, onSearch, onSpeak, stringResource(R.string.search), Modifier.padding(horizontal = SIDE))
     }
+    if (place == null && search.isBlank()) notice()
     if (place?.group != null && brands.size > 1) LazyRow(
         Modifier.padding(bottom = 6.dp), contentPadding = PaddingValues(horizontal = SIDE), horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {

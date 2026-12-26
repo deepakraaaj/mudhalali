@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ready">New version ready</string>
+    <string name="update_keeps">Your stock, money and credit book stay as they are</string>
+    <string name="update_now">Update now</string>
+    <string name="update_getting">Downloading %1$d%%</string>
+    <string name="update_putting">Installing…</string>
+    <string name="update_closes">The app closes for a moment. Then open it again.</string>
+    <string name="update_no_net">Could not download. Check the internet and try again.</string>
+    <string name="update_failed">Could not install. Try again.</string>
+    <string name="update_news">What\'s new</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_version">This is version %1$s</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_newest">You have the newest version</string>
+    <string name="update_offline">Could not check. Is the internet on?</string>
+    <string name="update_done">Mudhalali is updated</string>
+    <string name="update_open">Tap to open it and see what\'s new</string>
+    <string name="update_channel">App updates</string>
+</resources>

@@ -41,6 +41,7 @@ import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.SettingsBackupRestore
 import androidx.compose.material.icons.rounded.Storefront
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +71,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.kadai.app.KadaiApp
+import com.kadai.app.BuildConfig
 import com.kadai.app.R
+import com.kadai.app.feature.update.UpdateSheet
 import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Choice
@@ -86,6 +89,7 @@ import com.kadai.app.ui.Pose
 import com.kadai.app.ui.moneyVisible
 import com.kadai.app.ui.rememberListen
 import java.io.File
+import java.io.IOException
 import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -141,6 +145,10 @@ fun SettingsRoute(nav: NavController) {
     val savedText = stringResource(R.string.setup_backup_saved)
     val sendTitle = stringResource(R.string.setup_send_title)
     var naming by rememberSaveable { mutableStateOf(false) }
+    val checking = stringResource(R.string.update_checking); val newest = stringResource(R.string.update_newest); val offline = stringResource(R.string.update_offline)
+    /** How the last look for a new version went. */
+    var update by remember { mutableStateOf<String?>(null) }
+    var updating by rememberSaveable { mutableStateOf(false) }
     /** What to do once the owner has shown the money PIN: the file holds everything the PIN hides. */
     var afterPin by remember { mutableStateOf<(() -> Unit)?>(null) }
 
@@ -169,7 +177,14 @@ fun SettingsRoute(nav: NavController) {
         onRestore = { nav.navigate(RESTORE) }, onName = { naming = true },
         onLanguage = { if (it != app.prefs.language) { app.prefs.language = it; activity?.recreate() } },
         onPin = { nav.navigate(pin(it)) }, onList = { nav.navigate(Go.pick()) }, onPrices = { nav.navigate(PRICES) }, onAbout = { nav.navigate(ABOUT) },
+        update = update, onUpdate = {
+            update = checking
+            vm.viewModelScope.launch {
+                update = try { if (app.updates.check()) { updating = true; null } else newest } catch (_: IOException) { offline }
+            }
+        },
     )
+    if (updating) UpdateSheet { updating = false }
 }
 
 private const val SHARED = "com.kadai.app.BACKUP_SHARED"
@@ -200,6 +215,7 @@ private fun Context.forget(uri: Uri) = try { DocumentsContract.deleteDocument(co
 fun SettingsScreen(
     state: SettingsState, onBack: () -> Unit, onSend: () -> Unit, onSaveToPhone: () -> Unit, onRestore: () -> Unit, onName: () -> Unit,
     onLanguage: (String) -> Unit, onPin: (PinTask) -> Unit, onList: () -> Unit, onPrices: () -> Unit, onAbout: () -> Unit,
+    update: String? = null, onUpdate: () -> Unit = {},
 ) = Page(stringResource(R.string.setup_settings), onBack, Modifier.fillMaxSize()) {
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 16.dp), Arrangement.spacedBy(14.dp)) {
         BackupPart(state, onSend, onSaveToPhone, onRestore)
@@ -228,6 +244,8 @@ fun SettingsScreen(
                 Line()
                 LineRow(Icons.Rounded.Sell, stringResource(R.string.setup_price_title), stringResource(R.string.setup_prices_left, state.unpriced), Ink.amberText, onClick = onPrices)
             }
+            Line()
+            LineRow(Icons.Rounded.SystemUpdate, stringResource(R.string.update_check), update ?: stringResource(R.string.update_version, BuildConfig.VERSION_NAME), onClick = onUpdate)
             Line()
             LineRow(Icons.Rounded.Info, stringResource(R.string.setup_about), onClick = onAbout)
         }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_ready">புதிய பதிப்பு வந்திருக்கு</string>
+    <string name="update_keeps">உங்க பொருட்கள், பணம், கடன் நோட்டு எல்லாம் அப்படியே இருக்கும்</string>
+    <string name="update_now">இப்போ புதுப்பிக்கவும்</string>
+    <string name="update_getting">இறங்குகிறது %1$d%%</string>
+    <string name="update_putting">மாற்றுகிறது…</string>
+    <string name="update_closes">ஆப் கொஞ்ச நேரம் மூடும். பிறகு திரும்பத் திறக்கவும்.</string>
+    <string name="update_no_net">இறக்க முடியவில்லை. இன்டர்நெட் பார்த்து மறுபடி முயற்சி செய்யவும்.</string>
+    <string name="update_failed">மாற்ற முடியவில்லை. மறுபடி முயற்சி செய்யவும்.</string>
+    <string name="update_news">புதுசா என்ன இருக்கு</string>
+    <string name="update_check">புதிய பதிப்பு இருக்கா பாருங்க</string>
+    <string name="update_version">இப்போ இருப்பது %1$s</string>
+    <string name="update_checking">பார்க்கிறது…</string>
+    <string name="update_newest">உங்களிடம் இருப்பதே புதியது</string>
+    <string name="update_offline">பார்க்க முடியவில்லை. இன்டர்நெட் இருக்கா?</string>
+    <string name="update_done">முதலாளி ஆப் புதுசாகிவிட்டது</string>
+    <string name="update_open">திறந்து புதுசா என்ன இருக்குன்னு பார்க்க தொடவும்</string>
+    <string name="update_channel">ஆப் புதுப்பிப்புகள்</string>
+</resources>
