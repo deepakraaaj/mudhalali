@@ -84,6 +84,7 @@ import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.PaperRow
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.label
 import com.kadai.app.ui.moneyVisible
 import com.kadai.app.ui.priceStyle
@@ -237,7 +238,7 @@ fun SalesmanList(
                     }
                 }
             }
-            if (nothing) item { Empty(stringResource(R.string.brain_no_list)) }
+            if (nothing) item { Empty(stringResource(R.string.brain_no_list), pose = Pose.THUMB) }
             rows(R.string.brain_s_return, s.giveBack, { "g${it.batch.id}" }) { g, m -> GiveBackRow(g, showMoney, locale, m) { onGive(g) } }
             rows(R.string.brain_s_buy, s.buy, { "b${it.product.id}" }) { b, m -> buyRow(b, edits[b.product.id] ?: b.suggested, m) }
             rows(R.string.brain_s_skip, s.skip, { "s${it.first.id}" }) { (p, slow), m ->

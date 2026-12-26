@@ -15,7 +15,6 @@ import com.kadai.app.feature.setup.*
 import com.kadai.app.feature.shelf.shelfScreens
 import com.kadai.app.ui.Go
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Rule
@@ -37,7 +36,6 @@ class BrandsTest {
     private fun place(name: String) = ready.all.indexOfFirst { it.nameEn == name }
 
     @Before fun english() { app.prefs.language = "en" }
-    @After fun close() = app.db.close()
 
     @Test fun `plain items keep their place and nothing is in the list twice`() {
         assertEquals(plain, ready.all.take(plain.size))

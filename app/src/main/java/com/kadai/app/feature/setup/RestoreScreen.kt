@@ -21,7 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.SettingsBackupRestore
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -49,6 +48,7 @@ import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
+import com.kadai.app.ui.MudhalaliBusy
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.ShelfEdge
 import com.kadai.app.ui.priceStyle
@@ -203,7 +203,7 @@ private fun ColumnScope.Say(icon: ImageVector, problem: String?, text: String) =
 
 @Composable
 private fun ColumnScope.Waiting(text: String) = Column(Modifier.weight(1f).fillMaxWidth(), Arrangement.spacedBy(24.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-    CircularProgressIndicator(color = Ink.brand)
+    MudhalaliBusy(size = 168.dp)
     Text(text, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
 }
 

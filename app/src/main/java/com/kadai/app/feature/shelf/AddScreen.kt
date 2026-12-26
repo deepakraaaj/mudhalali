@@ -52,8 +52,10 @@ import com.kadai.app.kadai
 import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.Page
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.names
 import com.kadai.app.ui.rememberListen
 import com.kadai.app.ui.stockText
@@ -123,7 +125,8 @@ private fun Found(search: String, found: List<Product>?, language: String, open:
     }
     if (found?.isEmpty() == true) item {
         Column(Modifier.padding(12.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
-            Text(stringResource(R.string.shelf_not_found, search), Modifier.padding(vertical = 14.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+            Mudhalali(Pose.ILLA)
+            Text(stringResource(R.string.shelf_not_found, search), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
             BigButton(stringResource(R.string.shelf_add_it), { open(Go.edit(name = search)) }, icon = Icons.Rounded.Add)
         }
     }

@@ -88,8 +88,10 @@ import com.kadai.app.ui.Ink
 import com.kadai.app.ui.KeyPad
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.PaperRow
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.openTab
 import java.time.LocalTime
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -376,7 +378,10 @@ private fun ResultStep(
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 4.dp), Arrangement.spacedBy(12.dp)) {
             Column(Modifier.padding(horizontal = 12.dp).fillMaxWidth().background(Ink.brand, RoundedCornerShape(16.dp)).padding(18.dp), Arrangement.spacedBy(8.dp)) {
-                Label(stringResource(R.string.money_total_sales), color = onHead)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { Label(stringResource(R.string.money_total_sales), color = onHead) }
+                    if (!typing) Mudhalali(Pose.MEESAI, size = 72.dp)
+                }
                 Amount(rolling(r.total, start = 0).rupees(), size = if (typing) 40.sp else 64.sp, color = Color.White)
                 if (!typing) s.usual?.let { Compared(r.total, it) }
             }

@@ -63,9 +63,11 @@ import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.MoneyLock
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.PaperRow
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.PriceTag
 import com.kadai.app.ui.names
 import com.kadai.app.ui.priceStyle
@@ -75,6 +77,7 @@ import kotlin.math.abs
 @Composable
 internal fun ReadyScreen(onBack: () -> Unit, onListen: () -> Unit, onTyped: (String) -> Unit) = Page(stringResource(R.string.voice_title), onBack, Modifier.fillMaxHeight()) {
     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 16.dp), Arrangement.spacedBy(20.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        Mudhalali(Pose.LISTEN)
         BigMic(onListen)
         Text(stringResource(R.string.voice_tap), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Examples()
@@ -107,6 +110,7 @@ private fun TypeLine(onTyped: (String) -> Unit) {
 @Composable
 internal fun LostScreen(s: VoiceState.Lost, onBack: () -> Unit, onListen: () -> Unit, onTyped: (String) -> Unit) = Page(s.said, onBack, Modifier.fillMaxHeight()) {
     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(vertical = 16.dp), Arrangement.spacedBy(18.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        Mudhalali(Pose.THINK, size = 112.dp)
         Text(stringResource(if (s.oneAtATime) R.string.voice_one else R.string.voice_lost), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         BigMic(onListen)
         Text(stringResource(R.string.voice_lost_try), style = MaterialTheme.typography.titleMedium)

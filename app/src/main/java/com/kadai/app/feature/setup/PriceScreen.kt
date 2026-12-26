@@ -15,9 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Sell
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,9 +47,11 @@ import com.kadai.app.ui.Ink
 import com.kadai.app.ui.KeyPad
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.PackSign
 import com.kadai.app.ui.Page
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.names
 import com.kadai.app.ui.priceStyle
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -145,7 +144,7 @@ private fun PricesOver(items: List<Product>, onClose: () -> Unit) {
     val left = items.count { it.pricePaise == 0L }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxWidth().padding(24.dp), Arrangement.spacedBy(20.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-            RoundIcon(if (left == 0) Icons.Rounded.Check else Icons.Rounded.Sell)
+            Mudhalali(if (left == 0) Pose.THUMB else Pose.WRITE, size = 168.dp)
             Text(
                 if (left == 0) stringResource(R.string.setup_prices_done) else stringResource(R.string.setup_prices_some_left, left),
                 style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center,

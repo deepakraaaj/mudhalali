@@ -45,16 +45,21 @@ import androidx.compose.ui.unit.sp
 import com.kadai.app.R
 import com.kadai.app.data.PackShape
 import com.kadai.app.ui.Ink
+import com.kadai.app.ui.Mudhalali
+import com.kadai.app.ui.Pose
 
 /** [photo] is a photo that ships with the app; [shape] stands in when there is none. */
 data class ShownPack(val shape: PackShape, val photo: String = "")
 
 /** Goods on the counter under the shop's name. Two photos, 1080 x 760: packs behind, bowls in front. */
 @Composable
-fun ShopFront(name: String, modifier: Modifier = Modifier, faded: Boolean = false) = BoxWithConstraints(modifier.fillMaxWidth().background(Ink.brand).clipToBounds()) {
+fun ShopFront(name: String, modifier: Modifier = Modifier, faded: Boolean = false, pose: Pose = Pose.VANAKKAM) = BoxWithConstraints(modifier.fillMaxWidth().background(Ink.brand).clipToBounds()) {
     // When the keyboard takes the room, the counter hides the lower part of the goods and the name stays.
     val goods = minOf(maxWidth * 760f / 1080f, (maxHeight - 104.dp).coerceAtLeast(0.dp))
+    // He steps back when the keyboard leaves no room.
+    val room = maxHeight - goods - 104.dp
     Column {
+        if (room >= 96.dp) Mudhalali(pose, Modifier.padding(top = 14.dp).align(Alignment.CenterHorizontally), minOf(room - 14.dp, 168.dp))
         ShopSign(name, Modifier.weight(1f), faded)
         Box(Modifier.fillMaxWidth().height(goods)) {
             Goods(R.drawable.setup_goods_back, 0)

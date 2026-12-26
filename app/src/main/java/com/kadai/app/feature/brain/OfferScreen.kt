@@ -62,6 +62,7 @@ import com.kadai.app.ui.KeyPad
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.Page
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.moneyVisible
 import com.kadai.app.ui.priceStyle
 import com.kadai.app.ui.stock
@@ -128,7 +129,7 @@ fun OfferPage(
     s: OfferState, showMoney: Boolean, layer: GraphicsLayer = rememberGraphicsLayer(), onBack: () -> Unit = {}, onStart: (Long, Long) -> Unit = { _, _ -> },
     onEnd: (Offer) -> Unit = {}, onShare: () -> Unit = {}, onSetPrice: () -> Unit = {},
 ) = Page(stringResource(R.string.brain_offer_title), onBack, Modifier.fillMaxSize()) {
-    if (s.product.pricePaise <= 0) return@Page Empty(stringResource(R.string.brain_no_price), action = stringResource(R.string.brain_set_price), onAction = onSetPrice)
+    if (s.product.pricePaise <= 0) return@Page Empty(stringResource(R.string.brain_no_price), pose = Pose.POINT, action = stringResource(R.string.brain_set_price), onAction = onSetPrice)
     if (s.allExpired) return@Page Empty(stringResource(R.string.brain_all_expired))
 
     val running = s.running

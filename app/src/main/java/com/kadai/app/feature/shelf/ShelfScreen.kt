@@ -132,8 +132,10 @@ import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.Photo
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.PriceTag
 import com.kadai.app.ui.daysLeftText
 import com.kadai.app.ui.label
@@ -292,9 +294,9 @@ fun ShelfContent(
         place == null && search.isBlank() -> Groups(info, language, onPlace, onPrice, open)
         items.itemCount > 0 || !loaded -> Items(items, info, search, place, language, open)
         search.isNotBlank() -> NotFound(search.trim(), { open(Go.edit(name = search.trim())) }, onAsked)
-        filter == ShelfFilter.SELL_FIRST -> Empty(stringResource(R.string.shelf_none_soon))
-        filter == ShelfFilter.LOW -> Empty(stringResource(R.string.shelf_none_low))
-        filter == ShelfFilter.FINISHED -> Empty(stringResource(R.string.shelf_none_finished))
+        filter == ShelfFilter.SELL_FIRST -> Empty(stringResource(R.string.shelf_none_soon), pose = Pose.THUMB)
+        filter == ShelfFilter.LOW -> Empty(stringResource(R.string.shelf_none_low), pose = Pose.THUMB)
+        filter == ShelfFilter.FINISHED -> Empty(stringResource(R.string.shelf_none_finished), pose = Pose.THUMB)
         else -> EmptyShop(open)
     }
 }
@@ -477,17 +479,16 @@ private fun Mark(product: Product, today: Long, modifier: Modifier) {
 private fun NotFound(text: String, onAdd: () -> Unit, onAsked: () -> Unit) = Column(
     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally,
 ) {
-    Text(stringResource(R.string.shelf_not_found, text), Modifier.padding(vertical = 14.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+    Mudhalali(Pose.ILLA)
+    Text(stringResource(R.string.shelf_not_found, text), Modifier.padding(bottom = 14.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
     BigButton(stringResource(R.string.shelf_add_it), onAdd, icon = Icons.Rounded.Add)
     LineButton(stringResource(R.string.shelf_asked), onAsked, Modifier.fillMaxWidth())
 }
 
 @Composable
 private fun EmptyShop(open: (String) -> Unit) = Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-    Row(Modifier.fillMaxWidth().background(Ink.paper).padding(16.dp), Arrangement.spacedBy(8.dp)) {
-        for (g in listOf("rice", "dal", "oil")) Photo("group_$g", Modifier.weight(1f).height(110.dp))
-    }
     Column(Modifier.padding(24.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
+        Mudhalali(Pose.POINT, size = 168.dp)
         Text(stringResource(R.string.shelf_empty), Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
         BigButton(stringResource(R.string.shelf_from_list), { open(Go.pick()) }, icon = Icons.Rounded.Checklist)
         LineButton(stringResource(R.string.shelf_from_bill), { open(Go.BILL) }, Modifier.fillMaxWidth(), Icons.Rounded.ReceiptLong)

@@ -79,8 +79,10 @@ import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.MoneyLock
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.PaperRow
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.moneyVisible
 import com.kadai.app.ui.rememberListen
 import java.io.File
@@ -290,6 +292,7 @@ fun AboutScreen(onBack: () -> Unit) = Page(stringResource(R.string.setup_about),
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
     val licence = remember { context.assets.open("ofl.txt").bufferedReader().readText().split("\n\n").map { it.trim() }.filter { it.isNotEmpty() } }
     LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp).background(Ink.paper, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)), contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Mudhalali(Pose.VANAKKAM) }
         item { Text(stringResource(R.string.app_name) + " " + version, style = MaterialTheme.typography.headlineSmall, color = Ink.brand) }
         item { Text(stringResource(R.string.setup_about_private), style = MaterialTheme.typography.bodyMedium) }
         item { Text(stringResource(R.string.setup_about_food), style = MaterialTheme.typography.bodySmall, color = Ink.soft) }

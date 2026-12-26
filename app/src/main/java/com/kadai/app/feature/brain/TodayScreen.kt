@@ -27,7 +27,6 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.HourglassEmpty
@@ -79,8 +78,10 @@ import com.kadai.app.ui.Head
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.PaperRow
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.daysLeft
 import com.kadai.app.ui.moneyVisible
 import com.kadai.app.ui.openTab
@@ -284,12 +285,12 @@ private fun TodayHead(state: TodayState, calm: Boolean, showMoney: Boolean, onSp
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             val words = MaterialTheme.typography.headlineSmall
             if (calm) {
-                Icon(Icons.Rounded.CheckCircle, null, Modifier.size(48.dp), Color.White)
+                Mudhalali(Pose.MEESAI, size = 84.dp)
                 Text(stringResource(R.string.brain_calm), Modifier.weight(1f), style = words, color = Color.White)
-            } else if (state.cards.isEmpty()) Column {
+            } else if (state.cards.isEmpty()) { Mudhalali(Pose.VANAKKAM, size = 84.dp); Column {
                 Text(stringResource(R.string.brain_hello), style = MaterialTheme.typography.headlineMedium, color = Color.White)
                 Text(stringResource(R.string.brain_start), style = MaterialTheme.typography.bodyLarge, color = Color.White)
-            } else {
+            } } else {
                 Text(state.cards.size.toString(), style = priceStyle(56.sp, Color.White))
                 Text(stringResource(R.string.brain_jobs), Modifier.weight(1f), style = words, color = Color.White)
             }

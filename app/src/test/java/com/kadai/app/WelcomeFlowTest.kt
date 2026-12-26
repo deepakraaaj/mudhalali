@@ -28,7 +28,9 @@ class WelcomeFlowTest {
         tap("Next"); tap("Later"); tap(text(R.string.setup_fill_list))
         assertTrue(app.prefs.setupDone)
         phone.waitUntil(15000) { runCatching { phone.onNodeWithText(text(R.string.setup_take_all, 28)).assertExists() }.isSuccess }
-        tap("Idli rice"); tap("Ponni raw rice"); tap(text(R.string.setup_put, 2))
+        tap("Idli rice"); tap("Ponni raw rice")
+        phone.waitUntil(5000) { runCatching { phone.onNodeWithText(text(R.string.setup_put, 2)).assertExists() }.isSuccess }
+        tap(text(R.string.setup_put, 2))
         phone.waitUntil(5000) { runCatching { phone.onNodeWithText(text(R.string.setup_price_now)).assertExists() }.isSuccess }
         tap(text(R.string.setup_price_now))
         phone.waitUntil(5000) { runCatching { phone.onNodeWithText("Ponni raw rice").assertExists() }.isSuccess }

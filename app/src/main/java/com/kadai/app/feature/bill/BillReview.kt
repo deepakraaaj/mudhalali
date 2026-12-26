@@ -40,7 +40,6 @@ import androidx.compose.material.icons.rounded.PriorityHigh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -85,10 +84,13 @@ import com.kadai.app.ui.Ink
 import com.kadai.app.ui.KeyPad
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.Mudhalali
+import com.kadai.app.ui.MudhalaliBusy
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.PackSign
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.PaperRow
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.ShelfEdge
 import com.kadai.app.ui.names
 import com.kadai.app.ui.priceStyle
@@ -284,7 +286,7 @@ private fun PagePhoto(draft: Draft, modifier: Modifier) {
 fun BillReading(draft: Draft, onBack: () -> Unit) = Page(stringResource(R.string.bill_title), onBack, Modifier.fillMaxSize()) {
     Column(Modifier.weight(1f).fillMaxWidth().padding(28.dp), Arrangement.spacedBy(16.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
         PagePhoto(draft, Modifier.weight(1f, fill = false).size(270.dp, 360.dp))
-        LinearProgressIndicator(Modifier.size(270.dp, 6.dp), Ink.brand, Ink.line)
+        MudhalaliBusy()
         Text(stringResource(R.string.bill_reading), style = MaterialTheme.typography.titleLarge)
         Text(stringResource(R.string.bill_leave), style = MaterialTheme.typography.bodyMedium, color = Ink.soft, textAlign = TextAlign.Center)
     }
@@ -294,6 +296,7 @@ fun BillReading(draft: Draft, onBack: () -> Unit) = Page(stringResource(R.string
 fun BillUnreadable(draft: Draft, onBack: () -> Unit, onRetake: () -> Unit, onByHand: () -> Unit) = Page(stringResource(R.string.bill_title), onBack, Modifier.fillMaxSize()) {
     Column(Modifier.weight(1f).fillMaxWidth().padding(24.dp), Arrangement.spacedBy(14.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
         PagePhoto(draft, Modifier.weight(1f, fill = false).size(180.dp, 240.dp))
+        Mudhalali(Pose.ILLA, size = 112.dp)
         Text(stringResource(R.string.bill_unreadable), style = MaterialTheme.typography.titleLarge, color = Ink.redText, textAlign = TextAlign.Center)
         Text(stringResource(R.string.bill_unreadable_why), style = MaterialTheme.typography.bodyMedium, color = Ink.soft, textAlign = TextAlign.Center)
     }
@@ -527,7 +530,7 @@ internal fun NumberEntry(text: String, onText: (String) -> Unit, sign: String, d
 fun BillSaved(need: List<NeedsDate>, language: String, onExpiry: (Long) -> Unit, onDone: () -> Unit, onUndo: () -> Unit = {}) = Page(stringResource(R.string.bill_title), null, Modifier.fillMaxSize()) {
     // Without dates to add there is only the good news, in the middle.
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(bottom = 14.dp), if (need.isEmpty()) Arrangement.Center else Arrangement.Top, Alignment.CenterHorizontally) {
-        Box(Modifier.padding(top = 8.dp).size(76.dp).background(Ink.brandSoft, CircleShape), Alignment.Center) { Icon(Icons.Rounded.Check, null, Modifier.size(42.dp), Ink.greenText) }
+        Mudhalali(Pose.THUMB, Modifier.padding(top = 8.dp), 120.dp)
         Text(stringResource(R.string.bill_saved), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.headlineSmall)
         TextButton(onUndo, Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.undo), style = MaterialTheme.typography.titleSmall) }
         if (need.isNotEmpty()) Block(Modifier.padding(top = 8.dp)) {

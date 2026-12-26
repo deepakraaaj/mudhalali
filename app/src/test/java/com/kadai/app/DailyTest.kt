@@ -16,7 +16,6 @@ import com.kadai.app.feature.shelf.*
 import com.kadai.app.ui.Go
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -36,7 +35,6 @@ class DailyTest {
     private val shop get() = app.shop
 
     @Before fun english() { app.prefs.language = "en" }
-    @After fun close() = app.db.close()
 
     private fun veg(name: String, price: Long) = runBlocking { shop.saveProduct(Product(nameEn = name, unit = SellUnit.KG, category = "VEG", pricePaise = price)) }
     private fun product(name: String) = runBlocking { app.db.shelf().daily(ALWAYS_DAILY).first() }.firstOrNull { it.nameEn == name }

@@ -88,10 +88,12 @@ import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.Mudhalali
 import com.kadai.app.ui.PackArt
 import com.kadai.app.ui.PackSign
 import com.kadai.app.ui.Page
 import com.kadai.app.ui.Photo
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.label
 import com.kadai.app.ui.priceStyle
 import com.kadai.app.ui.rememberListen
@@ -326,7 +328,10 @@ fun PickedScreen(count: Int, packs: List<ShownPack>, onPrices: () -> Unit, onLat
                 }
             }
         }
-        Text("${(count * come.value).roundToInt()}", Modifier.padding(top = 18.dp), style = priceStyle(76.sp, Ink.brand))
+        Row(Modifier.padding(top = 12.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+            Mudhalali(Pose.THUMB, size = 88.dp)
+            Text("${(count * come.value).roundToInt()}", style = priceStyle(76.sp, Ink.brand))
+        }
         Text(pluralStringResource(R.plurals.setup_added, count), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         QuietButton(stringResource(R.string.setup_undo_added), onUndo)
     }

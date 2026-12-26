@@ -65,6 +65,7 @@ import com.kadai.app.ui.Head
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.Page
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.rememberListen
 import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
@@ -155,7 +156,7 @@ fun CreditList(
         }
     }
     if (state.people.isEmpty()) {
-        Empty(stringResource(R.string.money_no_customers))
+        Empty(stringResource(R.string.money_no_customers), pose = Pose.WRITE)
         return@Column BigButton(stringResource(R.string.money_new_customer), { onNew("") }, Modifier.padding(horizontal = 14.dp, vertical = 10.dp), Icons.Rounded.PersonAdd)
     }
     val shown = state.people.filter { matches(it.party, search) }

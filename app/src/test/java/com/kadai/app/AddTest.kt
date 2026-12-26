@@ -13,7 +13,6 @@ import com.kadai.app.feature.setup.setupScreens
 import com.kadai.app.feature.shelf.*
 import com.kadai.app.ui.Go
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Rule
@@ -33,7 +32,6 @@ class AddTest {
     private lateinit var nav: NavHostController
 
     @Before fun english() { app.prefs.language = "en" }
-    @After fun close() = app.db.close()
 
     private fun open(start: String) = phone.show { nav = rememberNavController(); NavHost(nav, start) { shelfScreens(nav); setupScreens(nav); editScreens(nav) } }
     private fun seen(what: SemanticsMatcher) = phone.waitUntil(5_000) { phone.onAllNodes(what).fetchSemanticsNodes().isNotEmpty() }

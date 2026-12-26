@@ -40,7 +40,6 @@ import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.WifiOff
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,6 +68,7 @@ import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
 import com.kadai.app.ui.LocalToasts
+import com.kadai.app.ui.MudhalaliBusy
 import com.kadai.app.ui.Page
 import java.io.File
 import kotlinx.coroutines.launch
@@ -184,7 +184,7 @@ fun FindContent(
                 IconTile(Icons.Rounded.PhotoCamera, stringResource(R.string.edit_camera), onCamera, Modifier.weight(1f))
                 IconTile(Icons.Rounded.PhotoLibrary, stringResource(R.string.edit_gallery), onGallery, Modifier.weight(1f))
             }
-        } else if (web == Web.LOADING || ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth(), Ink.brand, Ink.brandSoft)
+        } else if (web == Web.LOADING || ui.busy) MudhalaliBusy(Modifier.align(Alignment.Center))
     }
     Bottom {
         when {

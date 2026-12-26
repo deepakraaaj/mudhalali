@@ -21,7 +21,6 @@ import com.kadai.app.ui.Go
 import androidx.navigation.compose.currentBackStackEntryAsState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.Rule
@@ -37,7 +36,6 @@ class ShelfFlowTest {
     private val app get() = ApplicationProvider.getApplicationContext<KadaiApp>()
     private val shop get() = app.shop
 
-    @After fun close() = app.db.close()
 
     private var at: String? = null
     private fun open(route: String) = phone.show {

@@ -143,9 +143,10 @@ fun PaperRow(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, conte
 
 /** Shown when a list has nothing: say what to do next, with a button when there is one. */
 @Composable
-fun Empty(text: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) = Column(
+fun Empty(text: String, modifier: Modifier = Modifier, pose: Pose = Pose.ILLA, action: String? = null, onAction: () -> Unit = {}) = Column(
     modifier.fillMaxWidth().padding(36.dp), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally,
 ) {
+    Mudhalali(pose)
     Text(text, style = MaterialTheme.typography.bodyLarge, color = Ink.soft, textAlign = TextAlign.Center)
     if (action != null) LineButton(action, onAction)
 }

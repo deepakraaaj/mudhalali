@@ -51,6 +51,7 @@ import com.kadai.app.ui.BigButton
 import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LineButton
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.rememberListen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -96,7 +97,7 @@ fun WelcomeScreen(
     onListen: () -> Unit, onNext: () -> Unit, onOpen: (String?) -> Unit, onRestore: () -> Unit,
 ) = Column(Modifier.fillMaxSize().background(Ink.brand)) {
     val naming = step == 1 && shopName.isBlank()
-    ShopFront(if (naming) stringResource(R.string.setup_name_hint) else shopName.ifBlank { stringResource(R.string.app_name) }, Modifier.weight(1f), naming)
+    ShopFront(if (naming) stringResource(R.string.setup_name_hint) else shopName.ifBlank { stringResource(R.string.app_name) }, Modifier.weight(1f), naming, when (step) { 0 -> Pose.VANAKKAM; 1 -> Pose.LISTEN; else -> Pose.POINT })
     Column(
         Modifier.fillMaxWidth().background(Ink.paper, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).padding(start = 18.dp, end = 18.dp, top = 20.dp, bottom = 16.dp),
         Arrangement.spacedBy(12.dp),

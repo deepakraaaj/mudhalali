@@ -54,6 +54,7 @@ import com.kadai.app.ui.Go
 import com.kadai.app.ui.Ink
 import com.kadai.app.ui.LocalToasts
 import com.kadai.app.ui.Page
+import com.kadai.app.ui.Pose
 import com.kadai.app.ui.rememberListen
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.SharingStarted
@@ -110,7 +111,7 @@ fun AsksContent(asks: List<MissedAsk>?, onBack: () -> Unit, onAdd: (String) -> U
         var text by rememberSaveable { mutableStateOf("") }
         val send = { if (text.isNotBlank()) { onAdd(text); text = "" } }
         Box(Modifier.weight(1f)) {
-            if (asks != null && asks.isEmpty()) Empty(stringResource(R.string.edit_asks_empty), Modifier.align(Alignment.Center))
+            if (asks != null && asks.isEmpty()) Empty(stringResource(R.string.edit_asks_empty), Modifier.align(Alignment.Center), Pose.WRITE)
             LazyColumn(Modifier.fillMaxWidth().padding(horizontal = 14.dp).clip(Card), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 items(asks.orEmpty(), { it.id }) { ask ->
                     Row(Modifier.animateItem().fillMaxWidth().background(Ink.paper).padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
